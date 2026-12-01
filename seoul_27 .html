@@ -1,0 +1,3120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SEOUL WINTER DIARY · 首尔冬日旅行手账</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2ea;
+  --paper-deep:#ede6d8;
+  --paper-warm:#faf7f1;
+  --card:#fffdf9;
+  --ink:#24211c;
+  --ink-soft:#4d4840;
+  --muted:#7d766b;
+  --line:#e5dccf;
+  --line-strong:#d2c4b2;
+  --accent:#965d4c;
+  --accent-dark:#744335;
+  --accent-soft:#f6ebe7;
+  --sage:#6d7e6a;
+  --sage-dark:#4c5d49;
+  --sage-soft:#ebf0ea;
+  --gold:#b3884d;
+  --gold-soft:#faf2e4;
+
+  --m1:#0052a4;
+  --m2:#00a84d;
+  --m3:#ef7c1c;
+  --m4:#00a5de;
+  --m5:#996cac;
+  --m6:#cd7c2f;
+  --arex:#0090d2;
+
+  --shadow-xs:0 2px 10px rgba(36,33,28,.035);
+  --shadow-sm:0 10px 28px rgba(36,33,28,.055);
+  --shadow-md:0 18px 44px rgba(36,33,28,.085);
+  --shadow-lg:0 32px 80px rgba(18,16,13,.42);
+  --r-lg:22px;
+  --r-md:15px;
+  --r-sm:10px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(at 12% 8%, rgba(179,136,77,.07) 0px, transparent 46%),
+    radial-gradient(at 88% 18%, rgba(109,126,106,.08) 0px, transparent 50%),
+    radial-gradient(at 50% 65%, rgba(150,93,76,.045) 0px, transparent 55%),
+    linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
+  color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC",Inter,-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;
+  line-height:1.75;
+  letter-spacing:.014em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* Washi grain texture */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:999;
+  opacity:.22;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+}
+
+#scrollProgress{
+  position:fixed;
+  top:0;left:0;
+  height:3px;
+  width:0%;
+  background:linear-gradient(90deg,var(--accent),var(--gold),var(--sage));
+  z-index:160;
+  transition:width .1s linear;
+}
+
+header{
+  padding:80px 7vw 62px;
+  background:
+    radial-gradient(circle at 82% 24%, rgba(255,253,249,.75) 0%, transparent 45%),
+    linear-gradient(128deg,#e6ddd0 0%,#f7f1e6 46%,#d9e3d8 100%);
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--line-strong);
+}
+header::before{
+  content:"EDITORIAL TRAVEL JOURNAL · SEOUL 2027 · ZERO-TAXI EDITION";
+  position:absolute;
+  left:7vw;top:26px;
+  font:600 10.5px/1 "Cormorant Garamond",Georgia,serif;
+  letter-spacing:.28em;
+  color:rgba(116,67,53,.82);
+}
+header::after{
+  content:"서울";
+  position:absolute;
+  right:4.5vw;top:-6px;
+  font-size:clamp(104px,20vw,250px);
+  font-weight:800;
+  color:rgba(255,255,255,.55);
+  letter-spacing:-.08em;
+  pointer-events:none;
+  user-select:none;
+}
+.hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:2}
+.eyebrow{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  letter-spacing:.24em;
+  font-size:11.5px;
+  color:var(--accent);
+  font-weight:700;
+  text-transform:uppercase;
+}
+h1{
+  font-family:"Cormorant Garamond",Georgia,"Noto Serif SC",serif;
+  font-size:clamp(44px,7.2vw,86px);
+  font-weight:600;
+  line-height:1.0;
+  margin:14px 0 18px;
+  letter-spacing:-.03em;
+}
+h1 em{font-style:italic;color:var(--accent);font-weight:500}
+.subtitle{color:var(--ink-soft);max-width:730px;font-size:15px;line-height:1.88}
+.hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 16px;border:1px solid var(--line-strong);
+  background:rgba(255,253,249,.9);backdrop-filter:blur(8px);
+  border-radius:999px;font-size:12.5px;font-weight:600;
+  box-shadow:var(--shadow-xs);
+}
+.pill-badge.accent{border-color:rgba(150,93,76,.42);color:var(--accent-dark);background:rgba(246,235,231,.94)}
+.pill-badge.sage{border-color:rgba(109,126,106,.45);color:var(--sage-dark);background:rgba(235,240,234,.94)}
+.pill-badge.beauty{border-color:rgba(179,136,77,.48);color:#785322;background:rgba(250,242,228,.95)}
+
+nav{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:11px 7vw;background:rgba(255,253,249,.88);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:60;
+  box-shadow:0 6px 24px rgba(36,33,28,.045);
+}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav a{
+  color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:600;
+  padding:6px 11px;border-radius:999px;transition:all .18s ease;
+}
+nav a:hover{background:var(--paper-deep);color:var(--ink)}
+nav a.nav-active{background:var(--ink);color:#fffdf9}
+.nav-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav-pill{
+  font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;
+  padding:5px 12px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.nav-progress-pill{background:var(--accent-soft);color:var(--accent-dark);border:1px solid rgba(150,93,76,.26)}
+.save-indicator{color:var(--sage-dark);background:var(--sage-soft);border:1px solid rgba(109,126,106,.28)}
+
+.btn{
+  appearance:none;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);
+  font:inherit;font-size:12px;font-weight:600;padding:7px 14px;border-radius:999px;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  text-decoration:none;transition:all .18s ease;min-height:34px;
+}
+.btn:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark);transform:translateY(-1px)}
+.btn-accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-accent:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+.btn-showcard{background:var(--ink);color:#fffdf9;border-color:var(--ink)}
+.btn-showcard:hover{background:#3b362e;border-color:#3b362e;color:#fffdf9}
+.btn-dark{
+  background:rgba(255,255,255,.11);color:#fffdf9;border:1px solid rgba(255,255,255,.26);
+  font-size:12px;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all .18s ease;min-height:34px;
+}
+.btn-dark:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+
+main{max-width:1200px;margin:0 auto;padding:22px 6vw 100px}
+section{scroll-margin-top:88px}
+.section-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  margin:56px 0 22px;padding-bottom:14px;border-bottom:1px solid var(--line-strong);position:relative;
+}
+.section-head::after{content:"";position:absolute;left:0;bottom:-1px;width:64px;height:2px;background:var(--accent)}
+h2{font-family:"Noto Serif SC",Georgia,serif;font-size:clamp(22px,3vw,30px);font-weight:600;margin:5px 0 0}
+h3{font-family:"Noto Serif SC",Georgia,serif;margin:0 0 8px;font-size:18.5px;font-weight:600}
+.small{font-size:12px;color:var(--muted)}
+.intro{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.panel,.day{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:24px 26px;box-shadow:var(--shadow-sm);transition:box-shadow .2s ease,border-color .2s ease;
+}
+.panel:hover{box-shadow:var(--shadow-md);border-color:var(--line-strong)}
+.panel p{margin:8px 0;color:var(--ink-soft);font-size:13.8px}
+.stat{
+  font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;
+  font-size:32px;font-weight:700;color:var(--accent);line-height:1.12;font-variant-numeric:tabular-nums;
+}
+.tag{
+  display:inline-block;font-size:11.2px;padding:4px 11px;border-radius:999px;
+  background:var(--sage-soft);color:var(--sage-dark);margin:5px 5px 0 0;font-weight:600;
+  border:1px solid rgba(109,126,106,.16);
+}
+.tag.beauty-tag{background:var(--gold-soft);color:#7d5721;border-color:rgba(179,136,77,.24)}
+
+.line-badge{
+  display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#fff;
+  padding:2px 8.5px;border-radius:999px;vertical-align:middle;margin:0 2px;
+}
+.l1{background:var(--m1)}.l2{background:var(--m2)}.l3{background:var(--m3)}
+.l4{background:var(--m4)}.l5{background:var(--m5)}.l6{background:var(--m6)}.larex{background:var(--arex)}
+
+.editorial-table{width:100%;border-collapse:collapse;margin:12px 0 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.editorial-table th,.editorial-table td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left}
+.editorial-table th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--paper-warm)}
+.editorial-table tr.total-row td{font-weight:700;color:var(--accent-dark);background:var(--accent-soft);border-bottom:0}
+
+.hotel-dark-card{
+  background:radial-gradient(circle at 88% 15%, rgba(179,136,77,.16) 0%, transparent 45%),linear-gradient(148deg,#27241f 0%,#181613 100%);
+  color:#faf6ef;border-radius:var(--r-lg);padding:28px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow-md);
+}
+.hotel-dark-card::after{
+  content:"MERLIN";position:absolute;right:14px;bottom:-14px;
+  font:700 68px/1 "Cormorant Garamond",Georgia,serif;color:rgba(255,255,255,.045);pointer-events:none;
+}
+.kr-address{font-size:clamp(20px,2.4vw,25px);font-weight:700;margin:10px 0 6px;line-height:1.38;color:#fff}
+.kr-sub{font-size:12.8px;color:#cbc3b8;margin-bottom:14px}
+.driver-note{
+  background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.14);
+  padding:13px 15px;border-radius:var(--r-sm);font-size:12.8px;color:#eee8df;margin-bottom:18px;line-height:1.76;
+}
+.hub-list{display:grid;gap:12px;margin-top:10px}
+.hub-item{background:var(--paper-warm);border:1px solid var(--line);border-radius:var(--r-md);padding:15px 17px}
+.hub-item-title{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:14px}
+.hub-item p{margin:6px 0 0;font-size:12.8px;color:var(--ink-soft)}
+
+/* Interactive Route Sandbox */
+.explorer-shell{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 26px;box-shadow:var(--shadow-md)}
+.explorer-mode-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.mode-switch{display:inline-flex;padding:4px;background:var(--paper-deep);border:1px solid var(--line-strong);border-radius:999px;gap:4px}
+.mode-btn{
+  border:0;background:transparent;color:var(--ink-soft);font:inherit;font-size:12.5px;font-weight:700;
+  padding:8px 16px;border-radius:999px;cursor:pointer;transition:all .2s ease;display:inline-flex;align-items:center;gap:6px;
+}
+.mode-btn.active{background:var(--accent);color:#fffdf9;box-shadow:0 4px 12px rgba(150,93,76,.28)}
+.explorer-tabs{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.exp-tab{
+  border:1px solid var(--line-strong);background:var(--paper-warm);color:var(--ink-soft);
+  font:inherit;font-size:12.3px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;transition:all .18s ease;
+}
+.exp-tab.active{background:var(--ink);color:#fffdf9;border-color:var(--ink)}
+.explorer-body{display:grid;grid-template-columns:1.32fr 1fr;gap:20px;align-items:stretch}
+.svg-stage{
+  background:linear-gradient(160deg,#fbf8f2 0%,#f0e9dc 100%);
+  border:1px solid var(--line);border-radius:var(--r-md);padding:15px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.svg-stage svg{width:100%;height:auto;display:block}
+.stage-hidden{display:none !important}
+
+#metroStage{width:100%;min-width:0;gap:12px}
+.metro-viewport{
+  position:relative;width:100%;height:clamp(460px,56vw,640px);min-height:440px;overflow:hidden;
+  border:1px solid var(--line-strong);border-radius:14px;background:linear-gradient(160deg,#fbf8f2 0%,#f0e9dc 100%);
+  touch-action:none;cursor:grab;user-select:none;
+}
+.metro-viewport.is-dragging{cursor:grabbing}
+.metro-viewport svg{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:50% 50%;will-change:transform}
+.metro-zoom-toolbar{position:absolute;z-index:8;top:12px;right:12px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.metro-zoom-toolbar button{
+  appearance:none;border:1px solid rgba(210,196,178,.95);background:rgba(255,253,249,.94);
+  color:var(--ink);font:inherit;font-size:12px;font-weight:600;padding:8px 11px;border-radius:999px;
+  box-shadow:0 4px 14px rgba(36,33,28,.10);cursor:pointer;
+}
+.metro-zoom-toolbar button:hover{background:var(--ink);color:#fffdf9}
+#metroStage:fullscreen{width:100vw;height:100vh;padding:18px;background:var(--paper);display:flex;flex-direction:column}
+#metroStage:fullscreen .metro-viewport{height:calc(100vh - 112px);flex:1}
+
+.walk-header-strip{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed var(--line-strong)}
+.walk-badge-summary{font-size:11.5px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);padding:3px 10px;border-radius:999px}
+.walk-path-dash{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:8 6;animation:dashFlow 1.4s linear infinite}
+.walk-node{cursor:pointer}
+.walk-node circle.w-ring{fill:none;stroke:var(--accent);stroke-width:2;opacity:0}
+.walk-node.active-walk-node circle.w-ring{opacity:1;animation:pulseRing 1.9s cubic-bezier(.2,0,.2,1) infinite}
+.walk-timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-strong)}
+.walk-step-btn{
+  appearance:none;text-align:left;background:var(--card);border:1px solid var(--line);
+  border-radius:11px;padding:8px 10px;cursor:pointer;font:inherit;transition:all .16s ease;display:flex;flex-direction:column;gap:3px;
+}
+.walk-step-btn.active{background:var(--ink);border-color:var(--ink);color:#fffdf9}
+.walk-step-num{font-size:10.5px;font-weight:700;color:var(--accent)}
+.walk-step-btn.active .walk-step-num{color:#e6baa9}
+.walk-step-name{font-size:12px;font-weight:700;line-height:1.3}
+.walk-step-dur{font-size:10.8px;color:var(--muted)}
+.walk-step-btn.active .walk-step-dur{color:#d3cabe}
+
+.metro-line-base{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.2;transition:opacity .3s ease,stroke-width .3s ease}
+.metro-line-base.active-line{opacity:.38;stroke-width:7.5}
+.metro-line-flow{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 8;opacity:0;pointer-events:none}
+.metro-line-flow.active-line{opacity:1;animation:dashFlow 1.15s linear infinite}
+@keyframes dashFlow{to{stroke-dashoffset:-36}}
+.station-node{cursor:pointer}
+.station-node circle.pulse{fill:none;stroke:var(--accent);stroke-width:2.2;opacity:0}
+.station-node.active-station circle.pulse{opacity:1;animation:pulseRing 1.9s cubic-bezier(.2,0,.2,1) infinite}
+@keyframes pulseRing{0%{r:8;opacity:.92}100%{r:21;opacity:0}}
+.svg-legend{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;margin-top:8px;border-top:1px dashed var(--line-strong);font-size:11px;color:var(--muted)}
+.inspector-card{background:var(--paper-warm);border:1px solid var(--line);border-radius:var(--r-md);padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.inspector-title{font-family:"Noto Serif SC",Georgia,serif;font-size:17.5px;font-weight:700;margin:5px 0 0;line-height:1.42}
+.leg-list{display:grid;gap:10px;margin-top:12px}
+.leg-box{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;font-size:12.6px}
+.leg-box-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-weight:700;margin-bottom:4px}
+.leg-dir{display:inline-block;background:var(--accent-soft);color:var(--accent-dark);font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:6px;margin:2px 0 5px}
+.leg-meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;font-size:11.3px;color:var(--sage-dark);font-weight:600}
+
+/* Curated Cards */
+.beauty-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-bottom:24px}
+.beauty-card{
+  background:linear-gradient(155deg,#fffdf9 0%,#f9f2e7 100%);
+  border:1px solid rgba(179,136,77,.38);border-radius:var(--r-lg);padding:23px 25px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  box-shadow:var(--shadow-sm);position:relative;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease;
+}
+.beauty-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.beauty-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--accent))}
+.beauty-card.seongsu::before{background:linear-gradient(90deg,var(--m2),var(--sage))}
+.beauty-card.juuneedu::before{background:linear-gradient(90deg,#b3884d,#965d4c)}
+.beauty-card.seochon::before{background:linear-gradient(90deg,#965d4c,#b3884d)}
+.beauty-card.daeo::before{background:linear-gradient(90deg,#6d7e6a,#4c5d49)}
+.beauty-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px;background:#f7ebd8;color:#7e5825}
+.beauty-pill.seongsu{background:#e6f3ec;color:#1f683d}
+.beauty-pill.juuneedu,.beauty-pill.seochon{background:#f6ebe7;color:#744335}
+.beauty-pill.daeo{background:var(--sage-soft);color:var(--sage-dark)}
+
+.food-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.food-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 24px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+}
+.food-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3.5px;background:var(--accent)}
+.food-card.sage-top::before{background:var(--sage)}
+.food-day-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
+.food-kr-title{font-family:"Noto Serif SC",Georgia,serif;font-size:17.5px;font-weight:700;margin:8px 0 2px}
+.food-addr-box{background:var(--paper-warm);border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 13px;font-size:12.4px;color:var(--ink-soft);margin:10px 0;line-height:1.7}
+.kr-order-pill{background:var(--paper-warm);border:1px dashed var(--line-strong);border-radius:var(--r-sm);padding:9px 12px;font-size:12px;color:var(--ink-soft);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.food-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* Tracker */
+.tracker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tracker-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:19px 21px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:var(--shadow-sm);
+}
+.tracker-card.done{background:#f1ece2;border-color:#d4c8b8}
+.tracker-card.done h4{text-decoration:line-through;color:var(--muted)}
+.tracker-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tracker-title{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.tracker-title input[type="checkbox"]{width:18px;height:18px;margin-top:2px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.tracker-title h4{margin:0;font-size:15px;line-height:1.44}
+.badge-status{font-size:11px;font-weight:700;padding:3.5px 10px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+.badge-book{background:#f6e3de;color:#954534}
+.badge-walkin{background:#e6eef4;color:#2c5674}
+.badge-food{background:var(--sage-soft);color:var(--sage-dark)}
+.badge-beauty{background:#f7ebd8;color:#7e5825}
+.badge-opt{background:#efeae1;color:#6b6054}
+.tracker-desc{font-size:13px;color:var(--ink-soft);margin:0;line-height:1.74}
+
+/* Flights */
+.flight-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.flight-leg{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.8fr) minmax(0,1fr);align-items:center;gap:8px;margin:16px 0 14px}
+.flight-point{display:flex;flex-direction:column;gap:4px}
+.flight-destination{text-align:right;align-items:flex-end}
+.flight-middle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--accent);white-space:nowrap}
+.route-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:19px 21px;box-shadow:var(--shadow-xs)}
+.route-steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 8px;font-size:12.8px}
+.step-node{background:var(--paper-warm);border:1px solid var(--line-strong);padding:4px 10px;border-radius:8px;font-weight:600}
+.step-arrow{color:var(--accent);font-weight:700}
+
+/* Itinerary */
+.itinerary-toolbar{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:15px 20px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.progress-wrap{display:flex;align-items:center;gap:12px;flex:1;min-width:240px}
+.progress-bar-bg{flex:1;height:8px;background:var(--paper-deep);border-radius:999px;overflow:hidden;min-width:110px}
+.progress-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--sage),var(--accent));border-radius:999px;transition:width .35s ease}
+.filter-bar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.filter-btn{
+  border:1px solid var(--line-strong);background:var(--card);color:var(--ink-soft);
+  font:inherit;font-size:12px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;
+}
+.filter-btn.active{background:var(--ink);color:#fffdf9;border-color:var(--ink)}
+
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.days.focus-mode{grid-template-columns:1fr;max-width:880px;margin:0 auto}
+.day{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.day.hidden{display:none}
+.daytop{
+  padding:21px 24px;background:linear-gradient(125deg,#ede5d8,#faf6ee);
+  border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+}
+.daytop .date{font-family:"Cormorant Garamond",Georgia,serif;font-size:11.5px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+.daytop h3{font-size:18px;margin:5px 0 4px;line-height:1.4}
+.day-badge-count{
+  font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;padding:4px 11px;border-radius:999px;
+  background:rgba(255,253,249,.94);border:1px solid var(--line-strong);color:var(--ink-soft);white-space:nowrap;
+}
+.hotel-route-strip{background:#f2ebe0;border-bottom:1px solid var(--line);padding:10px 24px;font-size:12.2px;color:#56473d;line-height:1.68}
+.daybody{padding:18px 24px 24px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.stop{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px dashed var(--line)}
+.stop:last-of-type{border-bottom:0}
+.stop.checked-stop{opacity:.54}
+.stop.checked-stop .stop-title-text{text-decoration:line-through;color:var(--muted)}
+.time-col{display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+.time{font-variant-numeric:tabular-nums;font-size:12px;color:var(--accent);font-weight:700;line-height:1.3}
+.checkin-btn{
+  border:1px solid var(--line-strong);background:var(--paper-warm);color:var(--muted);
+  font:inherit;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;
+}
+.checkin-btn.done{background:var(--sage);border-color:var(--sage);color:#fff}
+.stop p{margin:4px 0;font-size:13px;color:var(--ink-soft);line-height:1.78}
+.route-note{
+  margin:9px 0 6px !important;padding:10px 13px;border-left:3px solid var(--accent);
+  border-radius:0 10px 10px 0;background:var(--paper-warm);color:#4f473f !important;font-size:12.4px !important;
+}
+body.hide-route-notes .route-note{display:none !important}
+.day-memo{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.day-memo label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px;font-weight:600}
+.day-memo textarea{min-height:62px;font-size:12.5px;padding:9px 11px;background:var(--paper-warm)}
+
+input,textarea{
+  font:inherit;border:1px solid var(--line-strong);border-radius:var(--r-sm);
+  padding:9px 11px;background:#fffdf9;color:var(--ink);width:100%;
+}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(150,93,76,.13)}
+textarea{min-height:106px;resize:vertical}
+
+/* Budget & Packing */
+.budget-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.budget-totals{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end}
+.aa-selector{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden;background:var(--paper-warm)}
+.aa-btn{border:0;background:transparent;padding:6px 12px;font:inherit;font-size:12px;font-weight:600;color:var(--ink-soft);cursor:pointer}
+.aa-btn.active{background:var(--ink);color:#fffdf9}
+.stacked-bar{height:13px;width:100%;background:var(--paper-deep);border-radius:999px;overflow:hidden;display:flex;margin-bottom:10px}
+.stacked-seg{height:100%;transition:width .4s ease}
+.stacked-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11.8px;color:var(--muted);margin-bottom:18px}
+.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.budget{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.budget-item{background:var(--paper-warm);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 15px}
+.budget-item label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:6px;font-weight:600}
+.budget-item .cny-sub{font-size:11.5px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+
+.packing-progress-box{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.packing-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.packing-toolbar{display:flex;gap:8px;flex:1;min-width:250px}
+.list{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.check{
+  display:flex;gap:10px;align-items:center;justify-content:space-between;
+  background:var(--card);border:1px solid var(--line);padding:11px 14px;border-radius:var(--r-md);
+  font-size:13.3px;cursor:pointer;
+}
+.check-left{display:flex;gap:10px;align-items:center}
+.check input[type="checkbox"]{width:17px;height:17px;accent-color:var(--sage);cursor:pointer;flex-shrink:0}
+.check.done span{text-decoration:line-through;color:var(--muted)}
+.del-item{border:0;background:transparent;color:#b5ada3;cursor:pointer;font-size:14px;padding:3px 7px;border-radius:6px}
+.del-item:hover{color:var(--accent);background:var(--accent-soft)}
+a.link{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(150,93,76,.45);font-size:12.5px;font-weight:600;display:inline-block;margin-top:4px}
+
+.reset-confirm-bar{display:none;align-items:center;gap:8px;background:#f8e8e4;border:1px solid #e0beb5;padding:6px 12px;border-radius:999px;font-size:12px;color:var(--accent-dark)}
+.reset-confirm-bar.open{display:inline-flex}
+
+/* Show-card Modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(16,15,13,.86);backdrop-filter:blur(12px);
+  display:none;align-items:center;justify-content:center;padding:20px;z-index:220;
+}
+.modal-backdrop.open{display:flex}
+.showcard-box{
+  background:linear-gradient(155deg,#24221f 0%,#161513 100%);color:#faf6ef;
+  width:100%;max-width:590px;border-radius:26px;padding:30px 28px;
+  box-shadow:var(--shadow-lg);border:1px solid rgba(255,253,249,.16);text-align:center;
+}
+.showcard-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.18em;color:#e4bcad;background:rgba(150,93,76,.22);border:1px solid rgba(228,188,173,.3);padding:5px 14px;border-radius:999px;margin-bottom:16px}
+.showcard-kr{font-size:clamp(22px,5vw,35px);font-weight:800;line-height:1.34;color:#fff;margin:6px 0 14px;word-break:keep-all;white-space:pre-line}
+.showcard-sub{font-size:15px;font-weight:600;color:#dcd3c7;margin-bottom:16px}
+.showcard-note{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 16px;font-size:13.4px;color:#ede6dc;line-height:1.75;margin-bottom:22px;text-align:left;white-space:pre-line}
+.showcard-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+#backToTopBtn{
+  position:fixed;bottom:24px;left:24px;width:40px;height:40px;border-radius:999px;
+  border:1px solid var(--line-strong);background:rgba(255,253,249,.92);color:var(--ink);
+  font-size:15px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm);
+  opacity:0;transform:translateY(10px);pointer-events:none;transition:all .22s ease;z-index:150;
+}
+#backToTopBtn.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+#backToTopBtn:hover{background:var(--ink);color:#fffdf9}
+
+#toast{
+  position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fffdf9;
+  padding:11px 20px;border-radius:999px;font-size:13px;font-weight:600;
+  box-shadow:0 12px 30px rgba(0,0,0,.24);opacity:0;transform:translateY(12px);
+  pointer-events:none;transition:all .22s ease;z-index:260;
+}
+#toast.show{opacity:1;transform:translateY(0)}
+
+footer{
+  padding:40px 7vw;background:#e7dfd1;color:var(--ink-soft);font-size:12px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-top:1px solid var(--line-strong);
+}
+
+@media(max-width:920px){
+  .intro,.grid-2,.explorer-body,.beauty-grid,.days,.tracker-grid,.food-grid,.flight-cards{grid-template-columns:1fr}
+  .budget{grid-template-columns:repeat(2,1fr)}
+  .list{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+  header{padding:58px 5vw 42px}
+  main{padding:18px 5vw 76px}
+  .budget{grid-template-columns:1fr}
+  .stop{grid-template-columns:72px minmax(0,1fr);gap:10px}
+}
+@media print{
+  body::before,#scrollProgress,#backToTopBtn,nav,.nav-actions,.packing-controls,.filter-bar,.explorer-tabs,.btn-showcard,.checkin-btn,.itinerary-toolbar,.reset-confirm-bar{display:none !important}
+  .day.hidden{display:flex !important}
+  .days{grid-template-columns:1fr !important}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<div id="scrollProgress" aria-hidden="true"></div>
+
+<header>
+  <div class="hero-inner">
+    <div class="eyebrow">A QUIET LUXURY WINTER GETAWAY · SEOUL 2027</div>
+    <h1>Seoul, <em>in the winter.</em></h1>
+    <div class="subtitle">五天四夜首尔冬日旅行手账。以明洞梅林酒店（退溪路 245 号）为起点，全程 0 打车、一卡畅行首尔地铁与市内公交：串联 <b>JUUNEEDU 明洞店</b>、<b>Buruui 庭院</b>、<b>CHICOR 明洞店</b> 与 <b>MUSINSA BEAUTY 圣水店</b> 购物与美妆/专辑朝圣、景福宫韩服妆造 + 北村 + 西村双店（<b>Second India &amp; 大悟书店</b>）、<b>弘大 AK PLAZA</b> 与木洞实弹射击、江南证件照 + 东庙复古 + <b>回基 STAR STATION</b>，以及明洞乙支路三家宝藏餐厅。</div>
+    <div class="hero-badges">
+      <div class="pill-badge">📅 2027.01.12 — 01.16 · 5 DAYS 4 NIGHTS</div>
+      <div class="pill-badge accent">🏨 明洞梅林酒店 · 退溪路 245 号</div>
+      <div class="pill-badge sage">🚶 全程 0 打车 · 地铁 + 每日行走路线图</div>
+      <div class="pill-badge beauty">💿 AK PLAZA · Buruui庭院 · STAR STATION · 💄 CHICOR &amp; MUSINSA</div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="手账主导航">
+  <div class="nav-links">
+    <a href="#overview">概览与交通卡</a>
+    <a href="#hotel">梅林酒店</a>
+    <a href="#metro-explorer">地铁与行走路线图</a>
+    <a href="#highlights">追星·美妆·餐厅</a>
+    <a href="#reservations">预约核对</a>
+    <a href="#flights">往返机场</a>
+    <a href="#itinerary">五日行程</a>
+    <a href="#budget">预算与AA</a>
+    <a href="#packing">行前清单</a>
+  </div>
+  <div class="nav-actions">
+    <span class="nav-pill nav-progress-pill" id="navProgressPill">打卡 0/28</span>
+    <span class="nav-pill save-indicator" id="saveStatus">✓ 已自动保存</span>
+    <button class="btn" type="button" onclick="window.print()">🖨️ 打印 / PDF</button>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. OVERVIEW -->
+  <section id="overview">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">OVERVIEW &amp; CLIMATE CARD GUIDE</div>
+        <h2>旅程节奏与首尔气候同行卡指南</h2>
+      </div>
+      <span class="small" id="countdownBadge">⏳ 计算出发倒计时...</span>
+    </div>
+
+    <div class="intro">
+      <div class="panel">
+        <h3>零打车五日全景：追星专辑、美妆、古宫、西村双店与射击</h3>
+        <p>下榻 <b>明洞梅林酒店（Myeongdong Merlin Hotel · 명동 멀린 호텔）</b>，双地铁站（忠武路 3/4 号线、乙支路4街 2/5 号线）步行即达，串联全城无需打车：</p>
+        <p>
+          <span class="tag beauty-tag">🧸 Day 1 晚 · JUUNEEDU 明洞店 (至21:30)</span>
+          <span class="tag beauty-tag">💿 Day 1 晚 · Buruui 庭院 (부루의뜨락 · 至22:30)</span>
+          <span class="tag beauty-tag">💄 Day 1 晚 · CHICOR 明洞店 (至23:30)</span>
+          <span class="tag">🎨 Day 1 · Beauty Play (可选) &amp; 猪蹄土豆排骨汤</span>
+          <span class="tag">👘 Day 2 · 景福宫(5号口) → 北村(17:00前) → 水刺酱蟹2号店</span>
+          <span class="tag beauty-tag">📚 Day 2 下午 · 西村 Second India &amp; 大悟书店 (1号口)</span>
+          <span class="tag beauty-tag">🛍️ Day 3 上午 · 弘大 AK PLAZA (2F WITHMUU / 5F Animate)</span>
+          <span class="tag">🔫 Day 3 下午 · 木洞实弹射击 &amp; 陵洞水芹菜</span>
+          <span class="tag beauty-tag">✨ Day 3 傍晚 · MUSINSA BEAUTY 圣水店 (700品牌+2F药房)</span>
+          <span class="tag">📸 Day 4 · 江南证件照 &amp; 东庙复古 &amp; 💿 STAR STATION (回基)</span>
+          <span class="tag">✈️ Day 5 · 13:00 准时出发 5 号线 0 换乘抵金浦</span>
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="eyebrow">SEOUL CLIMATE CARD · 首尔气候同行卡 (기후동행카드)</div>
+        <table class="editorial-table" aria-label="首尔气候同行卡费用表">
+          <thead>
+            <tr><th>项目</th><th>参考价格</th><th>折合人民币</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>实体卡 (기후동행카드)</td><td>₩ 3,000</td><td>约 ¥16</td></tr>
+            <tr><td>5日短期券 (5일권)</td><td>₩ 15,000</td><td>约 ¥79</td></tr>
+            <tr class="total-row"><td>合计 (5天无限次)</td><td>₩ 18,000</td><td>约 ¥95</td></tr>
+          </tbody>
+        </table>
+        <p class="small" style="margin:6px 0 0;line-height:1.72">
+          📍 <b>购卡方式：</b>抵达后在<b>首尔地铁站内指定售卡机或客户安全室</b>购买实体卡，再于使用当天在地铁充值机充值 5 日短期券。<br>
+          🚇 <b>适用范围：</b>覆盖首尔市内地铁（含金浦机场 5 号线）与首尔市牌照公交；<b>不含 AREX 机场铁路、机场大巴、以及红色新盆唐线</b>。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. HOTEL -->
+  <section id="hotel">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">HOTEL BASE &amp; ZERO-TAXI HUB</div>
+        <h2>明洞梅林酒店・大字出示卡与双地铁枢纽</h2>
+      </div>
+      <span class="small">245 Toegye-ro, Chungmuro 5(o)-ga, Jung-gu, Seoul</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="hotel-dark-card">
+        <div>
+          <div class="eyebrow" style="color:#e4bcad">CONCIERGE ADDRESS CARD · 酒店韩文出示卡</div>
+          <div class="kr-address">명동 멀린 호텔<br>서울특별시 중구 퇴계로 245</div>
+          <div class="kr-sub">Myeongdong Merlin Hotel · 지번: 서울 중구 충무로5가 19-5</div>
+          <div class="driver-note">
+            🚶 <b>零打车步行与推箱直梯指南：</b><br>
+            • <b>忠武路站（3/4号线）</b>：步行约 <b>6–8 分钟</b>（推大箱优先找 <b>7号口附近地面直梯 엘리베이터</b>，免爬楼梯）。<br>
+            • <b>乙支路4街站（2/5号线）</b>：步行约 <b>8–10 分钟</b>（5号线直达金浦机场与梧木桥；2号线直达弘大与圣水）。
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:2">
+          <button class="btn" style="background:#fffefa;color:#292722;border-color:#fffefa" type="button" onclick="openShowCard('HOTEL CONCIERGE CARD · 酒店大字出示卡','명동 멀린 호텔\n서울특별시 중구 퇴계로 245','明洞梅林酒店（首尔中区退溪路 245 号 / 忠武路站附近）','路人问路韩语：\n실례합니다, 충무로역 근처 명동 멀린 호텔(퇴계로 245) 어디로 가나요?\n（请问忠武路站附近的明洞梅林酒店怎么走？）\n\n• 忠武路站步行 6–8 分钟（7号口有直梯）\n• 乙支路4街站步行 8–10 分钟','https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EB%A9%80%EB%A6%B0%20%ED%98%B8%ED%85%94')">📱 大字出示韩文卡</button>
+          <button class="btn-dark" type="button" onclick="copyText('서울특별시 중구 퇴계로 245','已复制韩文道路地址')">📋 复制韩文地址</button>
+          <button class="btn-dark" type="button" onclick="copyText('명동 멀린 호텔','已复制韩文酒店名')">📋 复制酒店名</button>
+          <a class="btn-dark" href="https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EB%A9%80%EB%A6%B0%20%ED%98%B8%ED%85%94" target="_blank" rel="noopener">🟢 Naver 地图 ↗</a>
+          <a class="btn-dark" href="https://www.google.com/maps/search/?api=1&query=Myeongdong+Merlin+Hotel+245+Toegye-ro+Seoul" target="_blank" rel="noopener">🗺️ Google 地图 ↗</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>双地铁核心枢纽：全城零换乘或单次换乘</h3>
+        <div class="hub-list">
+          <div class="hub-item">
+            <div class="hub-item-title">
+              <span>① 忠武路站 (충무로역 · 步行约 6–8 分钟)</span>
+              <span><span class="line-badge l3">3号线</span> <span class="line-badge l4">4号线</span></span>
+            </div>
+            <p>• <span class="line-badge l3">3号线</span> 往<b>大化(대화)</b>方向 <b>4 站</b> → <b>景福宫站 5 号口 / 1 号口</b>；<br>
+            • <span class="line-badge l3">3号线</span> 往<b>梧琴(오금)</b>方向 <b>5 站</b> → <b>狎鸥亭站</b>（江南/清潭洞）；<br>
+            • <span class="line-badge l4">4号线</span> 往<b>首尔站/舍堂/乌耳岛</b>方向 <b>1 站</b> → <b>明洞站</b>。</p>
+          </div>
+          <div class="hub-item">
+            <div class="hub-item-title">
+              <span>② 乙支路4街站 (을지로4가역 · 步行约 8–10 分钟)</span>
+              <span><span class="line-badge l2">2号线</span> <span class="line-badge l5">5号线</span></span>
+            </div>
+            <p>• <span class="line-badge l5">5号线</span> <b>0 换乘直达</b>金浦机场（约 45 分）与梧木桥（木洞射击场）；<br>
+            • <span class="line-badge l2">2号线</span> 外环直达<b>弘大入口站</b>（AK PLAZA），内环直达<b>圣水站</b>（MUSINSA BEAUTY）与<b>乙支路3街站</b>（陵洞水芹菜）。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE ROUTE SANDBOX -->
+  <section id="metro-explorer">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">VISUAL WALKING &amp; TRANSIT MAPS · DUAL-MODE EXPLORER</div>
+        <h2>交互式路线沙盘：全城地铁动线 ⇄ 每日街区行走路线图</h2>
+      </div>
+      <span class="small">切换模式一目了然：看清「出哪号口 → 往哪走 → 经过什么地标 → 走几分钟」</span>
+    </div>
+
+    <div class="explorer-shell">
+      <div class="explorer-mode-bar">
+        <div class="mode-switch" role="tablist" aria-label="切换地铁或步行视图">
+          <button class="mode-btn active" id="modeBtnWalk" type="button" onclick="switchExplorerMode('walk')">🚶 每日街区行走路线图</button>
+          <button class="mode-btn" id="modeBtnMetro" type="button" onclick="switchExplorerMode('metro')">🚇 全城地铁动线沙盘</button>
+        </div>
+        <span class="small" id="explorerModeHint">💡 点击路线图上的任意编号节点或下方步数卡片，即可查看韩文地址、出口与出示卡</span>
+      </div>
+
+      <div class="explorer-tabs" role="tablist" aria-label="选择日期动线">
+        <button class="exp-tab active" data-exp-day="d1" type="button" onclick="selectExplorerDay('d1',this)">Day 1 · 机场 → 酒店 → JUUNEEDU / Buruui庭院 / CHICOR</button>
+        <button class="exp-tab" data-exp-day="d2" type="button" onclick="selectExplorerDay('d2',this)">Day 2 · 景福宫 → 北村 → 西村双店 → 酱蟹</button>
+        <button class="exp-tab" data-exp-day="d3" type="button" onclick="selectExplorerDay('d3',this)">Day 3 · 弘大AK PLAZA → 木洞射击 → 圣水MUSINSA → 乙支路3街</button>
+        <button class="exp-tab" data-exp-day="d4" type="button" onclick="selectExplorerDay('d4',this)">Day 4 · 狎鸥亭 → 东庙 → 回基STAR STATION → 忠武路</button>
+        <button class="exp-tab" data-exp-day="d5" type="button" onclick="selectExplorerDay('d5',this)">Day 5 · 明洞补货 → 5号线直达金浦</button>
+      </div>
+
+      <div class="explorer-body">
+        <div class="svg-stage" id="walkStage">
+          <div>
+            <div class="walk-header-strip">
+              <strong style="font-size:13.5px;color:var(--ink)" id="walkMapTitle">Day 1 街区行走路线示意图</strong>
+              <span class="walk-badge-summary" id="walkMapMeta">🚶 零打车步行闭环</span>
+            </div>
+            <div id="walkSvgContainer"></div>
+          </div>
+          <div class="walk-timeline" id="walkStepTimeline" aria-label="逐段步行步骤时间轴"></div>
+        </div>
+
+        <div class="svg-stage stage-hidden" id="metroStage">
+          <div class="metro-viewport" id="metroViewport" aria-label="可缩放拖动的首尔地铁动线图">
+            <div class="metro-zoom-toolbar" role="group" aria-label="地图缩放控制">
+              <button type="button" onclick="metroZoomBy(1.22)">＋ 放大</button>
+              <button type="button" onclick="metroZoomBy(1/1.22)">－ 缩小</button>
+              <button type="button" onclick="metroZoomReset()">⟲ 重置居中</button>
+              <button type="button" onclick="toggleMetroFullscreen()">⤢ 宽屏展开</button>
+            </div>
+            <svg id="metroMapSvg" viewBox="0 0 740 385" preserveAspectRatio="xMidYMid meet" role="img" aria-label="首尔五日行程地铁线路交互沙盘">
+              <rect width="740" height="385" fill="#fbf8f2" rx="12"/>
+              <path d="M 88 26 Q 178 214 316 266 T 706 254" fill="none" stroke="#dbe7ee" stroke-width="22" stroke-linecap="round"/>
+              <text x="278" y="256" font-size="9.5" fill="#7690a0" font-weight="700" letter-spacing="2.5">HAN RIVER · 汉江</text>
+
+              <path id="base-m5" class="metro-line-base" stroke="#996cac" d="M 52 196 L 122 254 L 188 228 L 432 146 L 574 178"/>
+              <path id="flow-m5" class="metro-line-flow" stroke="#996cac" d="M 52 196 L 122 254 L 188 228 L 432 146 L 574 178"/>
+
+              <path id="base-m2" class="metro-line-base" stroke="#00a84d" d="M 188 228 L 164 134 L 358 126 L 432 146 L 574 178 L 668 198"/>
+              <path id="flow-m2" class="metro-line-flow" stroke="#00a84d" d="M 188 228 L 164 134 L 358 126 L 432 146 L 574 178 L 668 198"/>
+
+              <path id="base-m3" class="metro-line-base" stroke="#ef7c1c" d="M 276 58 L 352 62 L 358 126 L 368 182 L 442 236 L 488 326"/>
+              <path id="flow-m3" class="metro-line-flow" stroke="#ef7c1c" d="M 276 58 L 352 62 L 358 126 L 368 182 L 442 236 L 488 326"/>
+
+              <path id="base-m4" class="metro-line-base" stroke="#00a5de" d="M 290 186 L 368 182 L 488 102"/>
+              <path id="flow-m4" class="metro-line-flow" stroke="#00a5de" d="M 290 186 L 368 182 L 488 102"/>
+
+              <path id="base-m1" class="metro-line-base" stroke="#0052a4" d="M 488 102 L 564 72 L 666 44"/>
+              <path id="flow-m1" class="metro-line-flow" stroke="#0052a4" d="M 488 102 L 564 72 L 666 44"/>
+
+              <path id="base-m6" class="metro-line-base" stroke="#cd7c2f" d="M 442 236 L 564 72"/>
+              <path id="flow-m6" class="metro-line-flow" stroke="#cd7c2f" d="M 442 236 L 564 72"/>
+
+              <path d="M 368 182 L 432 146" stroke="rgba(149,100,84,0.22)" stroke-width="28" stroke-linecap="round"/>
+
+              <g class="station-node" data-st="gimpo" onclick="inspectStation('gimpo')">
+                <circle class="pulse" cx="52" cy="196" r="8"/><circle class="dot" cx="52" cy="196" r="7.5" fill="#996cac" stroke="#fff" stroke-width="2.5"/>
+                <text x="52" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="#292722">金浦机场 GMP</text>
+                <text x="52" y="217" text-anchor="middle" font-size="9.5" fill="#7b756c">L5 0换乘</text>
+              </g>
+
+              <g class="station-node" data-st="omokgyo" onclick="inspectStation('omokgyo')">
+                <circle class="pulse" cx="122" cy="254" r="8"/><circle class="dot" cx="122" cy="254" r="7.5" fill="#996cac" stroke="#fff" stroke-width="2.5"/>
+                <text x="122" y="275" text-anchor="middle" font-size="11" font-weight="700" fill="#292722">梧木桥 (3号口)</text>
+                <text x="122" y="288" text-anchor="middle" font-size="9.5" fill="#7b756c">木洞实弹射击</text>
+              </g>
+
+              <g class="station-node" data-st="ydpgu" onclick="inspectStation('ydpgu')">
+                <circle class="pulse" cx="188" cy="228" r="7.5"/><circle class="dot" cx="188" cy="228" r="6.8" fill="#00a84d" stroke="#fff" stroke-width="2.2"/>
+                <text x="200" y="232" text-anchor="start" font-size="10" font-weight="700" fill="#4e4a43">永登浦区厅 (L2⇄L5)</text>
+              </g>
+
+              <g class="station-node" data-st="hongik" onclick="inspectStation('hongik')">
+                <circle class="pulse" cx="164" cy="134" r="8.5"/><circle class="dot" cx="164" cy="134" r="8" fill="#00a84d" stroke="#fff" stroke-width="2.5"/>
+                <text x="164" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#1f683d">🛍️ 弘大入口 (4/5号口)</text>
+                <text x="164" y="154" text-anchor="middle" font-size="9.3" fill="#1f683d" font-weight="600">AK PLAZA · WITHMUU</text>
+              </g>
+
+              <g class="station-node" data-st="myeongdong" onclick="inspectStation('myeongdong')">
+                <circle class="pulse" cx="290" cy="186" r="8"/><circle class="dot" cx="290" cy="186" r="7.5" fill="#00a5de" stroke="#fff" stroke-width="2.5"/>
+                <text x="275" y="180" text-anchor="end" font-size="11" font-weight="700" fill="#292722">明洞</text>
+                <text x="275" y="193" text-anchor="end" font-size="9.2" fill="#805c29" font-weight="600">Buruui庭院 / CHICOR</text>
+              </g>
+
+              <g class="station-node" data-st="gyeongbok" onclick="inspectStation('gyeongbok')">
+                <circle class="pulse" cx="276" cy="58" r="8.5"/><circle class="dot" cx="276" cy="58" r="7.8" fill="#ef7c1c" stroke="#fff" stroke-width="2.5"/>
+                <text x="268" y="34" text-anchor="middle" font-size="10.8" font-weight="800" fill="#292722">景福宫 (5号口·宫 / 1号口·西村)</text>
+                <text x="268" y="80" text-anchor="middle" font-size="9.2" fill="#956454" font-weight="700">Second India · 大悟书店</text>
+              </g>
+
+              <g class="station-node" data-st="anguk" onclick="inspectStation('anguk')">
+                <circle class="pulse" cx="352" cy="62" r="8"/><circle class="dot" cx="352" cy="62" r="7.2" fill="#ef7c1c" stroke="#fff" stroke-width="2.4"/>
+                <text x="366" y="54" text-anchor="start" font-size="10.8" font-weight="700" fill="#292722">安国站</text>
+                <text x="366" y="67" text-anchor="start" font-size="9.2" fill="#778474" font-weight="600">北村 (17:00前)</text>
+              </g>
+
+              <g class="station-node" data-st="euljiro3" onclick="inspectStation('euljiro3')">
+                <circle class="pulse" cx="358" cy="126" r="7.5"/><circle class="dot" cx="358" cy="126" r="7" fill="#00a84d" stroke="#fff" stroke-width="2.3"/>
+                <text x="344" y="119" text-anchor="end" font-size="10.5" font-weight="700" fill="#292722">乙支路3街 (10号口)</text>
+                <text x="344" y="132" text-anchor="end" font-size="9.2" fill="#536350" font-weight="600">陵洞水芹菜</text>
+              </g>
+
+              <g class="station-node" data-st="chungmuro" onclick="inspectStation('chungmuro')">
+                <circle class="pulse" cx="368" cy="182" r="8.5"/><circle class="dot" cx="368" cy="182" r="8" fill="#956454" stroke="#fff" stroke-width="2.5"/>
+                <text x="364" y="204" text-anchor="middle" font-size="11" font-weight="800" fill="#764c3e">🏨 忠武路 (梅林酒店)</text>
+              </g>
+
+              <g class="station-node" data-st="euljiro4" onclick="inspectStation('euljiro4')">
+                <circle class="pulse" cx="432" cy="146" r="8"/><circle class="dot" cx="432" cy="146" r="7.2" fill="#996cac" stroke="#fff" stroke-width="2.4"/>
+                <text x="430" y="130" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5d3f6b">乙支路4街 (酒店)</text>
+              </g>
+
+              <g class="station-node" data-st="dongdaemun" onclick="inspectStation('dongdaemun')">
+                <circle class="pulse" cx="488" cy="102" r="7"/><circle class="dot" cx="488" cy="102" r="6.2" fill="#00a5de" stroke="#fff" stroke-width="2.2"/>
+                <text x="478" y="88" text-anchor="end" font-size="10.5" font-weight="700" fill="#4e4a43">东大门</text>
+              </g>
+
+              <g class="station-node" data-st="dongmyo" onclick="inspectStation('dongmyo')">
+                <circle class="pulse" cx="564" cy="72" r="8"/><circle class="dot" cx="564" cy="72" r="7.5" fill="#cd7c2f" stroke="#fff" stroke-width="2.5"/>
+                <text x="556" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#292722">东庙前 (3号口)</text>
+                <text x="572" y="86" text-anchor="start" font-size="9.5" fill="#7b756c">复古淘货</text>
+              </g>
+
+              <g class="station-node" data-st="hoegi" onclick="inspectStation('hoegi')">
+                <circle class="pulse" cx="666" cy="44" r="8.5"/><circle class="dot" cx="666" cy="44" r="7.8" fill="#0052a4" stroke="#fff" stroke-width="2.5"/>
+                <text x="666" y="25" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0052a4">💿 回基站 (1号线)</text>
+                <text x="666" y="63" text-anchor="middle" font-size="9.2" fill="#0052a4" font-weight="600">STAR STATION</text>
+              </g>
+
+              <g class="station-node" data-st="yaksu" onclick="inspectStation('yaksu')">
+                <circle class="pulse" cx="442" cy="236" r="7"/><circle class="dot" cx="442" cy="236" r="6.4" fill="#ef7c1c" stroke="#fff" stroke-width="2.2"/>
+                <text x="428" y="241" text-anchor="end" font-size="10.5" font-weight="700" fill="#4e4a43">药水换乘</text>
+              </g>
+
+              <g class="station-node" data-st="apgujeong" onclick="inspectStation('apgujeong')">
+                <circle class="pulse" cx="488" cy="326" r="8"/><circle class="dot" cx="488" cy="326" r="7.5" fill="#ef7c1c" stroke="#fff" stroke-width="2.5"/>
+                <text x="488" y="348" text-anchor="middle" font-size="11" font-weight="700" fill="#292722">狎鸥亭 / 江南</text>
+                <text x="488" y="361" text-anchor="middle" font-size="9.5" fill="#7b756c">证件照 &amp; 人生四格</text>
+              </g>
+
+              <g class="station-node" data-st="wangsimni" onclick="inspectStation('wangsimni')">
+                <circle class="pulse" cx="574" cy="178" r="7.5"/><circle class="dot" cx="574" cy="178" r="6.8" fill="#00a84d" stroke="#fff" stroke-width="2.2"/>
+                <text x="574" y="159" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4e4a43">往十里 (L5⇄L2)</text>
+              </g>
+
+              <g class="station-node" data-st="seongsu" onclick="inspectStation('seongsu')">
+                <circle class="pulse" cx="668" cy="198" r="8.5"/><circle class="dot" cx="668" cy="198" r="8" fill="#00a84d" stroke="#fff" stroke-width="2.5"/>
+                <text x="668" y="220" text-anchor="middle" font-size="11" font-weight="800" fill="#1f683d">💄 圣水 (3号口)</text>
+                <text x="668" y="233" text-anchor="middle" font-size="9.5" fill="#1f683d" font-weight="600">MUSINSA BEAUTY</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="svg-legend">
+            <span><span class="line-badge l1">1号线</span> 东大门⇄东庙⇄回基</span>
+            <span><span class="line-badge l2">2号线</span> 永登浦区厅⇄弘大⇄乙支路3/4街⇄往十里⇄圣水</span>
+            <span><span class="line-badge l3">3号线</span> 景福宫⇄安国⇄忠武路⇄狎鸥亭</span>
+            <span><span class="line-badge l4">4号线</span> 明洞⇄忠武路⇄东大门</span>
+            <span><span class="line-badge l5">5号线</span> 金浦⇄梧木桥⇄永登浦区厅⇄乙支路4街⇄往十里</span>
+            <span><span class="line-badge l6">6号线</span> 药水→东庙前</span>
+          </div>
+        </div>
+
+        <div class="inspector-card" id="routeInspector" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CURATED SHOWCASE -->
+  <section id="highlights">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">K-POP ALBUM, SHOPPING &amp; K-BEAUTY EDIT</div>
+        <h2>追星专辑・购物与美妆专卡（6 大核心门店）</h2>
+      </div>
+      <span class="small">含 AK PLAZA 弘大、Buruui 庭院、STAR STATION、JUUNEEDU、CHICOR 与 MUSINSA 圣水</span>
+    </div>
+
+    <div class="beauty-grid">
+      <div class="beauty-card juuneedu">
+        <div>
+          <span class="beauty-pill juuneedu">🧸 DAY 1 晚上 · 营业至 21:30</span>
+          <div class="food-kr-title">① JUUNEEDU 明洞店</div>
+          <div class="small" style="font-weight:700;color:var(--accent)">쥬니쥬 명동점 (JUUNEEDU Myeongdong) · TEL: 070-4131-7089</div>
+          <div class="food-addr-box">
+            📍 <b>韩文地址：</b>서울특별시 중구 명동6길 2（首尔中区明洞6街 2 号）<br>
+            ⏰ <b>营业时间：</b>每天 <b>10:30 – 21:30</b><br>
+            🚶 <b>零打车动线：</b>晚餐后步行约 <b>5–6 分钟</b>抵达；逛完再步行约 <b>3–4 分钟</b>到 Buruui 庭院与 CHICOR。
+          </div>
+          <p class="tracker-desc">🛏️ <b>逛店亮点：</b>睡衣与居家服 showroom，适合挑选轻便实用的韩国伴手礼。</p>
+        </div>
+        <div class="food-actions">
+          <button class="btn btn-showcard" type="button" onclick="openShowCard('DAY 1 晚上 · JUUNEEDU 明洞店出示卡','쥬니쥬 명동점\n서울특별시 중구 명동6길 2\nTEL: 070-4131-7089','JUUNEEDU 明洞店（10:30–21:30）','• 晚餐后步行约 5–6 分钟，逛完步行 3–4 分钟到 Buruui 庭院与 CHICOR。','https://map.naver.com/p/search/%EC%A5%AC%EB%8B%88%EC%A5%AC%20%EB%AA%85%EB%8F%99%EC%A0%90')">📱 大字出示</button>
+          <button class="btn" type="button" onclick="copyText('서울특별시 중구 명동6길 2','已复制 JUUNEEDU 地址')">📋 复制地址</button>
+          <a class="btn btn-accent" href="https://map.naver.com/p/search/%EC%A5%AC%EB%8B%88%EC%A5%AC%20%EB%AA%85%EB%8F%99%EC%A0%90" target="_blank" rel="noopener">🟢 Naver ↗</a>
+        </div>
+      </div>
+
+      <div class="beauty-card">
+        <div>
+          <span class="beauty-pill">💿 DAY 1 晚上 · 营业至 22:30 · 明洞步行圈</span>
+          <div class="food-kr-title">② Buruui 庭院（明洞老牌专辑店）</div>
+          <div class="small" style="font-weight:700;color:var(--accent)">부루의뜨락 (Buruttrak) · TEL: 02-776-6353</div>
+          <div class="food-addr-box">
+            📍 <b>韩文地址：</b>서울특별시 중구 명동8나길 37-1（首尔中区明洞8na街 37-1）<br>
+            ⏰ <b>营业时间：</b>周一至周六 <b>10:00 – 22:30</b>（周日 11:00 开门）<br>
+            🚶 <b>零打车动线：</b>距离 JUUNEEDU 与 CHICOR 明洞店步行仅 <b>3–5 分钟</b>，Day 1 晚饭后一站式顺路逛完。
+          </div>
+          <p class="tracker-desc">🎶 <b>逛店亮点：</b>明洞老牌 K-POP 实体唱片与中古专辑宝库，新专、绝版老专与周边齐全。</p>
+        </div>
+        <div class="food-actions">
+          <button class="btn btn-showcard" type="button" onclick="openShowCard('DAY 1 晚上 · Buruui 庭院出示卡','부루의뜨락\n서울특별시 중구 명동8나길 37-1\nTEL: 02-776-6353','Buruui 庭院（营业至 22:30 · 明洞核心区）','• 距离 JUUNEEDU 与 CHICOR 明洞店步行仅 3–5 分钟。','https://map.naver.com/p/search/%EB%B6%80%EB%A3%A8%EC%9D%98%EB%9C%A8%EB%9D%BD')">📱 大字出示</button>
+          <button class="btn" type="button" onclick="copyText('서울특별시 중구 명동8나길 37-1','已复制 Buruui 庭院地址')">📋 复制地址</button>
+          <a class="btn btn-accent" href="https://map.naver.com/p/search/%EB%B6%80%EB%A3%A8%EC%9D%98%EB%9C%A8%EB%9D%BD" target="_blank" rel="noopener">🟢 Naver ↗</a>
+        </div>
+      </div>
+
+      <div class="beauty-card">
+        <div>
+          <span class="beauty-pill">💄 DAY 1 晚上 · 营业至 23:30 · 深夜友好</span>
+          <div class="food-kr-title">③ CHICOR 明洞店</div>
+          <div class="small" style="font-weight:700;color:var(--accent)">시코르 명동점 (CHICOR Myeongdong) · TEL: 02-318-1139</div>
+          <div class="food-addr-box">
+            📍 <b>韩文地址：</b>서울특별시 중구 명동길 48 1층（明洞街 48 号 1 楼）<br>
+            ⏰ <b>营业时间：</b>每天 <b>11:00 – 23:30</b><br>
+            🚶 <b>零打车动线：</b>从 Buruui 庭院步行约 <b>3 分钟</b>即达；逛完步行 <b>15–18 分钟</b>回明洞梅林酒店。
+          </div>
+          <p class="tracker-desc">✨ <b>逛店亮点：</b>集合韩国热门彩妆与香氛，满 <b>₩15,000</b> 出示<b>护照原件</b>支持退税！</p>
+        </div>
+        <div class="food-actions">
+          <button class="btn btn-showcard" type="button" onclick="openShowCard('DAY 1 晚上 · CHICOR 明洞店出示卡','시코르 명동점\n서울특별시 중구 명동길 48 1층\nTEL: 02-318-1139','CHICOR 明洞店（11:00 – 23:30）','• 满 ₩15,000 结账出示护照支持退税：텍스 리펀드 가능할까요?','https://map.naver.com/p/search/%EC%8B%9C%EC%BD%94%EB%A5%B4%20%EB%AA%85%EB%8F%99%EC%A0%90')">📱 大字出示</button>
+          <button class="btn" type="button" onclick="copyText('서울특별시 중구 명동길 48','已复制 CHICOR 地址')">📋 复制地址</button>
+          <a class="btn btn-accent" href="https://map.naver.com/p/search/%EC%8B%9C%EC%BD%94%EB%A5%B4%20%EB%AA%85%EB%8F%99%EC%A0%90" target="_blank" rel="noopener">🟢 Naver ↗</a>
+        </div>
+      </div>
+
+      <div class="beauty-card seongsu">
+        <div>
+          <span class="beauty-pill seongsu">🛍️ DAY 3 上午 · 11:00开门 · 2号线直达</span>
+          <div class="food-kr-title">④ AK PLAZA 弘大店（2F WITHMUU 等）</div>
+          <div class="small" style="font-weight:700;color:#1f683d">AK플라자 홍대 (AK PLAZA Hongdae) · 弘大入口站 4/5 号口</div>
+          <div class="food-addr-box">
+            📍 <b>韩文地址：</b>서울특별시 마포구 양화로 188（麻浦区杨花路 188 号）<br>
+            ⏰ <b>营业时间：</b>周一至周五 <b>11:00 – 22:00</b>（周末 10:30 – 22:00）<br>
+            🚇 <b>零打车动线：</b>乙支路4街乘 <span class="line-badge l2">2号线</span>（外环 8 站约 16 分钟）直达<b>弘大入口站 4/5 号口</b>；逛完乘 2 号线 3 站至永登浦区厅转 <span class="line-badge l5">5号线</span> 2 站直达木洞射击场！
+          </div>
+          <p class="tracker-desc">✨ <b>逛店亮点：</b>2 楼热门 K-POP 周边专辑店 <b>WITHMUU</b> + 5 楼 Animate 二次元潮玩集合。</p>
+        </div>
+        <div class="food-actions">
+          <button class="btn btn-showcard" type="button" onclick="openShowCard('DAY 3 上午 · AK PLAZA 弘大店出示卡','AK플라자 홍대 (위드뮤 2층)\n서울특별시 마포구 양화로 188','AK PLAZA 弘大店（周四 11:00–22:00 · 弘大入口站 4/5 号口）','• 13:15 离开后搭 2 号线外环 3 站至永登浦区厅，换 5 号线 2 站至梧木桥站赴木洞射击场。','https://map.naver.com/p/search/AK%ED%94%8C%EB%9D%BC%EC%9E%90%20%ED%99%8D%EB%8C%80')">📱 大字出示</button>
+          <button class="btn" type="button" onclick="copyText('서울특별시 마포구 양화로 188','已复制 AK PLAZA 地址')">📋 复制地址</button>
+          <a class="btn btn-accent" href="https://map.naver.com/p/search/AK%ED%94%8C%EB%9D%BC%EC%9E%90%20%ED%99%8D%EB%8C%80" target="_blank" rel="noopener">🟢 Naver ↗</a>
+        </div>
+      </div>
+
+      <div class="beauty-card seongsu">
+        <div>
+          <span class="beauty-pill seongsu">✨ DAY 3 傍晚 · 2026年11月新开业 400坪双层旗舰</span>
+          <div class="food-kr-title">⑤ MUSINSA BEAUTY 圣水店</div>
+          <div class="small" style="font-weight:700;color:#1f683d">무신사 뷰티 성수 (MUSINSA BEAUTY Seongsu)</div>
+          <div class="food-addr-box">
+            📍 <b>韩文地址：</b>서울 성동구 연무장길 87 1F–2F（城东区延武场街 87 号 1–2 楼）<br>
+            ⏰ <b>营业时间：</b>每天 <b>10:00 – 22:00</b><br>
+            🚇 <b>零打车动线：</b>地铁 <span class="line-badge l2">2号线</span> <b>圣水站 3 号出口</b>步行约 <b>6–10 分钟</b>；逛完乘 2 号线外环 8 站 0 换乘直达乙支路3街吃陵洞水芹菜！
+          </div>
+          <p class="tracker-desc">🌿 <b>逛店亮点：</b>汇集约 <b>700 个品牌</b> + 2F 美妆药房（<b>뷰티온누리약국</b>），满 <b>₩15,000</b> 带护照支持退税！</p>
+        </div>
+        <div class="food-actions">
+          <button class="btn btn-showcard" type="button" onclick="openShowCard('DAY 3 傍晚 · MUSINSA BEAUTY 圣水店出示卡','무신사 뷰티 성수\n서울 성동구 연무장길 87 1F–2F','MUSINSA BEAUTY 圣水店（10:00 – 22:00 · 圣水站 3 号口）','• 700品牌 + 2F 美妆药房 (뷰티온누리약국)，满 ₩15,000 出示护照支持退税。','https://map.naver.com/p/search/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EB%B7%B0%ED%8B%B0%20%EC%84%B1%EC%88%98')">📱 大字出示</button>
+          <button class="btn" type="button" onclick="copyText('서울 성동구 연무장길 87','已复制圣水店地址')">📋 复制地址</button>
+          <a class="btn btn-accent" href="https://map.naver.com/p/search/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EB%B7%B0%ED%8B%B0%20%EC%84%B1%EC%88%98" target="_blank" rel="noopener">🟢 Naver ↗</a>
+        </div>
+      </div>
+
+      <div class="beauty-card seochon">
+        <div>
+          <span class="beauty-pill seochon">🌟 DAY 4 下午 · 营业至 23:00 · 1号线直达回基</span>
+          <div class="food-kr-title">⑥ STAR STATION（回基店）</div>
+          <div class="small" style="font-weight:700;color:var(--accent)">스타스테이션 (STAR STATION) · 庆熙大学/回基站</div>
+          <div class="food-addr-box">
+            📍 <b>韩文地址：</b>서울특별시 동대문구 회기로 143-1 1층（东大门区回基路 143-1 1楼）<br>
+            ⏰ <b>营业时间：</b>每天 <b>10:00 – 23:00</b><br>
+            🚇 <b>零打车动线：</b>Day 4 逛完东庙后，从<b>东庙前站</b>搭 <span class="line-badge l1">1号线</span>（往逍遥山/清凉里方向 <b>4 站约 8 分钟</b>）至<b>回基站（회기역）</b>步行 8–10 分钟即达！
+          </div>
+          <p class="tracker-desc">💫 <b>逛店亮点：</b>营业至深夜 23:00 的人气追星周边与专辑小店，接在 16:00 结束的东庙淘货之后时间极其宽裕。</p>
+        </div>
+        <div class="food-actions">
+          <button class="btn btn-showcard" type="button" onclick="openShowCard('DAY 4 下午 · STAR STATION 出示卡','스타스테이션\n서울특별시 동대문구 회기로 143-1 1층','STAR STATION 回基店（10:00–23:00 · 回基站步行 8–10 分钟）','• 从东庙前站乘 1 号线（往逍遥山/清凉里方向 4 站）至回基站。\n• 回程乘 1 号线（5站）至东大门换 4 号线回忠武路。','https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98%20%ED%9A%8C%EA%B8%B0')">📱 大字出示</button>
+          <button class="btn" type="button" onclick="copyText('서울특별시 동대문구 회기로 143-1','已复制 STAR STATION 地址')">📋 复制地址</button>
+          <a class="btn btn-accent" href="https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98%20%ED%9A%8C%EA%B8%B0" target="_blank" rel="noopener">🟢 Naver ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seochon Double-Shop -->
+    <div id="seochon-spots" style="scroll-margin-top:92px">
+      <div class="section-head" style="margin-top:34px">
+        <div>
+          <div class="eyebrow">DAY 2 AFTERNOON · SEOCHON DOUBLE CHECK-IN</div>
+          <h2>西村双店专卡：Second India &amp; 大悟书店（景福宫站 1 号口）</h2>
+        </div>
+        <span class="small">先逛完北村再坐 1 站地铁回景福宫站 1 号口，彻底告别北村 17:00 限流焦虑</span>
+      </div>
+
+      <div class="beauty-grid">
+        <div class="beauty-card seochon">
+          <div>
+            <span class="beauty-pill seochon">🧵 DAY 2 下午 15:15 · 周三 12:00–19:00</span>
+            <div class="food-kr-title">① Second India（西村印度布艺杂货）</div>
+            <div class="small" style="font-weight:700;color:var(--accent)">두번째인도 (Second India) · 社稷派出所对面</div>
+            <div class="food-addr-box">
+              📍 <b>韩文地址：</b>서울 종로구 필운대로 25 1층（社稷派出所 사직파출소 对面）<br>
+              ⏰ <b>周三营业：</b><b>12:00 – 19:00</b>（支持刷卡 / NFC 支付）<br>
+              🚶 <b>步行衔接：</b>安国站乘 <span class="line-badge l3">3号线</span> 1 站回<b>景福宫站 1 号出口</b>即达；逛完向北步行 <b>5–8 分钟</b>直达大悟书店！
+            </div>
+            <p class="tracker-desc">✨ <b>逛店亮点：</b>西村高人气印度手工布艺与异域杂货买手店。</p>
+          </div>
+          <div class="food-actions">
+            <button class="btn btn-showcard" type="button" onclick="openShowCard('DAY 2 下午 · 西村 Second India 出示卡','두번째인도\n서울 종로구 필운대로 25 1층\n(사직파출소 맞은편)','Second India（周三 12:00–19:00 · 景福宫站 1 号出口）','• 逛完沿西村街巷步行约 5–8 分钟即达大悟书店（대오서점）。','https://map.naver.com/p/search/%EB%91%90%EB%B2%88%EC%A7%B8%EC%9D%B8%EB%8F%84')">📱 大字出示</button>
+            <button class="btn" type="button" onclick="copyText('서울 종로구 필운대로 25','已复制 Second India 地址')">📋 复制地址</button>
+            <a class="btn btn-accent" href="https://map.naver.com/p/search/%EB%91%90%EB%B2%88%EC%A7%B8%EC%9D%B8%EB%8F%84" target="_blank" rel="noopener">🟢 Naver ↗</a>
+          </div>
+        </div>
+
+        <div class="beauty-card daeo">
+          <div>
+            <span class="beauty-pill daeo">📚 DAY 2 傍晚 16:20 · 每天 12:00–20:00</span>
+            <div class="food-kr-title">② 大悟书店（西村复古书店咖啡馆）</div>
+            <div class="small" style="font-weight:700;color:var(--sage-dark)">대오서점 (Dae-o Bookstore) · ⚠️ 注意是 대오서점 非 대오사점</div>
+            <div class="food-addr-box">
+              📍 <b>正确韩文：</b><b>대오서점</b>（서울 종로구 자하문로7길 55）<br>
+              ⏰ <b>营业时间：</b>每天 <b>12:00 – 20:00</b><br>
+              🚶 <b>步行衔接：</b>从 Second India 步行 <b>5–8 分钟</b>可达；拍完步行回景福宫站搭 <span class="line-badge l3">3号线</span> 4 站回忠武路吃酱蟹！
+            </div>
+            <p class="tracker-desc">☕ <b>入内规则：</b>需消费饮品或购买明信片入内；<b>仅限手机日常留念拍摄</b>，禁商业拍摄及大型设备。</p>
+          </div>
+          <div class="food-actions">
+            <button class="btn btn-showcard" type="button" onclick="openShowCard('DAY 2 傍晚 · 西村大悟书店出示卡','대오서점\n서울 종로구 자하문로7길 55\n따뜻한 음료 주문하고 사진 찍어도 될까요?','大悟书店（12:00–20:00 · ⚠️ 正确韩文 대오서점）','• 需点饮品或买明信片入内，仅限手机日常留念拍摄。','https://map.naver.com/p/search/%EB%8C%80%EC%98%A4%EC%84%9C%EC%A0%90')">📱 大字出示</button>
+            <button class="btn" type="button" onclick="copyText('대오서점','已复制 대오서점')">📋 复制 대오서점</button>
+            <a class="btn btn-accent" href="https://map.naver.com/p/search/%EB%8C%80%EC%98%A4%EC%84%9C%EC%A0%90" target="_blank" rel="noopener">🟢 Naver ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Target Restaurants -->
+    <div id="restaurants" style="scroll-margin-top:92px">
+      <div class="section-head" style="margin-top:34px">
+        <div>
+          <div class="eyebrow">MYEONGDONG &amp; EULJIRO DINING TARGETS</div>
+          <h2>明洞 &amp; 乙支路三家目标餐厅专卡</h2>
+        </div>
+        <span class="small">全部位于明洞梅林酒店步行圈内 · 均配备大字点单出示卡</span>
+      </div>
+
+      <div class="food-grid">
+        <div class="food-card">
+          <div>
+            <span class="food-day-pill">🔥 DAY 1 晚餐 · 乙支路2街</span>
+            <div class="food-kr-title">① 猪蹄夜市＆明洞土豆排骨汤</div>
+            <div class="small" style="font-weight:700;color:var(--accent)">족발야시장 &amp; 명동감자탕</div>
+            <div class="food-addr-box">
+              📍 <b>地址：</b>서울특별시 중구 명동9가길 10（乙支路2街）<br>
+              🚶 <b>衔接：</b>吃完步行 <b>5–6 分钟</b>即可顺路逛 <b>JUUNEEDU → Buruui 庭院 → CHICOR</b>。
+            </div>
+            <p class="tracker-desc">热气腾腾的紫苏籽粉土豆脊骨汤（명동감자탕）配软糯卤猪蹄（족발）。</p>
+          </div>
+          <div class="food-actions">
+            <button class="btn btn-showcard" type="button" onclick="openShowCard('DAY 1 晚餐大字出示卡','족발야시장 & 명동감자탕\n서울특별시 중구 명동9가길 10','猪蹄夜市＆明洞土豆排骨汤（乙支路2街）','点单韩语：감자탕 소(小)자 하나랑 볶음밥 주세요.','https://map.naver.com/p/search/%EC%A1%B1%EB%B0%9C%EC%95%BC%EC%8B%9C%EC%9E%A5%20%EB%AA%85%EB%8F%99%EA%B0%90%EC%9E%90%ED%83%95')">📱 大字出示</button>
+            <button class="btn" type="button" onclick="copyText('서울특별시 중구 명동9가길 10','已复制餐厅地址')">📋 复制地址</button>
+            <a class="btn btn-accent" href="https://map.naver.com/p/search/%EC%A1%B1%EB%B0%9C%EC%95%BC%EC%8B%9C%EC%9E%A5%20%EB%AA%85%EB%8F%99%EA%B0%90%EC%9E%90%ED%83%95" target="_blank" rel="noopener">🟢 Naver ↗</a>
+          </div>
+        </div>
+
+        <div class="food-card">
+          <div>
+            <span class="food-day-pill">🦀 DAY 2 晚餐 · 必吃酱蟹</span>
+            <div class="food-kr-title">② 水刺酱蟹 明洞2号店</div>
+            <div class="small" style="font-weight:700;color:var(--accent)">수라게장 명동 2호점</div>
+            <div class="food-addr-box">
+              📍 <b>地址：</b>서울특별시 중구 명동2길 8 2층（明洞2街 8号2楼）<br>
+              ⏰ <b>营业：</b>12:00 – 24:00（中文平板点餐 · 距酒店步行约 12 分钟）
+            </div>
+            <p class="tracker-desc">推荐点「水刺酱蟹 2 人定食（수라게장 2인 정식）」配紫菜蟹膏拌饭。</p>
+          </div>
+          <div class="food-actions">
+            <button class="btn btn-showcard" type="button" onclick="openShowCard('DAY 2 晚餐大字出示卡','수라게장 명동 2호점\n서울특별시 중구 명동2길 8 2층','水刺酱蟹 明洞2号店（12:00 – 24:00）','点单韩语：수라게장 2인 정식 주세요. 공기밥하고 김 추가요.','https://map.naver.com/p/search/%EC%88%98%EB%9D%BC%EA%B2%8C%EC%9E%A5%20%EB%AA%85%EB%8F%99%202%ED%98%B8%EC%A0%90')">📱 大字出示</button>
+            <button class="btn" type="button" onclick="copyText('서울특별시 중구 명동2길 8','已复制酱蟹店地址')">📋 复制地址</button>
+            <a class="btn btn-accent" href="https://map.naver.com/p/search/%EC%88%98%EB%9D%BC%EA%B2%8C%EC%9E%A5%20%EB%AA%85%EB%8F%99%202%ED%98%B8%EC%A0%90" target="_blank" rel="noopener">🟢 Naver ↗</a>
+          </div>
+        </div>
+
+        <div class="food-card sage-top">
+          <div>
+            <span class="food-day-pill" style="background:var(--sage-soft);color:var(--sage-dark)">🥩 DAY 3 晚餐 · 2号线圣水直达</span>
+            <div class="food-kr-title">③ 陵洞水芹菜 乙支路店</div>
+            <div class="small" style="font-weight:700;color:var(--sage-dark)">능동미나리 을지로점 · 水芹菜生牛肉拌饭</div>
+            <div class="food-addr-box">
+              📍 <b>地址：</b>서울특별시 중구 을지로 120（乙支路3街站 10号口旁）<br>
+              🚶 <b>衔接：</b>圣水乘 2 号线外环 8 站 0 换乘直达；吃完向南步行约 8 分钟回梅林酒店！
+            </div>
+            <div style="margin-top:6px">
+              <label for="customRest3" class="small" style="display:block;margin-bottom:4px;font-weight:600">✍️ 自定义第 3 家备选餐厅（自动保存）：</label>
+              <input type="text" id="customRest3" placeholder="可输入备选明洞餐厅名/地址..." style="font-size:12px;padding:7px 10px">
+            </div>
+          </div>
+          <div class="food-actions">
+            <button class="btn btn-showcard" type="button" onclick="openShowCard('DAY 3 晚餐大字出示卡','능동미나리 을지로점\n서울특별시 중구 을지로 120','陵洞水芹菜 乙支路店（乙支路3街站 10 号口旁）','点单韩语：미나리 육회비빔밥이랑 미나리 곰탕 주세요.','https://map.naver.com/p/search/%EB%8A%A5%EB%8F%99%EB%AF%B8%EB%82%98%EB%A6%AC%20%EC%9D%84%EC%A7%80%EB%A1%9C%EC%A0%90')">📱 大字出示</button>
+            <button class="btn" type="button" onclick="copyText('서울특별시 중구 을지로 120','已复制陵洞水芹菜地址')">📋 复制地址</button>
+            <a class="btn btn-accent" href="https://map.naver.com/p/search/%EB%8A%A5%EB%8F%99%EB%AF%B8%EB%82%98%EB%A6%AC%20%EC%9D%84%EC%A7%80%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener">🟢 Naver ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 14-ITEM TRACKER -->
+  <section id="reservations">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">BOOKING &amp; WISHLIST TRACKER · 14 CORE ITEMS</div>
+        <h2>核心心愿单与预约核对表</h2>
+      </div>
+      <span class="small" id="trackerProgress">已就绪 0 / 14 项 · 自动保存</span>
+    </div>
+
+    <div class="tracker-grid">
+      <div class="tracker-card" data-track-card="t1">
+        <div>
+          <div class="tracker-top">
+            <label class="tracker-title"><input type="checkbox" data-track="t1"><h4>🎨 Beauty Play 明洞自助个人色彩诊断</h4></label>
+            <span class="badge-status badge-opt">可选 · Day 1 视出关</span>
+          </div>
+          <p class="tracker-desc" style="margin-top:8px">明洞街 73 号 3 楼（명동길 73, 3층），18:00 截止现场登记。视通关入住进度灵活决定。</p>
+        </div>
+      </div>
+
+      <div class="tracker-card" data-track-card="t11">
+        <div>
+          <div class="tracker-top">
+            <label class="tracker-title"><input type="checkbox" data-track="t11"><h4>🧸 JUUNEEDU 明洞店睡衣 / 居家服选物</h4></label>
+            <span class="badge-status badge-beauty">Day 1 晚上 · 至 21:30</span>
+          </div>
+          <p class="tracker-desc" style="margin-top:8px">쥬니쥬 명동점 · 서울특별시 중구 명동6길 2（10:30–21:30），晚餐后第一站先逛。</p>
+        </div>
+      </div>
+
+      <div class="tracker-card" data-track-card="t12">
+        <div>
+          <div class="tracker-top">
+            <label class="tracker-title"><input type="checkbox" data-track="t12"><h4>💿 Buruui 庭院 (부루의뜨락 · 明洞专辑店)</h4></label>
+            <span class="badge-status badge-beauty">Day 1 晚上 · 至 22:30</span>
+          </div>
+          <p class="tracker-desc" style="margin-top:8px">서울특별시 중구 명동8나길 37-1（10:00–22:30），距 JUUNEEDU 与 CHICOR 步行仅 3–5 分钟。</p>
+        </div>
+      </div>
+
+      <div class="tracker-card" data-track-card="t2">
+        <div>
+          <div class="tracker-top">
+            <label class="tracker-title"><input type="checkbox" data-track="t2"><h4>💄 CHICOR 明洞店美妆采购</h4></label>
+            <span class="badge-status badge-beauty">Day 1 晚上 · 至 23:30</span>
+          </div>
+          <p class="tracker-desc" style="margin-top:8px">서울특별시 중구 명동길 48 1층（11:00–23:30），满 ₩15,000 带护照支持退税。</p>
+        </div>
+      </div>
+
+      <div class="tracker-card" data-track-card="t3">
+        <div>
+          <div class="tracker-top">
+            <label class="tracker-title"><input type="checkbox" data-track="t3"><h4>👘 景福宫韩服店内全套妆造 &amp; 北村(17:00前)</h4></label>
+            <span class="badge-status badge-book">Day 2 上午 · 需提前预约</span>
+          </div>
+          <p class="tracker-desc" style="margin-top:8px">景福宫站 5 号口；12:30 还韩服换羽绒服防滑鞋后再赴北村（17:00 限流前逛完）。</p>
+        </div>
+      </div>
+
+      <div class="tracker-card" data-track-card="t9">
+        <div>
+          <div class="tracker-top">
+            <label class="tracker-title"><input type="checkbox" data-track="t9"><h4>🧵 西村 Second India (두번째인도)</h4></label>
+            <span class="badge-status badge-beauty">Day 2 下午 · 周三至19:00</span>
+          </div>
+          <p class="tracker-desc" style="margin-top:8px">서울 종로구 필운대로 25 1층（景福宫站 1 号口），支持刷卡/NFC。</p>
+        </div>
+      </div>
+
+      <div class="tracker-card" data-track-card="t10">
+        <div>
+          <div class="tracker-top">
+            <label class="tracker-title"><input type="checkbox" data-track="t10"><h4>📚 西村大悟书店 (대오서점 · 复古拍照)</h4></label>
+            <span class="badge-status badge-food">Day 2 傍晚 · 至20:00</span>
+          </div>
+          <p class="tracker-desc" style="margin-top:8px">서울 종로구 자하문로7길 55（12:00–20:00），点饮品或买明信片入内，仅限手机日常留念拍摄。</p>
+        </div>
+      </div>
+
+      <div class="tracker-card" data-track-card="t4">
+        <div>
+          <div class="tracker-top">
+            <label class="tracker-title"><input type="checkbox" data-track="t4"><h4>🦀 水刺酱蟹 明洞2号店</h4></label>
+            <span class="badge-status badge-food">Day 2 晚餐 · 可约/Walk-in</span>
+          </div>
+          <p class="tracker-desc" style="margin-top:8px">서울특별시 중구 명동2길 8 2층（12:00–24:00），支持中文平板点餐。</p>
+        </div>
+      </div>
+
+      <div class="tracker-card" data-track-card="t13">
+        <div>
+          <div class="tracker-top">
+            <label class="tracker-title"><input type="checkbox" data-track="t13"><h4>🛍️ AK PLAZA 弘大店 (2F WITHMUU / 5F Animate)</h4></label>
+            <span class="badge-status badge-beauty">Day 3 上午 · 11:00开门</span>
+          </div>
+          <p class="tracker-desc" style="margin-top:8px">서울특별시 마포구 양화로 188（弘大入口站 4/5 号口直通），周四 11:00–22:00 营业。</p>
+        </div>
+      </div>
+
+      <div class="tracker-card" data-track-card="t5">
+        <div>
+          <div class="tracker-top">
+            <label class="tracker-title"><input type="checkbox" data-track="t5"><h4>🔫 木洞实弹射击场 (목동종합사격장)</h4></label>
+            <span class="badge-status badge-walkin">Day 3 下午 · 14岁+ / 护照原件</span>
+          </div>
+          <p class="tracker-desc" style="margin-top:8px">梧木桥站 3 号口步行约 15 分钟。午休 12:00–13:00，必带护照原件，平日少于 5 人提前电询 02-2646-9993。</p>
+        </div>
+      </div>
+
+      <div class="tracker-card" data-track-card="t6">
+        <div>
+          <div class="tracker-top">
+            <label class="tracker-title"><input type="checkbox" data-track="t6"><h4>✨ MUSINSA BEAUTY 圣水店</h4></label>
+            <span class="badge-status badge-beauty">Day 3 傍晚 · 至 22:00</span>
+          </div>
+          <p class="tracker-desc" style="margin-top:8px">서울 성동구 연무장길 87 1F–2F（圣水站 3 号口），满 ₩15,000 带护照支持退税。</p>
+        </div>
+      </div>
+
+      <div class="tracker-card" data-track-card="t7">
+        <div>
+          <div class="tracker-top">
+            <label class="tracker-title"><input type="checkbox" data-track="t7"><h4>📸 江南 / 清潭洞韩式证件照 &amp; 人生四格</h4></label>
+            <span class="badge-status badge-book">Day 4 上午 · 需预约</span>
+          </div>
+          <p class="tracker-desc" style="margin-top:8px">忠武路乘 3 号线 5 站直达狎鸥亭站；去清潭洞深处搭首尔公交免费换乘，勿乘新盆唐线。</p>
+        </div>
+      </div>
+
+      <div class="tracker-card" data-track-card="t8">
+        <div>
+          <div class="tracker-top">
+            <label class="tracker-title"><input type="checkbox" data-track="t8"><h4>🧥 东庙跳蚤市场 Vintage 淘货</h4></label>
+            <span class="badge-status badge-opt">Day 4 下午 · 16:00前 / 现金</span>
+          </div>
+          <p class="tracker-desc" style="margin-top:8px">东庙前站 3 号口，16:00 前逛完接续赴回基 STAR STATION，备小额韩元现金。</p>
+        </div>
+      </div>
+
+      <div class="tracker-card" data-track-card="t14">
+        <div>
+          <div class="tracker-top">
+            <label class="tracker-title"><input type="checkbox" data-track="t14"><h4>🌟 STAR STATION 回基店 (스타스테이션)</h4></label>
+            <span class="badge-status badge-beauty">Day 4 下午 · 至 23:00</span>
+          </div>
+          <p class="tracker-desc" style="margin-top:8px">서울특별시 동대문구 회기로 143-1 1층（回基站步行 8–10 分钟），东庙前乘 1 号线 4 站即达。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FLIGHTS -->
+  <section id="flights">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">FLIGHTS &amp; AIRPORT TRANSIT COMPARISON</div>
+        <h2>往返航班与金浦机场 ⇄ 酒店路线对比</h2>
+      </div>
+      <span class="small">所有时间均为当地时间 · 首选 5 号线 0 换乘直达</span>
+    </div>
+
+    <div class="intro flight-cards">
+      <div class="panel">
+        <div class="eyebrow">OUTBOUND · JAN 12 TUE · 去程</div>
+        <div class="flight-leg">
+          <div class="flight-point"><div class="stat">10:55</div><b>上海虹桥 SHA</b></div>
+          <div class="flight-middle"><span>✈ ─────→</span><div class="small">约2小时05分</div></div>
+          <div class="flight-point flight-destination"><div class="stat">14:00</div><b>首尔金浦 GMP</b></div>
+        </div>
+        <p>落地入境后乘 <span class="line-badge l5">5号线</span> 直达乙支路4街站（车程约 45 分钟，含步行与候车预留 <b>55–65 分钟</b>），16:00–16:30 办入住。</p>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">RETURN · JAN 16 SAT · 返程</div>
+        <div class="flight-leg">
+          <div class="flight-point"><div class="stat">16:00</div><b>首尔金浦 GMP</b></div>
+          <div class="flight-middle"><span>✈ ─────→</span><div class="small">约2小时55分</div></div>
+          <div class="flight-point flight-destination"><div class="stat">17:55</div><b>上海虹桥 SHA</b></div>
+        </div>
+        <p><b>13:00 准时从酒店出发</b> → 乙支路4街站 → <span class="line-badge l5">5号线</span> 0 换乘直达金浦机场（约 45 分钟）→ 约 <b>14:00</b> 抵国际航站楼，保留完整 2 小时值机退税缓冲。</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="route-card" style="border-color:rgba(118,133,115,.5)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <b>⭐ 首选推荐｜地铁 5 号线直达 (0换乘)</b>
+          <span class="tag">气候同行卡全覆盖</span>
+        </div>
+        <div class="route-steps">
+          <span class="step-node">金浦机场站</span><span class="step-arrow">→</span>
+          <span class="line-badge l5">5号线 (约45分)</span><span class="step-arrow">→</span>
+          <span class="step-node">乙支路4街站</span><span class="step-arrow">→</span>
+          <span class="step-node">步行 8–10 分钟</span>
+        </div>
+        <p class="small" style="margin:6px 0 0">拖大件行李免去首尔站长距离换乘，且往返均包含在气候同行卡 5 日券范围内，无需补票。</p>
+      </div>
+
+      <div class="route-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <b>备选方案｜AREX 机场快线 + 4 号线</b>
+          <span class="tag" style="background:#f6e3de;color:#954534">气候同行卡不可刷 AREX</span>
+        </div>
+        <div class="route-steps">
+          <span class="step-node">金浦机场站</span><span class="step-arrow">→</span>
+          <span class="line-badge larex">AREX (另购票)</span><span class="step-arrow">→</span>
+          <span class="step-node">首尔站换乘</span><span class="step-arrow">→</span>
+          <span class="line-badge l4">4号线</span><span class="step-arrow">→</span>
+          <span class="step-node">忠武路站</span>
+        </div>
+        <p class="small" style="margin:6px 0 0">仅在 5 号线临时延误时作为应急备选；需在首尔站换乘且 AREX 不包含在气候同行卡短期券内。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. DAY-BY-DAY ITINERARY -->
+  <section id="itinerary">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">DAY BY DAY · INTERACTIVE TIMELINE</div>
+        <h2>五天四夜定制行程（实时打卡与随手记）</h2>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" type="button" onclick="toggleRouteNotes()">🧭 展开/收起交通详情</button>
+        <button class="btn" type="button" id="toggleFocusBtn" onclick="toggleFocusMode()">📖 单日专注视图</button>
+      </div>
+    </div>
+
+    <div class="itinerary-toolbar">
+      <div class="progress-wrap">
+        <span style="font-size:13px;font-weight:700;white-space:nowrap">🚩 行程打卡进度</span>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="overallProgressFill"></div></div>
+        <span class="small" style="font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums" id="overallProgressText">0 / 28 站 (0%)</span>
+      </div>
+      <span class="small">点击任意时间段「○ 打卡」同步更新顶部导航栏进度</span>
+    </div>
+
+    <div class="filter-bar" role="tablist" aria-label="行程按日筛选">
+      <button class="filter-btn active" type="button" onclick="filterDays('all',this)">全部行程</button>
+      <button class="filter-btn" type="button" onclick="filterDays('d1',this)">Day 1 · 明洞/JUUNEEDU/Buruui/CHICOR</button>
+      <button class="filter-btn" type="button" onclick="filterDays('d2',this)">Day 2 · 景福宫/北村/西村双店/酱蟹</button>
+      <button class="filter-btn" type="button" onclick="filterDays('d3',this)">Day 3 · 弘大AK/射击/圣水</button>
+      <button class="filter-btn" type="button" onclick="filterDays('d4',this)">Day 4 · 江南/东庙/STAR STATION</button>
+      <button class="filter-btn" type="button" onclick="filterDays('d5',this)">Day 5 · 补货/返程</button>
+      <button class="filter-btn" type="button" onclick="filterDays('opt',this)">实用点单卡</button>
+    </div>
+
+    <div class="days" id="daysContainer">
+      <!-- DAY 1 -->
+      <article class="day" data-day="d1">
+        <div class="daytop">
+          <div>
+            <div class="date">DAY 01 · JAN 12 · TUE</div>
+            <h3>抵韩入住・猪蹄土豆排骨汤・JUUNEEDU・Buruui庭院・CHICOR</h3>
+            <span class="small">按打烊时间顺序逛：JUUNEEDU(21:30) → Buruui庭院(22:30) → CHICOR(23:30)</span>
+          </div>
+          <span class="day-badge-count" data-day-count="d1">0 / 7</span>
+        </div>
+        <div class="hotel-route-strip">🚇 <b>动线：</b>金浦 <span class="line-badge l5">5号线</span> 直达乙支路4街 → 梅林酒店 → 明洞晚餐 → <b>JUUNEEDU</b> → <b>Buruui庭院</b> → <b>CHICOR</b></div>
+        <div class="daybody">
+          <div>
+            <div class="stop" data-stop-id="s1_1">
+              <div class="time-col"><span class="time">14:00</span><button class="checkin-btn" type="button" onclick="toggleStop('s1_1')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">抵达金浦机场 GMP → 地铁售卡机买气候同行卡 → 5号线直达乙支路4街</b>
+                <p>在地铁站售卡机/安全室购气候同行实体卡（₩3,000）并充 5 日券（₩15,000）。</p>
+                <p class="route-note">🚇 <b>交通详情：</b>乘 <span class="line-badge l5">5号线</span>（往市区/河南检丹山/马川方向）0 换乘直达<b>乙支路4街站</b>（车程约 45 分钟，预留 55–65 分钟）。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s1_2">
+              <div class="time-col"><span class="time">16:15–17:00</span><button class="checkin-btn" type="button" onclick="toggleStop('s1_2')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">明洞梅林酒店办理入住</b>
+                <p>从乙支路4街站步行 <b>8–10 分钟</b>抵 <b>245 Toegye-ro</b>，放下行李，随身带好<b>护照原件</b>。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s1_3">
+              <div class="time-col"><span class="time">17:00 (可选)</span><button class="checkin-btn" type="button" onclick="toggleStop('s1_3')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">🎨 Beauty Play 明洞自助个人色彩诊断</b>
+                <p>18:00 截止现场登记，视实际出关入住进度灵活决定，不硬赶不打车。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s1_4">
+              <div class="time-col"><span class="time">18:30–20:00</span><button class="checkin-btn" type="button" onclick="toggleStop('s1_4')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">🍲 晚餐：猪蹄夜市＆明洞土豆排骨汤（명동9가길 10）</b>
+                <p>第一晚吃滚烫紫苏土豆排骨汤与卤猪蹄，暖胃解乏。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s1_6">
+              <div class="time-col"><span class="time">20:00–20:35</span><button class="checkin-btn" type="button" onclick="toggleStop('s1_6')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">🧸 JUUNEEDU 明洞店（쥬니쥬 명동점）睡衣 / 居家服 showroom</b>
+                <p>地址：<b>서울특별시 중구 명동6길 2</b>（10:30–21:30），打烊最早，晚餐后步行 5–6 分钟第一站先逛。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s1_7">
+              <div class="time-col"><span class="time">20:40–21:15</span><button class="checkin-btn" type="button" onclick="toggleStop('s1_7')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">💿 Buruui 庭院（부루의뜨락 · 명동8나길 37-1）明洞老牌专辑店</b>
+                <p>营业至 <b>22:30</b>，新专、绝版老专与周边齐全，从 JUUNEEDU 步行 3–4 分钟即达。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s1_5">
+              <div class="time-col"><span class="time">21:20–22:20</span><button class="checkin-btn" type="button" onclick="toggleStop('s1_5')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">💄 CHICOR 明洞店（명동길 48 1층）美妆扫货</b>
+                <p>营业至 <b>23:30</b>，从 Buruui 庭院步行 3 分钟即达，满 ₩15,000 出示护照支持退税；逛完步行 15–18 分钟回酒店。</p>
+              </div>
+            </div>
+          </div>
+          <div class="day-memo">
+            <label for="memo-d1">✍️ DAY 1 随手记：</label>
+            <textarea id="memo-d1" data-memo="d1" placeholder="记录出关时间、色彩季型、Buruui 庭院专辑与 CHICOR 战利品..."></textarea>
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 2 -->
+      <article class="day" data-day="d2">
+        <div class="daytop">
+          <div>
+            <div class="date">DAY 02 · JAN 13 · WED · 方案一</div>
+            <h3>景福宫韩服妆造・北村韩屋村・西村双店・水刺酱蟹2号店</h3>
+            <span class="small">景福宫5号口 → 先逛北村(17:00前) → 景福宫1号口西村(Second India + 大悟书店) → 明洞酱蟹</span>
+          </div>
+          <span class="day-badge-count" data-day-count="d2">0 / 5</span>
+        </div>
+        <div class="hotel-route-strip">🚇 <b>西-中-东动线：</b>忠武路 <span class="line-badge l3">3号线</span>(4站) → 景福宫5号口 → 安国/北村 → <span class="line-badge l3">3号线</span>(1站)回景福宫1号口西村 → <span class="line-badge l3">3号线</span>(4站)回忠武路</div>
+        <div class="daybody">
+          <div>
+            <div class="stop" data-stop-id="s2_1">
+              <div class="time-col"><span class="time">09:00–12:30</span><button class="checkin-btn" type="button" onclick="toggleStop('s2_1')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">👘 景福宫韩服全套妆造+盘发+进宫拍照 → 12:30 还衣换冬装</b>
+                <p>忠武路乘 <span class="line-badge l3">3号线</span>（大化方向 4 站）至<b>景福宫站 5 号口</b>。<b>约 12:30 回店归还韩服、换回羽绒服和防滑平底鞋</b>。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s2_2">
+              <div class="time-col"><span class="time">12:45–15:00</span><button class="checkin-btn" type="button" onclick="toggleStop('s2_2')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">🏘️ 北村韩屋村 &amp; 周边午餐（趁 17:00 限流截止前先逛完！）</b>
+                <p>先在安国/北村周边吃午饭并逛完北村核心开放路段（今日总步数约 1.5w–2w 步）。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s2_3">
+              <div class="time-col"><span class="time">15:15–16:15</span><button class="checkin-btn" type="button" onclick="toggleStop('s2_3')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">🧵 西村第一站：Second India（두번째인도 · 印度布艺杂货）</b>
+                <p>安国站乘 <span class="line-badge l3">3号线</span>（大化方向 1 站约 2 分钟）回<b>景福宫站 1 号出口</b>即达（필운대로 25 1층，周三 12:00–19:00）。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s2_4">
+              <div class="time-col"><span class="time">16:20–17:45</span><button class="checkin-btn" type="button" onclick="toggleStop('s2_4')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">📚 西村第二站：大悟书店（대오서점 · 室内取暖与复古拍照）</b>
+                <p>从 Second India 步行 <b>5–8 分钟</b>直达（자하문로7길 55，12:00–20:00）。需点饮品或买明信片入内，仅限手机日常留念拍摄。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s2_5">
+              <div class="time-col"><span class="time">18:00以后</span><button class="checkin-btn" type="button" onclick="toggleStop('s2_5')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">🦀 晚餐：水刺酱蟹 明洞2号店（명동2길 8 2층）</b>
+                <p>景福宫站乘 <span class="line-badge l3">3号线</span>（梧琴方向 4 站）回忠武路 → 步行 12 分钟吃酱蟹 → 饭后步行 12 分钟回酒店。</p>
+              </div>
+            </div>
+          </div>
+          <div class="day-memo">
+            <label for="memo-d2">✍️ DAY 2 随手记：</label>
+            <textarea id="memo-d2" data-memo="d2" placeholder="记录韩服预约与西村双店收获..."></textarea>
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 3 -->
+      <article class="day" data-day="d3">
+        <div class="daytop">
+          <div>
+            <div class="date">DAY 03 · JAN 14 · THU</div>
+            <h3>弘大 AK PLAZA・木洞射击・MUSINSA BEAUTY 圣水・陵洞水芹菜</h3>
+            <span class="small">2号线直达弘大(11:00开门) + 木洞实弹射击 + 圣水美妆朝圣 + 2号线0换乘回乙支路3街</span>
+          </div>
+          <span class="day-badge-count" data-day-count="d3">0 / 6</span>
+        </div>
+        <div class="hotel-route-strip">🚇 <b>动线：</b>乙支路4街 <span class="line-badge l2">2号线</span> → <b>弘大AK PLAZA</b> → 永登浦区厅转 <span class="line-badge l5">5号线</span> → 梧木桥 → 往十里转 <span class="line-badge l2">2号线</span> → <b>圣水3号口</b> → 乙支路3街</div>
+        <div class="daybody">
+          <div>
+            <div class="stop" data-stop-id="s3_1">
+              <div class="time-col"><span class="time">11:00–13:15</span><button class="checkin-btn" type="button" onclick="toggleStop('s3_1')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">🛍️ AK PLAZA 弘大店 (2F WITHMUU / 5F Animate) &amp; 弘大周边午餐</b>
+                <p>周四 <b>11:00 开门</b>，直冲 2F <b>WITHMUU</b> 逛 K-POP 专辑周边、打卡自拍机与 5F 潮玩区，并在弘大商圈吃午饭。</p>
+                <p class="route-note">🚇 <b>交通详情：</b>乙支路4街站乘 <span class="line-badge l2">2号线</span>（外环 8 站约 16 分钟）直达<b>弘大入口站 4 / 5 号出口</b>直接连通商场。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s3_2">
+              <div class="time-col"><span class="time">13:15–14:15</span><button class="checkin-btn" type="button" onclick="toggleStop('s3_2')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">弘大入口 → 永登浦区厅转 5 号线 → 梧木桥站 3 号出口</b>
+                <p class="route-note">🚇 <b>精准换乘：</b>弘大入口站乘 <span class="line-badge l2">2号线</span>（外环 3 站约 6 分钟）至<b>永登浦区厅站</b> → 站内换乘 <span class="line-badge l5">5号线</span>（往<b>「芳花（방화）」方向 2 站约 4 分钟</b>）至<b>梧木桥站</b> → <b>3 号出口步行约 15 分钟</b>。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s3_3">
+              <div class="time-col"><span class="time">14:15–15:30</span><button class="checkin-btn" type="button" onclick="toggleStop('s3_3')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">🔫 木洞实弹射击场（목동종합사격장）</b>
+                <p>避开 12:00–13:00 午休；满 14 岁、<b>必带护照原件</b>；平日少于 5 人提前电询 <b>02-2646-9993</b>。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s3_4">
+              <div class="time-col"><span class="time">15:30–16:30</span><button class="checkin-btn" type="button" onclick="toggleStop('s3_4')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">跨区赴圣水：梧木桥 → 往十里转 2 号线 → 圣水站 3 号口</b>
+                <p class="route-note">🚇 <b>交通详情：</b>梧木桥乘 <span class="line-badge l5">5号线</span>（19 站约 35–40 分钟）至<b>往十里站</b> → 站内换乘 <span class="line-badge l2">2号线</span>（3 站约 6 分钟）至<b>圣水站 3 号出口</b>，步行 6–10 分钟即达。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s3_5">
+              <div class="time-col"><span class="time">16:30–19:00</span><button class="checkin-btn" type="button" onclick="toggleStop('s3_5')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">💄 MUSINSA BEAUTY 圣水店（연무장길 87 1F–2F）&amp; 延武场街漫游</b>
+                <p>700 个美妆品牌 + 2F 美妆药房（<b>뷰티온누리약국</b>），营业至 22:00，满 ₩15,000 带护照支持退税！</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s3_6">
+              <div class="time-col"><span class="time">19:00–20:30</span><button class="checkin-btn" type="button" onclick="toggleStop('s3_6')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">🥩 圣水 0 换乘回乙支路晚餐：陵洞水芹菜 乙支路店（을지로 120）</b>
+                <p>圣水乘 <span class="line-badge l2">2号线</span>（外环 8 站 0 换乘）直达乙支路3街 10 号口，吃完向南步行 8 分钟回酒店。</p>
+              </div>
+            </div>
+          </div>
+          <div class="day-memo">
+            <label for="memo-d3">✍️ DAY 3 随手记：</label>
+            <textarea id="memo-d3" data-memo="d3" placeholder="⚠️ 必带护照原件（射击场 + MUSINSA 退税）！记录弘大与圣水收获..."></textarea>
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 4 -->
+      <article class="day" data-day="d4">
+        <div class="daytop">
+          <div>
+            <div class="date">DAY 04 · JAN 15 · FRI</div>
+            <h3>江南证件照 &amp; 人生四格・东庙复古淘货・回基 STAR STATION</h3>
+            <span class="small">上午3号线直达江南｜下午东庙(16:00前) → 1号线4站顺路赴回基 STAR STATION(至23:00)</span>
+          </div>
+          <span class="day-badge-count" data-day-count="d4">0 / 6</span>
+        </div>
+        <div class="hotel-route-strip">🚇 <b>闭环动线：</b>忠武路 <span class="line-badge l3">3号线</span> → 狎鸥亭 → 药水转 <span class="line-badge l6">6号线</span> → 东庙前 → <span class="line-badge l1">1号线</span>(4站) → <b>回基 STAR STATION</b> → <span class="line-badge l1">1/4号线</span> 回酒店</div>
+        <div class="daybody">
+          <div>
+            <div class="stop" data-stop-id="s4_1">
+              <div class="time-col"><span class="time">09:00</span><button class="checkin-btn" type="button" onclick="toggleStop('s4_1')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">忠武路出发 → 3号线 5 站直达狎鸥亭站</b>
+                <p>搭 <span class="line-badge l3">3号线</span> 往<b>「梧琴（오금）」方向 5 站</b>（约 9 分钟）至<b>狎鸥亭站</b>。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s4_2">
+              <div class="time-col"><span class="time">10:00–12:30</span><button class="checkin-btn" type="button" onclick="toggleStop('s4_2')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">📸 江南 / 清潭洞韩式证件照 + 人生四格 + 咖啡</b>
+                <p>预约 Sihyunhada 等照相馆；去清潭洞深处刷气候同行卡<b>免费换乘首尔市内公交</b>，切勿搭乘新盆唐线。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s4_3">
+              <div class="time-col"><span class="time">13:00</span><button class="checkin-btn" type="button" onclick="toggleStop('s4_3')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">江南简餐 → 药水换 6 号线赴东庙前站 3 号口</b>
+                <p>狎鸥亭乘 <span class="line-badge l3">3号线</span> 3 站至药水站 → 站内换 <span class="line-badge l6">6号线</span> 3 站至<b>东庙前站 3 号口</b>。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s4_4">
+              <div class="time-col"><span class="time">14:00–16:00</span><button class="checkin-btn" type="button" onclick="toggleStop('s4_4')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">🧥 东庙复古淘货区（主街 Vintage 店 + 部分开放摊位）</b>
+                <p>周五工作日重点逛独立 Vintage / 二手买手店及部分露天摊，16:00 前逛完，备好小额韩元现金。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s4_6">
+              <div class="time-col"><span class="time">16:20–17:30</span><button class="checkin-btn" type="button" onclick="toggleStop('s4_6')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">💿 STAR STATION 回基店（스타스테이션 · 동대문구 회기로 143-1 1층）</b>
+                <p>每天 <b>10:00–23:00</b> 营业，从东庙前站乘 <span class="line-badge l1">1号线</span>（往逍遥山/清凉里方向 <b>4 站约 8 分钟</b>）至<b>回基站</b>步行 8–10 分钟即达！</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s4_5">
+              <div class="time-col"><span class="time">17:45</span><button class="checkin-btn" type="button" onclick="toggleStop('s4_5')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">返回忠武路放战利品 ・ 晚间自由逛吃</b>
+                <p>回基站乘 <span class="line-badge l1">1号线</span>（5 站）至东大门站 → 换乘 <span class="line-badge l4">4号线</span>（往舍堂/乌耳岛向南方向 2 站）回忠武路站。</p>
+              </div>
+            </div>
+          </div>
+          <div class="day-memo">
+            <label for="memo-d4">✍️ DAY 4 随手记：</label>
+            <textarea id="memo-d4" data-memo="d4" placeholder="记录照相馆预约、东庙战利品与回基 STAR STATION 收获..."></textarea>
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 5 -->
+      <article class="day" data-day="d5">
+        <div class="daytop">
+          <div>
+            <div class="date">DAY 05 · JAN 16 · SAT</div>
+            <h3>明洞最后补货・13:00准时出发・金浦机场返程</h3>
+            <span class="small">退房寄存行李｜5号线0换乘直达机场｜保留完整2小时值机退税缓冲</span>
+          </div>
+          <span class="day-badge-count" data-day-count="d5">0 / 4</span>
+        </div>
+        <div class="hotel-route-strip">✈️ <b>返程动线：</b>13:00 酒店出发 → 步行8–10分至乙支路4街 → <span class="line-badge l5">5号线</span>(约45分) → 金浦国际航站楼</div>
+        <div class="daybody">
+          <div>
+            <div class="stop" data-stop-id="s5_1">
+              <div class="time-col"><span class="time">09:00</span><button class="checkin-btn" type="button" onclick="toggleStop('s5_1')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">早餐 ・ 退房并前台寄存行李</b>
+                <p>把 CHICOR、MUSINSA 买好的液态护肤彩妆提前装箱托运，退房寄存行李于梅林酒店前台。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s5_2">
+              <div class="time-col"><span class="time">10:00–12:00</span><button class="checkin-btn" type="button" onclick="toggleStop('s5_2')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">明洞 Olive Young / 12层大创 Daiso 补货 &amp; 轻松午餐</b>
+                <p>在明洞酒店步行圈内完成伴手礼扫尾并吃返程前最后一顿韩餐。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s5_3">
+              <div class="time-col"><span class="time">12:30</span><button class="checkin-btn" type="button" onclick="toggleStop('s5_3')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">回酒店取行李 ・ 集中整理所有退税单与护照</b>
+                <p>检查 CHICOR 明洞店、MUSINSA BEAUTY 圣水店与 Olive Young 的所有退税单据。</p>
+              </div>
+            </div>
+
+            <div class="stop" data-stop-id="s5_4">
+              <div class="time-col"><span class="time">13:00 准时</span><button class="checkin-btn" type="button" onclick="toggleStop('s5_4')">○ 打卡</button></div>
+              <div>
+                <b class="stop-title-text">乙支路4街 5 号线直达金浦机场 → 约 14:00 抵国际航站楼</b>
+                <p>步行 8–10 分钟到乙支路4街站 → 搭 <span class="line-badge l5">5号线</span> 往<b>「芳花（방화）」方向 0 换乘直达金浦机场站</b>（约 45 分钟），为 16:00 起飞保留完整 2 小时缓冲。</p>
+              </div>
+            </div>
+          </div>
+          <div class="day-memo">
+            <label for="memo-d5">✍️ DAY 5 随手记：</label>
+            <textarea id="memo-d5" data-memo="d5" placeholder="核对退税单张数与行李箱重量..."></textarea>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXTRA CARD -->
+      <article class="day" data-day="opt">
+        <div class="daytop">
+          <div>
+            <div class="date">CONCIERGE PHRASEBOOK · ORDERING &amp; TAX-FREE</div>
+            <h3>实用韩文点单 &amp; 美妆退税速查卡</h3>
+            <span class="small">点击「📱 全屏大字出示」直接递给店员看</span>
+          </div>
+          <span class="day-badge-count">随身速查</span>
+        </div>
+        <div class="hotel-route-strip">🗣️ <b>零语言障碍：</b>涵盖水芹菜生牛肉拌饭、酱蟹定食与 CHICOR / MUSINSA 现场退税短句</div>
+        <div class="daybody">
+          <div>
+            <div class="stop">
+              <div class="time-col"><span class="time">点单 ①</span></div>
+              <div>
+                <b>🥩 水芹菜生牛肉拌饭 &amp; 牛骨清汤</b>
+                <p>• 水芹菜生牛肉拌饭：<b>미나리 육회비빔밥</b><br>• 水芹菜牛骨清汤：<b>미나리 곰탕</b></p>
+                <button class="btn btn-showcard" style="padding:4px 11px;font-size:11.5px;min-height:29px;margin-top:4px" type="button" onclick="openShowCard('点单速查 · 水芹菜生牛肉拌饭','미나리 육회비빔밥 주세요!\n(옵션: 미나리 곰탕)','请给我水芹菜生牛肉拌饭！（备选：水芹菜牛骨清汤）','适用于 Day 3 陵洞水芹菜 乙支路店（서울특별시 중구 을지로 120）。','https://map.naver.com/p/search/%EB%8A%A5%EB%8F%99%EB%AF%B8%EB%82%98%EB%A6%AC%20%EC%9D%84%EC%A7%80%EB%A1%9C%EC%A0%90')">📱 全屏大字出示</button>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time-col"><span class="time">点单 ②</span></div>
+              <div>
+                <b>🦀 韩式酱蟹双人定食</b>
+                <p>• 水刺酱蟹2人定食：<b>수라게장 2인 정식 주세요</b><br>• 加米饭与海苔：<b>공기밥하고 김 추가요</b></p>
+                <button class="btn btn-showcard" style="padding:4px 11px;font-size:11.5px;min-height:29px;margin-top:4px" type="button" onclick="openShowCard('点单速查 · 韩式酱蟹','수라게장 2인 정식 주세요!\n공기밥하고 김 추가요.','请给我水刺酱蟹 2 人定食，另加米饭和海苔。','适用于 Day 2 水刺酱蟹 明洞2号店（서울특별시 중구 명동2길 8 2층）。','https://map.naver.com/p/search/%EC%88%98%EB%9D%BC%EA%B2%8C%EC%9E%A5%20%EB%AA%85%EB%8F%99%202%ED%98%B8%EC%A0%90')">📱 全屏大字出示</button>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time-col"><span class="time">美妆退税</span></div>
+              <div>
+                <b>🧾 CHICOR &amp; MUSINSA BEAUTY 退税必问</b>
+                <p>• 请问可以退税吗？<b>텍스 리펀드 가능할까요?</b><br>• 这是我的护照：<b>여기 여권 있어요.</b></p>
+                <button class="btn btn-showcard" style="padding:4px 11px;font-size:11.5px;min-height:29px;margin-top:4px" type="button" onclick="openShowCard('美妆退税速查 · TAX REFUND','텍스 리펀드 가능할까요?\n여기 여권 있어요.','请问可以退税吗？这是我的护照。','适用于 CHICOR 明洞店、MUSINSA BEAUTY 圣水店及 Olive Young 单笔消费满 ₩15,000 时直接出示。','')">📱 全屏大字出示</button>
+              </div>
+            </div>
+          </div>
+          <div class="day-memo">
+            <label for="memo-opt">✍️ 追星专辑清单 &amp; 圣水/明洞想买的美妆色号：</label>
+            <textarea id="memo-opt" data-memo="opt" placeholder="记下在 Buruui 庭院、AK PLAZA WITHMUU、STAR STATION 想买的专辑/周边，以及美妆单品..."></textarea>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 8. BUDGET & AA -->
+  <section id="budget">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">VISUAL BUDGET &amp; AA SPLITTER</div>
+        <h2>可视化预算仪表盘与 1–4 人 AA 分摊</h2>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" type="button" onclick="fillSampleBudget()">✨ 填入参考预算</button>
+        <button class="btn" type="button" onclick="clearBudget()">清空金额</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="budget-top">
+        <div class="budget-totals">
+          <div>
+            <div class="small">总支出 (KRW)</div>
+            <div class="stat" id="totalKrw">₩ 0</div>
+          </div>
+          <div>
+            <div class="small">折合人民币 (CNY)</div>
+            <div class="stat" id="totalCny" style="color:var(--sage)">¥ 0</div>
+          </div>
+          <div>
+            <div class="small" id="perPersonLabel">人均分摊 (1人)</div>
+            <div class="stat" id="perPersonCny" style="color:var(--gold);font-size:25px">¥ 0</div>
+            <div class="small" id="perPersonKrw" style="font-weight:600;color:var(--ink-soft);font-variant-numeric:tabular-nums">≈ ₩ 0 / 人</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="small">同行 AA 人数：</span>
+            <div class="aa-selector" id="aaSelector">
+              <button class="aa-btn active" type="button" onclick="setSplitCount(1,this)">1人</button>
+              <button class="aa-btn" type="button" onclick="setSplitCount(2,this)">2人</button>
+              <button class="aa-btn" type="button" onclick="setSplitCount(3,this)">3人</button>
+              <button class="aa-btn" type="button" onclick="setSplitCount(4,this)">4人</button>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <label for="rateInput" class="small">参考汇率 (1 CNY ≈ KRW)：</label>
+            <input id="rateInput" type="number" value="190" min="1" step="1" style="width:86px;padding:5px 9px">
+          </div>
+        </div>
+      </div>
+
+      <div class="stacked-bar" id="budgetStackedBar" aria-label="支出分类占比条"></div>
+      <div class="stacked-legend" id="budgetStackedLegend"></div>
+
+      <div class="budget">
+        <div class="budget-item">
+          <label><span>✈️ 往返机票 (KRW)</span><span class="cny-sub" data-cny="flight">≈ ¥0</span></label>
+          <input type="number" data-budget="flight" placeholder="0" min="0">
+        </div>
+        <div class="budget-item">
+          <label><span>🏨 梅林酒店住宿 (4晚)</span><span class="cny-sub" data-cny="hotel">≈ ¥0</span></label>
+          <input type="number" data-budget="hotel" placeholder="0" min="0">
+        </div>
+        <div class="budget-item">
+          <label><span>🚇 交通 / 气候同行卡</span><span class="cny-sub" data-cny="transit">≈ ¥0</span></label>
+          <input type="number" data-budget="transit" placeholder="18000" min="0">
+        </div>
+        <div class="budget-item">
+          <label><span>🍲 餐饮 / 咖啡甜品</span><span class="cny-sub" data-cny="food">≈ ¥0</span></label>
+          <input type="number" data-budget="food" placeholder="0" min="0">
+        </div>
+        <div class="budget-item">
+          <label><span>💿 专辑 / 美妆 / 东庙</span><span class="cny-sub" data-cny="shop">≈ ¥0</span></label>
+          <input type="number" data-budget="shop" placeholder="0" min="0">
+        </div>
+        <div class="budget-item">
+          <label><span>🎟️ 门票 / 韩服 / 射击体验</span><span class="cny-sub" data-cny="ticket">≈ ¥0</span></label>
+          <input type="number" data-budget="ticket" placeholder="0" min="0">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. PACKING LIST -->
+  <section id="packing">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">SMART FILTERABLE PACKING LIST</div>
+        <h2>冬季行前清单</h2>
+      </div>
+      <span class="small" id="packingProgress">已打包 0 / 14 项</span>
+    </div>
+
+    <div class="packing-progress-box">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="packingProgressFill"></div></div>
+      <span class="small" id="packingProgressPct" style="font-weight:700;color:var(--sage-dark);min-width:42px;text-align:right;font-variant-numeric:tabular-nums">0%</span>
+    </div>
+
+    <div class="packing-controls">
+      <div class="packing-toolbar">
+        <input type="text" id="newPackItem" placeholder="添加自定义物品（如：暖宝宝、卡册收纳、备用折叠购物袋）..." onkeydown="if(event.key==='Enter')addPackingItem()">
+        <button class="btn btn-accent" type="button" onclick="addPackingItem()">＋ 添加</button>
+      </div>
+      <div class="aa-selector" id="packFilterGroup">
+        <button class="aa-btn active" type="button" onclick="setPackFilter('all',this)">全部</button>
+        <button class="aa-btn" type="button" onclick="setPackFilter('todo',this)">未打包</button>
+        <button class="aa-btn" type="button" onclick="setPackFilter('done',this)">已打包</button>
+      </div>
+    </div>
+
+    <div class="list" id="packingListContainer"></div>
+  </section>
+
+  <!-- 10. NOTES -->
+  <section id="notes">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">GENERAL NOTES &amp; EMERGENCY CONTACTS</div>
+        <h2>旅行总备忘录</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <button class="btn" type="button" id="openResetBtn" onclick="toggleResetConfirm(true)">↺ 恢复初始模板</button>
+        <div class="reset-confirm-bar" id="resetConfirmBar">
+          <span>确认重置全部自定义记录？</span>
+          <button class="btn btn-accent" style="padding:3px 10px;min-height:26px;font-size:11px" type="button" onclick="confirmResetAll()">确认重置</button>
+          <button class="btn" style="padding:3px 10px;min-height:26px;font-size:11px" type="button" onclick="toggleResetConfirm(false)">取消</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <textarea id="mainNotes" placeholder="记录航班预订号、酒店确认单号、朋友推荐店铺或紧急备忘..."></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px">
+        <span class="small">📞 韩国旅游咨询热线（中文）：<b>1330</b> ｜ 报警：<b>112</b> ｜ 火警/急救：<b>119</b> ｜ 木洞射击场：<b>02-2646-9993</b> ｜ CHICOR 明洞：<b>02-318-1139</b></span>
+        <span class="small">所有数据实时保存至本地浏览器</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SHOW-CARD MODAL -->
+<div class="modal-backdrop" id="showCardModal" onclick="if(event.target===this)closeShowCard()">
+  <div class="showcard-box" role="dialog" aria-modal="true" aria-labelledby="scTitle">
+    <div class="showcard-tag" id="scTag">CONCIERGE SHOW-CARD</div>
+    <div class="showcard-kr" id="scTitle">명동 멀린 호텔</div>
+    <div class="showcard-sub" id="scSub">明洞梅林酒店</div>
+    <div class="showcard-note" id="scNote">说明信息</div>
+    <div class="showcard-actions">
+      <button class="btn btn-accent" type="button" id="scCopyBtn">📋 复制韩文</button>
+      <a class="btn-dark" id="scNaverLink" href="https://map.naver.com" target="_blank" rel="noopener">🟢 打开 Naver 地图 ↗</a>
+      <button class="btn-dark" type="button" onclick="closeShowCard()">✕ 关闭卡片</button>
+    </div>
+  </div>
+</div>
+
+<button id="backToTopBtn" type="button" title="回到顶部" aria-label="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<footer>
+  <div>
+    <b>SEOUL WINTER DIARY · 2027.01.12—01.16</b><br>
+    Base: 明洞梅林酒店 Myeongdong Merlin Hotel · 245 Toegye-ro, Chungmuro 5(o)-ga, Jung-gu, Seoul (명동 멀린 호텔 · 서울 중구 퇴계로 245)
+  </div>
+  <div>
+    零打车首尔冬日旅行手账 · 出发当天请用 Naver Map 核对地铁实时班次与各门店最新营业公告。
+  </div>
+</footer>
+
+<script>
+const STORAGE_KEY = 'seoul_winter_diary_2027_v8';
+
+const ROUTE_INSPECTOR_DATA = {
+  d1: {
+    badge: 'DAY 1 · JAN 12 (周二 · 明洞专辑与美妆购物闭环)',
+    title: '金浦机场 5号线直达乙支路4街 → 酒店 → 晚餐 → JUUNEEDU → Buruui庭院 → CHICOR',
+    lines: ['m5', 'm4'],
+    stations: ['gimpo', 'euljiro4', 'chungmuro', 'myeongdong'],
+    legs: [
+      {
+        step: '① 金浦机场 GMP → 乙支路4街站 → 明洞梅林酒店',
+        lineBadge: '<span class="line-badge l5">地铁5号线</span>',
+        dir: '往「市区 / 河南检丹山 / 马川」方向 · 0 换乘',
+        detail: '车程约 45 分钟；出站向南步行 8–10 分钟抵明洞梅林酒店，气候同行卡全覆盖。',
+        meta: ['💳 站内售卡机购气候卡', '🚶 步行 8–10 分钟']
+      },
+      {
+        step: '② 晚餐 → JUUNEEDU(21:30) → Buruui庭院(22:30) → CHICOR(23:30)',
+        lineBadge: '<span class="line-badge l4">地铁4号线</span> 或 步行',
+        dir: '明洞步行圈一站式顺路逛：按各店打烊时间先后排序',
+        detail: '晚餐后步行 5–6 分钟去 JUUNEEDU（21:30 打烊），再步行 3–4 分钟逛 Buruui 庭院（부루의뜨락，营业至 22:30 淘新旧专辑），最后步行 3 分钟逛 CHICOR（营业至 23:30），逛完步行 15–18 分钟回酒店。',
+        meta: ['🧸 JUUNEEDU 至21:30', '💿 Buruui庭院 至22:30', '💄 CHICOR 至23:30']
+      }
+    ],
+    naverUrl: 'https://map.naver.com/p/search/%EB%B6%80%EB%A3%A8%EC%9D%98%EB%9C%A8%EB%9D%BD',
+    showCard: [
+      'DAY 1 · JUUNEEDU / Buruui庭院 / CHICOR 出示卡',
+      '쥬니쥬 명동점 (명동6길 2)\n부루의뜨락 (명동8나길 37-1)\n시코르 명동점 (명동길 48 1층)',
+      'JUUNEEDU (21:30) → Buruui庭院 (22:30) → CHICOR (23:30)',
+      '• 三家店均在明洞步行圈内，彼此相距仅 3–4 分钟步行。\n• CHICOR 结账满 ₩15,000 出示护照支持退税：텍스 리펀드 가능할까요?',
+      'https://map.naver.com/p/search/%EB%B6%80%EB%A3%A8%EC%9D%98%EB%9C%A8%EB%9D%BD'
+    ]
+  },
+  d2: {
+    badge: 'DAY 2 · JAN 13 (周三 · 景福宫 → 北村 → 西村双店)',
+    title: '景福宫(5号口) → 北村(17:00前) → 景福宫(1号口)西村双店 → 水刺酱蟹',
+    lines: ['m3'],
+    stations: ['chungmuro', 'euljiro3', 'anguk', 'gyeongbok', 'myeongdong'],
+    legs: [
+      {
+        step: '① 忠武路 → 景福宫 5 号口 → 12:30 还韩服 → 安国/北村 (17:00前)',
+        lineBadge: '<span class="line-badge l3">地铁3号线</span>',
+        dir: '忠武路往「大化」4站到景福宫5号口 ｜ 赴北村可往「梧琴」坐1站至安国站',
+        detail: '先回店还韩服换回羽绒服与防滑平底鞋，趁北村 17:00 限流截止前逛完核心路段并吃午饭。',
+        meta: ['🚪 景福宫 5 号口', '🏘️ 先逛北村告别限流焦虑']
+      },
+      {
+        step: '② 安国站 → 景福宫 1 号口 → Second India → 大悟书店 (대오서점)',
+        lineBadge: '<span class="line-badge l3">3号线 1站</span> + 步行',
+        dir: '安国站往「大化」1站(2分)回景福宫站 → 走 1 号出口进西村',
+        detail: '1号口直达 Second India（두번째인도，12:00–19:00），再步行 5–8 分钟到大悟书店（대오서점，12:00–20:00）。',
+        meta: ['🚪 景福宫 1 号口', '📚 대오서점 非 대오사점']
+      },
+      {
+        step: '③ 景福宫站 → 忠武路 → 水刺酱蟹 明洞2号店 → 酒店',
+        lineBadge: '<span class="line-badge l3">地铁3号线</span>',
+        dir: '景福宫站往「梧琴」方向 4 站回忠武路',
+        detail: '出忠武路步行 12 分钟吃水刺酱蟹 明洞2号店，吃完步行 12 分钟回梅林酒店。',
+        meta: ['🦀 水刺酱蟹 2 号店', '👟 当日 1.5w–2w 步']
+      }
+    ],
+    naverUrl: 'https://map.naver.com/p/search/%EB%8C%80%EC%98%A4%EC%84%9C%EC%A0%90',
+    showCard: [
+      'DAY 2 · 西村双店 & 景福宫出示卡',
+      '두번째인도 (필운대로 25 1층)\n대오서점 (자하문로7길 55)',
+      'Second India（1号口）/ 大悟书店（대오서점 · 步行5–8分）',
+      '• 09:00 景福宫 5 号口韩服拍照 → 12:45 安国/北村（17:00前）。\n• 15:15 安国乘 3 号线 1 站回景福宫 1 号口逛西村双店。',
+      'https://map.naver.com/p/search/%EB%8C%80%EC%98%A4%EC%84%9C%EC%A0%90'
+    ]
+  },
+  d3: {
+    badge: 'DAY 3 · JAN 14 (周四 · 弘大AK PLAZA + 木洞射击 + 圣水美妆)',
+    title: '弘大AK PLAZA → 永登浦区厅转5号线→梧木桥射击 → 圣水MUSINSA → 乙支路3街',
+    lines: ['m2', 'm5'],
+    stations: ['euljiro4', 'hongik', 'ydpgu', 'omokgyo', 'wangsimni', 'seongsu', 'euljiro3'],
+    legs: [
+      {
+        step: '① 乙支路4街 → 弘大入口站 4/5 号口 (AK PLAZA 2F WITHMUU & 午餐)',
+        lineBadge: '<span class="line-badge l2">地铁2号线</span>',
+        dir: '2号线外环往「市厅 / 弘大入口」方向 · 8 站约 16 分钟',
+        detail: '11:00 开门直入 AK PLAZA（2F WITHMUU / 5F Animate），并在弘大吃午饭，刚好衔接木洞射击场 13:00 午休结束。',
+        meta: ['🛍️ 11:00 开门直通', '💿 2F WITHMUU']
+      },
+      {
+        step: '② 弘大入口 → 永登浦区厅转 5 号线 → 梧木桥站 3 号口 (木洞实弹射击)',
+        lineBadge: '<span class="line-badge l2">2号线</span> 转 <span class="line-badge l5">5号线</span>',
+        dir: '2号线外环 3 站至永登浦区厅 → 站内换 5 号线往「芳花」2 站至梧木桥',
+        detail: '出 3 号口步行约 15 分钟至木洞射击场（满14岁、必带护照原件、电询 02-2646-9993）。',
+        meta: ['🔫 避开 12:00–13:00 午休', '📞 02-2646-9993']
+      },
+      {
+        step: '③ 梧木桥 → 往十里转2号线 → 圣水MUSINSA → 2号线0换乘回乙支路3街',
+        lineBadge: '<span class="line-badge l5">5号线</span> 转 <span class="line-badge l2">2号线</span>',
+        dir: '5号线19站至往十里转2号线3站至圣水 ｜ 逛完2号线外环8站0换乘回乙支路3街',
+        detail: '圣水 3 号口步行 6–10 分钟逛 MUSINSA BEAUTY（带护照退税），结束后 2 号线直达乙支路3街吃陵洞水芹菜，向南步行 8 分钟回酒店！',
+        meta: ['💄 圣水 3 号出口', '🥩 陵洞水芹菜晚餐']
+      }
+    ],
+    naverUrl: 'https://map.naver.com/p/search/AK%ED%94%8C%EB%9D%BC%EC%9E%90%20%ED%99%8D%EB%8C%80',
+    showCard: [
+      'DAY 3 · 弘大 AK PLAZA / 圣水 MUSINSA / 陵洞水芹菜出示卡',
+      'AK플라자 홍대 (마포구 양화로 188)\n무신사 뷰티 성수 (연무장길 87)\n능동미나리 을지로점 (을지로 120)',
+      'AK PLAZA 弘大 → 木洞射击 → MUSINSA 圣水 → 陵洞水芹菜',
+      '• 乙支路4街搭 2 号线外环 8 站直达弘大入口站 4/5 号口。\n• 弘大搭 2 号线 3 站至永登浦区厅换 5 号线 2 站到梧木桥站去射击场。',
+      'https://map.naver.com/p/search/AK%ED%94%8C%EB%9D%BC%EC%9E%90%20%ED%99%8D%EB%8C%80'
+    ]
+  },
+  d4: {
+    badge: 'DAY 4 · JAN 15 (周五 · 江南 + 东庙 + 回基 STAR STATION)',
+    title: '忠武路→狎鸥亭 → 药水换6号线→东庙前 → 1号线4站→回基STAR STATION → 回酒店',
+    lines: ['m3', 'm6', 'm1', 'm4'],
+    stations: ['chungmuro', 'apgujeong', 'yaksu', 'dongmyo', 'hoegi', 'dongdaemun'],
+    legs: [
+      {
+        step: '① 忠武路 → 狎鸥亭(5站约9分) → 药水 → 东庙前 3 号口 (14:00–16:00)',
+        lineBadge: '<span class="line-badge l3">3号线</span> 转 <span class="line-badge l6">6号线</span>',
+        dir: '去江南往「梧琴」5站 ｜ 去东庙往「大化」3站至药水，换6号线往「新内」3站',
+        detail: '上午江南/清潭洞拍证件照与人生四格；下午东庙侧重主街 Vintage / 二手店与部分摊位，16:00 前逛完，备小额韩元现金。',
+        meta: ['🚪 东庙前 3 号出口', '💵 备小额韩元现金']
+      },
+      {
+        step: '② 东庙前 → 回基站 (1号线 4 站) → STAR STATION (营业至 23:00)',
+        lineBadge: '<span class="line-badge l1">地铁1号线</span>',
+        dir: '东庙前站乘 1 号线往「逍遥山 / 清凉里」方向 4 站（约 8 分钟）至回基站',
+        detail: '出回基站步行 8–10 分钟抵回基路 143-1 1楼（스타스테이션，10:00–23:00），接在东庙后时间宽裕。',
+        meta: ['💿 1号线 4 站直达', '⏰ 营业至 23:00']
+      },
+      {
+        step: '③ 回基站 → 东大门换 4 号线 → 忠武路酒店',
+        lineBadge: '<span class="line-badge l1">1号线</span> 转 <span class="line-badge l4">4号线</span>',
+        dir: '1号线往「仁川/西东滩」5站至东大门 → 4号线往「舍堂/乌耳岛(向南)」2站',
+        detail: '回忠武路步行 6–8 分钟至酒店放战利品。',
+        meta: ['🧭 4号线务必向南坐往舍堂方向']
+      }
+    ],
+    naverUrl: 'https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98%20%ED%9A%8C%EA%B8%B0',
+    showCard: [
+      'DAY 4 · 东庙 & 回基 STAR STATION 出示卡',
+      '동묘벼룩시장 (동묘앞역 3번 출구)\n스타스테이션 (동대문구 회기로 143-1 1층)',
+      '东庙复古淘货区 → 1号线 4 站 → 回基 STAR STATION',
+      '• 16:00 逛完东庙后，从东庙前乘 1 号线往逍遥山/清凉里方向 4 站至回基站。\n• STAR STATION 每天 10:00–23:00 营业，逛完乘 1 号线至东大门换 4 号线回忠武路。',
+      'https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98%20%ED%9A%8C%EA%B8%B0'
+    ]
+  },
+  d5: {
+    badge: 'DAY 5 · JAN 16 (周六 · 最后采购与返程)',
+    title: '明洞 Olive Young / 大创补货 → 13:00出发 → 5号线0换乘抵金浦',
+    lines: ['m5', 'm4'],
+    stations: ['chungmuro', 'myeongdong', 'euljiro4', 'gimpo'],
+    legs: [
+      {
+        step: '① 退房寄存行李 → 明洞补货与午餐 → 12:30 取行李',
+        lineBadge: '🚶 步行 或 <span class="line-badge l4">4号线</span>',
+        dir: '忠武路站往「舍堂」方向 1 站至明洞站（或步行 12–15 分钟）',
+        detail: '核对 CHICOR、MUSINSA、Olive Young 全部退税单与托运液体。',
+        meta: ['🧾 集中整理退税单']
+      },
+      {
+        step: '② 13:00 准时出发 → 乙支路4街 → 金浦机场站 (0换乘)',
+        lineBadge: '<span class="line-badge l5">地铁5号线</span>',
+        dir: '往「芳花 (방화)」方向直达「金浦机场 (김포공항)」站',
+        detail: '步行 8–10 分钟至乙支路4街站，地铁约 45 分钟，约 14:00 抵国际航站楼，保留完整 2 小时值机退税缓冲（16:00 起飞）。',
+        meta: ['⏰ 13:00 准时出发', '✈️ 14:00 抵机场']
+      }
+    ],
+    naverUrl: 'https://map.naver.com/p/search/%EA%B9%80%ED%8F%AC%EA%B3%B5%ED%95%AD%EC%97%AD',
+    showCard: [
+      'DAY 5 · 返程机场确认卡',
+      '을지로4가역 → 5호선 (방화행) → 김포공항역 국제선',
+      '乙支路4街站 → 5 号线（往芳花方向）→ 金浦国际航站楼',
+      '• 13:00 从酒店准时出发，约 45 分钟直达金浦机场。\n• 气候同行卡可直接刷出金浦机场站。',
+      'https://map.naver.com/p/search/%EA%B9%80%ED%8F%AC%EA%B3%B5%ED%95%AD%EC%97%AD'
+    ]
+  }
+};
+
+const STATION_DETAILS = {
+  gimpo: { badge: 'AIRPORT · 地铁5号线', title: '金浦机场站 (김포공항역 · GMP)', legs: [{ step: 'Day 1 进城 / Day 5 返程', lineBadge: '<span class="line-badge l5">5号线</span>', dir: '0 换乘直达乙支路4街站（车程约 45 分钟）', detail: '气候同行卡完全覆盖；Day 5 务必 13:00 准时从酒店出发。', meta: ['💳 站内售卡机购气候卡'] }], naverUrl: 'https://map.naver.com/p/search/%EA%B9%80%ED%8F%AC%EA%B3%B5%ED%95%AD%EC%97%AD' },
+  omokgyo: { badge: 'DAY 3 下午 · 5号线西线', title: '梧木桥站 (오목교역 · 3号出口)', legs: [{ step: '木洞实弹射击场 (목동종합사격장)', lineBadge: '<span class="line-badge l5">5号线</span>', dir: '从永登浦区厅乘 5 号线往「芳花」2 站（约 4 分钟）', detail: '3 号口步行约 15 分钟。满 14 岁、必带护照原件、午休 12:00–13:00、平日少于 5 人致电 02-2646-9993。', meta: ['📞 02-2646-9993', '🚪 3号出口'] }], naverUrl: 'https://map.naver.com/p/search/%EB%AA%A9%EB%8F%99%EC%82%AC%EA%B2%A9%EC%9E%A5' },
+  ydpgu: { badge: 'DAY 3 午后换乘 · 2号线 → 5号线', title: '永登浦区厅站 (영등포구청역)', legs: [{ step: '弘大赴木洞射击场关键换乘站', lineBadge: '<span class="line-badge l2">2号线</span> 转 <span class="line-badge l5">5号线</span>', dir: '弘大入口乘 2 号线外环 3 站至此 → 换 5 号线往「芳花」2 站至梧木桥', detail: '站内无缝换乘，气候同行卡完全覆盖。', meta: ['🔄 弘大 → 梧木桥中转站'] }], naverUrl: 'https://map.naver.com/p/search/%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%EC%B2%AD%EC%97%AD' },
+  hongik: { badge: 'DAY 3 上午 · 11:00开门 · 2号线直达', title: '弘大入口站 (홍대입구역 · 4/5号出口 · AK PLAZA)', legs: [{ step: 'AK PLAZA 弘大店 (2F WITHMUU / 5F Animate)', lineBadge: '<span class="line-badge l2">地铁2号线</span>', dir: '乙支路4街乘 2 号线外环 8 站直达 ｜ 离开时外环 3 站至永登浦区厅转 5 号线', detail: '4、5 号出口直接连通商场，11:00–22:00 营业，2 楼 WITHMUU 专辑周边与 5 楼潮玩齐全。', meta: ['🛍️ 4/5号出口直通', '💿 2F WITHMUU'] }], naverUrl: 'https://map.naver.com/p/search/AK%ED%94%8C%EB%9D%BC%EC%9E%90%20%ED%99%8D%EB%8C%80' },
+  myeongdong: { badge: 'DAY 1 / DAY 2 / DAY 5 · 专辑、美妆与美食圈', title: '明洞站 (명동역 · JUUNEEDU / Buruui庭院 / CHICOR)', legs: [{ step: 'JUUNEEDU(21:30) → Buruui庭院(22:30) → CHICOR(23:30)', lineBadge: '<span class="line-badge l4">4号线</span> 或 步行', dir: '三家店均在明洞步行圈内，彼此步行仅 3–4 分钟', detail: 'Day 1 晚饭后依次逛 JUUNEEDU（명동6길 2）、Buruui 庭院（부루의뜨락，명동8나길 37-1）、CHICOR（명동길 48 1층）。', meta: ['💿 Buruui庭院 至22:30', '💄 CHICOR 至23:30'] }], naverUrl: 'https://map.naver.com/p/search/%EB%B6%80%EB%A3%A8%EC%9D%98%EB%9C%A8%EB%9D%BD' },
+  chungmuro: { badge: 'HOTEL BASE · 步行约 6–8 分钟', title: '忠武路站 (충무로역 · 明洞梅林酒店)', legs: [{ step: '明洞梅林酒店 (退溪路 245 号)', lineBadge: '<span class="line-badge l3">3号线</span> <span class="line-badge l4">4号线</span>', dir: '3号线北上景福宫(4站)/南下狎鸥亭(5站)｜4号线1站明洞', detail: '7 号口附近有地面直梯（엘리베이터），推大件行李免爬楼梯。', meta: ['🏨 명동 멀린 호텔', '🛗 7号口地面直梯'] }], naverUrl: 'https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EB%A9%80%EB%A6%B0%20%ED%98%B8%ED%85%94' },
+  euljiro3: { badge: 'DAY 3 晚餐 · 2号线圣水0换乘直达', title: '乙支路3街站 (을지로3가역 · 10号出口)', legs: [{ step: '陵洞水芹菜 乙支路店 (능동미나리 을지로점)', lineBadge: '<span class="line-badge l2">2号线</span> <span class="line-badge l3">3号线</span>', dir: '从圣水站乘 2 号线外环 8 站 0 换乘直达', detail: '地址：서울특별시 중구 을지로 120（10 号口旁）。饭后向南步行 8 分钟回酒店。', meta: ['🥩 水芹菜生牛肉拌饭', '🚶 距酒店 8 分钟'] }], naverUrl: 'https://map.naver.com/p/search/%EB%8A%A5%EB%8F%99%EB%AF%B8%EB%82%98%EB%A6%AC%20%EC%9D%84%EC%A7%80%EB%A1%9C%EC%A0%90' },
+  euljiro4: { badge: 'HOTEL HUB · 步行约 8–10 分钟', title: '乙支路4街站 (을지로4가역 · 2/5号线枢纽)', legs: [{ step: '5 号线机场 & 2 号线弘大/圣水直达', lineBadge: '<span class="line-badge l2">2号线</span> <span class="line-badge l5">5号线</span>', dir: '5号线直达金浦机场 ｜ 2号线外环直达弘大、内环直达圣水', detail: '距离明洞梅林酒店向北步行约 8–10 分钟。', meta: ['🚶 步行 8–10 分钟'] }], naverUrl: 'https://map.naver.com/p/search/%EC%9D%84%EC%A7%80%EB%A1%9C4%EA%B0%80%EC%97%AD' },
+  gyeongbok: { badge: 'DAY 2 · 5号口去古宫 / 1号口进西村', title: '景福宫站 (경복궁역 · 5号口 & 1号口)', legs: [{ step: '5 号口：景福宫韩服 ｜ 1 号口：西村双店', lineBadge: '<span class="line-badge l3">3号线</span>', dir: '上午 5 号口入宫，下午安国乘 3 号线 1 站回 1 号口逛 Second India 与大悟书店', detail: '12:30 先还韩服换冬装再赴北村，下午逛西村双店。', meta: ['🚪 5号口 & 1号口'] }], naverUrl: 'https://map.naver.com/p/search/%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%97%AD' },
+  anguk: { badge: 'DAY 2 午后 · 17:00 前先逛北村', title: '安国站 (안국역 · 北村韩屋村)', legs: [{ step: '北村韩屋村 & 周边午餐 → 15:15 回景福宫站', lineBadge: '<span class="line-badge l3">3号线</span>', dir: '离开时往「大化」1 站回景福宫 1 号口', detail: '排在西村前面可彻底避免 17:00 限流焦虑。', meta: ['🏘️ 17:00 限流红线'] }], naverUrl: 'https://map.naver.com/p/search/%EB%B6%81%EC%B4%8C%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84' },
+  dongdaemun: { badge: 'DAY 4 回程换乘 · 1号线 → 4号线', title: '东大门站 (동대문역)', legs: [{ step: '回基 STAR STATION 回忠武路换乘', lineBadge: '<span class="line-badge l4">4号线</span>', dir: '换乘 4 号线往「舍堂 / 乌耳岛 (向南)」方向 2 站回忠武路', detail: '从回基站搭 1 号线 5 站至此换乘 4 号线回酒店。', meta: ['🧭 务必向南乘车'] }], naverUrl: 'https://map.naver.com/p/search/%EB%8F%99%EB%8C%80%EB%AC%B8%EC%97%AD' },
+  dongmyo: { badge: 'DAY 4 周五下午 · Vintage 淘货', title: '东庙前站 (동묘앞역 · 3号出口)', legs: [{ step: '东庙复古淘货区 → 1号线 4 站赴回基 STAR STATION', lineBadge: '<span class="line-badge l6">6号线</span> / <span class="line-badge l1">1号线</span>', dir: '16:00 逛完乘 1 号线往逍遥山/清凉里 4 站赴回基', detail: '备小额韩元现金。', meta: ['🚪 3号出口', '💵 备现金'] }], naverUrl: 'https://map.naver.com/p/search/%EB%8F%99%EB%AC%98%EB%B2%BC%EB%A3%A9%EC%8B%9C%EC%9E%A5' },
+  hoegi: { badge: 'DAY 4 下午 · 1号线直达 · 营业至 23:00', title: '回基站 (회기역 · STAR STATION)', legs: [{ step: 'STAR STATION 回基店 (스타스테이션 · 회기로 143-1 1층)', lineBadge: '<span class="line-badge l1">地铁1号线</span>', dir: '东庙前乘 1 号线往「逍遥山/清凉里」4 站抵达', detail: '出回基站步行 8–10 分钟即达，每天 10:00–23:00 营业。', meta: ['💿 营业至 23:00', '🚶 出站步行 8–10m'] }], naverUrl: 'https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98%20%ED%9A%8C%EA%B8%B0' },
+  yaksu: { badge: 'DAY 4 换乘 · 3号线 → 6号线', title: '药水站 (약수역)', legs: [{ step: '江南赴东庙站内换乘', lineBadge: '<span class="line-badge l6">6号线</span>', dir: '往「新内 (신내)」方向 3 站至东庙前', detail: '站内无缝换乘。', meta: ['🔄 气候卡 0 额外费'] }], naverUrl: 'https://map.naver.com/p/search/%EC%95%BD%EC%88%98%EC%97%AD' },
+  apgujeong: { badge: 'DAY 4 上午 · 江南/清潭洞', title: '狎鸥亭站 (압구정역)', legs: [{ step: '韩式证件照 & 人生四格', lineBadge: '<span class="line-badge l3">3号线</span>', dir: '忠武路往「梧琴」方向 5 站（约 9 分钟）', detail: '去清潭洞深处乘首尔公交免费换乘，切勿搭不免费的新盆唐线。', meta: ['📸 Sihyunhada / Photoism'] }], naverUrl: 'https://map.naver.com/p/search/%EC%8B%9C%ED%98%84%ED%95%98%EB%8B%A4' },
+  wangsimni: { badge: 'DAY 3 傍晚换乘 · 5号线 → 2号线', title: '往十里站 (왕십리역)', legs: [{ step: '木洞赴圣水关键换乘站', lineBadge: '<span class="line-badge l5">5号线</span> 转 <span class="line-badge l2">2号线</span>', dir: '5号线 19 站至此 → 换 2 号线 3 站至圣水', detail: '站内换乘约 6 分钟即达圣水站。', meta: ['🔄 站内换乘约 6 分钟到圣水'] }], naverUrl: 'https://map.naver.com/p/search/%EC%99%95%EC%8B%AD%EB%A6%AC%EC%97%AD' },
+  seongsu: { badge: 'DAY 3 傍晚 · 2026年11月新开旗舰', title: '圣水站 (성수역 · 3号出口 · MUSINSA BEAUTY)', legs: [{ step: 'MUSINSA BEAUTY 圣水店 (연무장길 87 1F–2F)', lineBadge: '<span class="line-badge l2">地铁2号线</span>', dir: '逛完乘 2 号线外环 8 站 0 换乘直达乙支路3街', detail: '3 号口步行 6–10 分钟，700 品牌 + 2F 美妆药房，满 ₩15,000 带护照退税。', meta: ['💄 700 品牌 + 2F 药房', '🧾 护照退税'] }], naverUrl: 'https://map.naver.com/p/search/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EB%B7%B0%ED%8B%B0%20%EC%84%B1%EC%88%98' }
+};
+
+const WALKING_MAPS_DATA = {
+  d1: {
+    title: 'DAY 1 街区行走路线图：酒店 → 晚餐 → JUUNEEDU → Buruui庭院 → CHICOR',
+    meta: '🚶 明洞街区步行闭环 · JUUNEEDU(21:30) → Buruui庭院(22:30) → CHICOR(23:30)',
+    svg: `
+      <svg viewBox="0 0 740 355" role="img" aria-label="Day 1 酒店、明洞晚餐、JUUNEEDU、Buruui庭院与 CHICOR 步行路线图">
+        <rect width="740" height="355" fill="#fbf8f2" rx="12"/>
+        <path d="M 30 250 L 710 250" stroke="#e9e1d5" stroke-width="16" stroke-linecap="round"/>
+        <text x="692" y="254" text-anchor="end" font-size="9.5" fill="#9c9386" font-weight="700">退溪路 Toegye-ro (퇴계로)</text>
+        <path d="M 30 84 L 710 84" stroke="#ece5da" stroke-width="12" stroke-linecap="round"/>
+        <text x="692" y="88" text-anchor="end" font-size="9.5" fill="#9c9386" font-weight="700">乙支路 Eulji-ro (을지로)</text>
+        <rect x="36" y="96" width="388" height="142" rx="16" fill="rgba(149,100,84,0.06)" stroke="rgba(149,100,84,0.22)" stroke-dasharray="5 5"/>
+        <text x="52" y="113" font-size="10" font-weight="700" fill="#956454">明洞步行美食、专辑与美妆核心圈 (MYEONGDONG LOOP)</text>
+
+        <path class="walk-path-dash" stroke="#996cac" stroke-width="3.2" d="M 632 84 L 602 250"/>
+        <text x="634" y="170" font-size="10" font-weight="700" fill="#7c508f">步行 8–10m</text>
+        <path class="walk-path-dash" stroke="#956454" stroke-width="3.2" d="M 602 250 L 468 250 L 368 188 L 256 128"/>
+        <text x="530" y="274" text-anchor="middle" font-size="10" font-weight="700" fill="#956454">步行 6–8m</text>
+        <path class="walk-path-dash" stroke="#b08852" stroke-width="3.2" d="M 256 128 L 138 128 L 96 174 L 184 208"/>
+        <text x="197" y="118" text-anchor="middle" font-size="9.2" font-weight="700" fill="#8b622a">步行 5–6m</text>
+        <text x="68" y="154" text-anchor="middle" font-size="9.2" font-weight="700" fill="#8b622a">3–4m</text>
+        <text x="130" y="206" text-anchor="middle" font-size="9.2" font-weight="700" fill="#536350">3m</text>
+        <path class="walk-path-dash" stroke="#778474" stroke-width="3" d="M 184 208 Q 380 326 602 250"/>
+        <text x="392" y="314" text-anchor="middle" font-size="10.2" font-weight="700" fill="#536350">⑦ CHICOR 逛完步行回酒店（约 15–18 分钟）</text>
+
+        <g class="walk-node" data-wn="w1_1" onclick="inspectWalkNode('d1','w1_1')">
+          <circle class="w-ring" cx="632" cy="84" r="14"/><circle class="w-dot" cx="632" cy="84" r="12" fill="#996cac" stroke="#fff" stroke-width="2.5"/>
+          <text x="632" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
+          <text x="632" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#292722">乙支路4街站 (5号线)</text>
+        </g>
+        <g class="walk-node" data-wn="w1_2" onclick="inspectWalkNode('d1','w1_2')">
+          <circle class="w-ring" cx="602" cy="250" r="15"/><circle class="w-dot" cx="602" cy="250" r="13" fill="#956454" stroke="#fff" stroke-width="2.5"/>
+          <text x="602" y="254" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
+          <text x="602" y="282" text-anchor="middle" font-size="11" font-weight="800" fill="#764c3e">🏨 明洞梅林酒店</text>
+          <text x="602" y="295" text-anchor="middle" font-size="9.5" fill="#7b756c">退溪路 245 号</text>
+        </g>
+        <g class="walk-node" data-wn="w1_3" onclick="inspectWalkNode('d1','w1_3')">
+          <circle class="w-ring" cx="468" cy="250" r="13"/><circle class="w-dot" cx="468" cy="250" r="11" fill="#00a5de" stroke="#fff" stroke-width="2.3"/>
+          <text x="468" y="254" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">M</text>
+          <text x="468" y="232" text-anchor="middle" font-size="10.2" font-weight="700" fill="#292722">忠武路站(7号口直梯)</text>
+        </g>
+        <g class="walk-node" data-wn="w1_4" onclick="inspectWalkNode('d1','w1_4')">
+          <circle class="w-ring" cx="368" cy="188" r="14"/><circle class="w-dot" cx="368" cy="188" r="12" fill="#8e7699" stroke="#fff" stroke-width="2.5"/>
+          <text x="368" y="192" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
+          <text x="368" y="213" text-anchor="middle" font-size="10.2" font-weight="700" fill="#292722">Beauty Play(可选)</text>
+        </g>
+        <g class="walk-node" data-wn="w1_5" onclick="inspectWalkNode('d1','w1_5')">
+          <circle class="w-ring" cx="256" cy="128" r="14"/><circle class="w-dot" cx="256" cy="128" r="12" fill="#cf6f54" stroke="#fff" stroke-width="2.5"/>
+          <text x="256" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">4</text>
+          <text x="266" y="153" text-anchor="middle" font-size="10.2" font-weight="700" fill="#292722">猪蹄夜市&amp;土豆排骨汤</text>
+        </g>
+        <g class="walk-node" data-wn="w1_6" onclick="inspectWalkNode('d1','w1_6')">
+          <circle class="w-ring" cx="138" cy="128" r="14"/><circle class="w-dot" cx="138" cy="128" r="12" fill="#b08852" stroke="#fff" stroke-width="2.5"/>
+          <text x="138" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">5</text>
+          <text x="138" y="104" text-anchor="middle" font-size="10.2" font-weight="800" fill="#7a5828">🧸 JUUNEEDU (至21:30)</text>
+        </g>
+        <g class="walk-node" data-wn="w1_8" onclick="inspectWalkNode('d1','w1_8')">
+          <circle class="w-ring" cx="96" cy="174" r="14"/><circle class="w-dot" cx="96" cy="174" r="12" fill="#5b7886" stroke="#fff" stroke-width="2.5"/>
+          <text x="96" y="178" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">6</text>
+          <text x="96" y="198" text-anchor="middle" font-size="10.2" font-weight="800" fill="#3a525e">💿 Buruui庭院 (至22:30)</text>
+        </g>
+        <g class="walk-node" data-wn="w1_7" onclick="inspectWalkNode('d1','w1_7')">
+          <circle class="w-ring" cx="184" cy="208" r="15"/><circle class="w-dot" cx="184" cy="208" r="13" fill="#956454" stroke="#fff" stroke-width="2.5"/>
+          <text x="184" y="212" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">7</text>
+          <text x="196" y="232" text-anchor="middle" font-size="10.5" font-weight="800" fill="#764c3e">💄 CHICOR (至23:30)</text>
+        </g>
+      </svg>
+    `,
+    nodes: [
+      { id: 'w1_1', num: 'STEP 01', name: '乙支路4街站 → 酒店', dur: '步行 8–10 分钟', badge: 'DAY 1 进城 · 5号线直达', title: '乙支路4街站 (을지로4가역) → 明洞梅林酒店', krAddr: '을지로4가역 → 서울특별시 중구 퇴계로 245', exit: '地铁 5 号线直达（0换乘，车程约45分）', walkTip: '出站向南步行约 8–10 分钟直达退溪路 245 号明洞梅林酒店。', naverUrl: 'https://map.naver.com/p/search/%EC%9D%84%EC%A7%80%EB%A1%9C4%EA%B0%80%EC%97%AD' },
+      { id: 'w1_2', num: 'STEP 02', name: '明洞梅林酒店入住', dur: '退溪路 245 号', badge: 'HOTEL BASE · 放行李带护照', title: '明洞梅林酒店 (명동 멀린 호텔)', krAddr: '명동 멀린 호텔\n서울특별시 중구 퇴계로 245', exit: '忠武路站步行 6–8 分钟（7号口有直梯）', walkTip: '放好大件行李，随身携带护照原件（用于 Beauty Play 登记及 CHICOR 退税）。', naverUrl: 'https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EB%A9%80%EB%A6%B0%20%ED%98%B8%ED%85%94' },
+      { id: 'w1_4', num: 'STEP 03', name: 'Beauty Play (可选)', dur: '18:00 截止登记', badge: 'OPTIONAL · 自助色彩诊断', title: 'Beauty Play 明洞店 (뷰티플레이 명동)', krAddr: '뷰티플레이 명동\n서울특별시 중구 명동길 73, 3층', exit: '明洞天主教堂斜对面 3 楼', walkTip: '视出关入住时间灵活决定；结束后向北步行约 3–5 分钟即可吃晚餐。', naverUrl: 'https://map.naver.com/p/search/%EB%B7%B0%ED%8B%B0%ED%94%8C%EB%A0%88%EC%9D%B4%20%EB%AA%85%EB%8F%99' },
+      { id: 'w1_5', num: 'STEP 04', name: '猪蹄夜市&土豆排骨汤', dur: '18:30–20:00', badge: 'DAY 1 晚餐 · 乙支路2街', title: '猪蹄夜市＆明洞土豆排骨汤 (족발야시장&명동감자탕)', krAddr: '족발야시장 & 명동감자탕\n서울특별시 중구 명동9가길 10', exit: '乙支路入口站 5/6 号口旁', walkTip: '吃完步行约 5–6 分钟先去 21:30 打烊的 JUUNEEDU 明洞店。', naverUrl: 'https://map.naver.com/p/search/%EC%A1%B1%EB%B0%9C%EC%95%BC%EC%8B%9C%EC%9E%A5%20%EB%AA%85%EB%8F%99%EA%B0%90%EC%9E%90%ED%83%95' },
+      { id: 'w1_6', num: 'STEP 05', name: 'JUUNEEDU 明洞店', dur: '至 21:30 打烊', badge: 'DAY 1 晚间选物 · 睡衣 / 居家服', title: 'JUUNEEDU 明洞店 (쥬니쥬 명동점)', krAddr: '쥬니쥬 명동점\n서울특별시 중구 명동6길 2\nTEL: 070-4131-7089', exit: '明洞6街 2 号；从晚餐地点步行约 5–6 分钟', walkTip: '打烊最早（21:30），务必排在第一站；逛完步行 3–4 分钟即达 Buruui 庭院。', naverUrl: 'https://map.naver.com/p/search/%EC%A5%AC%EB%8B%88%EC%A5%AC%20%EB%AA%85%EB%8F%99%EC%A0%90' },
+      { id: 'w1_8', num: 'STEP 06', name: 'Buruui 庭院专辑店', dur: '至 22:30 打烊', badge: 'DAY 1 晚间追星 · 老牌实体唱片店', title: 'Buruui 庭院 (부루의뜨락)', krAddr: '부루의뜨락\n서울특별시 중구 명동8나길 37-1\nTEL: 02-776-6353', exit: '距 JUUNEEDU 步行 3–4 分钟 · 距 CHICOR 步行 3 分钟', walkTip: '新旧专辑与周边齐全，营业至 22:30；逛完步行 3 分钟去最后一家打烊的 CHICOR。', naverUrl: 'https://map.naver.com/p/search/%EB%B6%80%EB%A3%A8%EC%9D%98%EB%9C%A8%EB%9D%BD' },
+      { id: 'w1_7', num: 'STEP 07', name: 'CHICOR 明洞店 → 回酒店', dur: '至 23:30 打烊', badge: 'DAY 1 晚间美妆 · 满₩15,000退税', title: 'CHICOR 明洞店 (시코르 명동점)', krAddr: '시코르 명동점\n서울특별시 중구 명동길 48 1층\nTEL: 02-318-1139', exit: '从 Buruui 庭院向北步行约 3 分钟即达', walkTip: '营业至 23:30 从容慢逛，带护照退税；逛完步行约 15–18 分钟回明洞梅林酒店。', naverUrl: 'https://map.naver.com/p/search/%EC%8B%9C%EC%BD%94%EB%A5%B4%20%EB%AA%85%EB%8F%99%EC%A0%90' }
+    ]
+  },
+
+  d2: {
+    title: 'DAY 2 专题方位图：「西(西村) — 中(景福宫) — 东(北村)」方案一行走路线',
+    meta: '🧭 先东后西告别 17:00 限流 · 总步数约 1.5w–2w 步',
+    svg: `
+      <svg viewBox="0 0 740 365" role="img" aria-label="Day 2 西村-景福宫-北村相对方位与行走路线图">
+        <rect width="740" height="365" fill="#fbf8f2" rx="12"/>
+        <rect x="20" y="22" width="218" height="252" rx="16" fill="rgba(149,100,84,0.07)" stroke="rgba(149,100,84,0.28)" stroke-dasharray="5 5"/>
+        <text x="129" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#764c3e">WEST · 西村街区 (15:15–17:45)</text>
+
+        <rect x="252" y="22" width="224" height="252" rx="16" fill="rgba(176,136,82,0.08)" stroke="rgba(176,136,82,0.32)"/>
+        <text x="364" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7a5828">CENTER · 景福宫中轴 (09:00–12:30)</text>
+
+        <rect x="490" y="22" width="230" height="252" rx="16" fill="rgba(119,132,116,0.09)" stroke="rgba(119,132,116,0.32)" stroke-dasharray="5 5"/>
+        <text x="605" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#536350">EAST · 北村韩屋村 (12:45–15:00)</text>
+
+        <path d="M 210 296 L 615 296" stroke="#ef7c1c" stroke-width="5.5" stroke-linecap="round" opacity="0.35"/>
+        <text x="415" y="314" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c7600c">地铁 3 号线 1 站往返（仅 2 分钟 · 省力不绕宫墙）</text>
+
+        <path class="walk-path-dash" stroke="#ef7c1c" stroke-width="3.2" d="M 294 236 L 364 134"/>
+        <text x="306" y="182" font-size="9.5" font-weight="700" fill="#c7600c">① 5号口入宫</text>
+
+        <path class="walk-path-dash" stroke="#778474" stroke-width="3.2" d="M 364 134 Q 486 78 606 118 L 606 236"/>
+        <text x="488" y="88" text-anchor="middle" font-size="9.8" font-weight="700" fill="#536350">② 还韩服后赴北村 (步行15–25m / L3 1站)</text>
+
+        <path class="walk-path-dash" stroke="#ef7c1c" stroke-width="3.4" d="M 606 236 L 606 296 L 222 296 L 222 236"/>
+        <text x="415" y="289" text-anchor="middle" font-size="9.8" font-weight="800" fill="#c7600c">③ 15:15 安国站搭 3 号线(大化方向 1 站) → 景福宫站 1 号出口</text>
+
+        <path class="walk-path-dash" stroke="#956454" stroke-width="3.2" d="M 222 236 L 122 198 L 122 104"/>
+        <text x="164" y="232" text-anchor="middle" font-size="9.3" font-weight="700" fill="#764c3e">④ 步行即达</text>
+        <text x="158" y="152" font-size="9.5" font-weight="700" fill="#764c3e">⑤ 5–8分钟</text>
+
+        <path class="walk-path-dash" stroke="#00a5de" stroke-width="2.8" d="M 122 104 Q 44 265 222 340 L 620 340"/>
+        <text x="420" y="355" text-anchor="middle" font-size="10" font-weight="700" fill="#007ca8">⑥ 18:00 步行回景福宫站 → 3号线(梧琴方向 4 站)回忠武路 → 步行12m至水刺酱蟹明洞2号店</text>
+
+        <g class="walk-node" data-wn="w2_1" onclick="inspectWalkNode('d2','w2_1')">
+          <circle class="w-ring" cx="364" cy="134" r="16"/>
+          <circle class="w-dot" cx="364" cy="134" r="13.5" fill="#b08852" stroke="#fff" stroke-width="2.5"/>
+          <text x="364" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">1</text>
+          <text x="364" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#292722">👘 景福宫 &amp; 韩服店</text>
+          <text x="364" y="173" text-anchor="middle" font-size="9.2" fill="#7b756c">5号口 · 12:30 还衣换冬装</text>
+        </g>
+
+        <circle cx="294" cy="236" r="6" fill="#ef7c1c" stroke="#fff" stroke-width="2"/>
+        <text x="294" y="253" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c7600c">景福宫 5号口</text>
+
+        <g class="walk-node" data-wn="w2_2" onclick="inspectWalkNode('d2','w2_2')">
+          <circle class="w-ring" cx="606" cy="118" r="16"/>
+          <circle class="w-dot" cx="606" cy="118" r="13.5" fill="#778474" stroke="#fff" stroke-width="2.5"/>
+          <text x="606" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">2</text>
+          <text x="606" y="146" text-anchor="middle" font-size="11" font-weight="800" fill="#292722">🏘️ 北村韩屋村 &amp; 午餐</text>
+          <text x="606" y="159" text-anchor="middle" font-size="9.2" fill="#536350">12:45–15:00 (17:00前逛完)</text>
+        </g>
+
+        <g class="walk-node" data-wn="w2_3" onclick="inspectWalkNode('d2','w2_3')">
+          <circle class="w-ring" cx="606" cy="236" r="14"/>
+          <circle class="w-dot" cx="606" cy="236" r="12" fill="#ef7c1c" stroke="#fff" stroke-width="2.5"/>
+          <text x="606" y="240" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
+          <text x="598" y="216" text-anchor="middle" font-size="10.2" font-weight="700" fill="#292722">安国站 → 回景福宫1号口</text>
+        </g>
+
+        <circle cx="222" cy="236" r="6" fill="#ef7c1c" stroke="#fff" stroke-width="2"/>
+        <text x="220" y="253" text-anchor="middle" font-size="9.5" font-weight="800" fill="#764c3e">景福宫 1号口</text>
+
+        <g class="walk-node" data-wn="w2_4" onclick="inspectWalkNode('d2','w2_4')">
+          <circle class="w-ring" cx="122" cy="198" r="15"/>
+          <circle class="w-dot" cx="122" cy="198" r="13" fill="#956454" stroke="#fff" stroke-width="2.5"/>
+          <text x="122" y="202" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">4</text>
+          <text x="122" y="224" text-anchor="middle" font-size="10.8" font-weight="800" fill="#764c3e">🧵 Second India</text>
+          <text x="122" y="237" text-anchor="middle" font-size="9" fill="#7b756c">社稷派出所对面 · 至19:00</text>
+        </g>
+
+        <g class="walk-node" data-wn="w2_5" onclick="inspectWalkNode('d2','w2_5')">
+          <circle class="w-ring" cx="122" cy="104" r="15"/>
+          <circle class="w-dot" cx="122" cy="104" r="13" fill="#536350" stroke="#fff" stroke-width="2.5"/>
+          <text x="122" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">5</text>
+          <text x="122" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#292722">📚 大悟书店 (대오서점)</text>
+          <text x="122" y="128" text-anchor="middle" font-size="9" fill="#536350">12:00–20:00 · 仅手机拍</text>
+        </g>
+
+        <g class="walk-node" data-wn="w2_6" onclick="inspectWalkNode('d2','w2_6')">
+          <circle class="w-ring" cx="628" cy="340" r="13"/>
+          <circle class="w-dot" cx="628" cy="340" r="11.5" fill="#00a5de" stroke="#fff" stroke-width="2.3"/>
+          <text x="628" y="344" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">6</text>
+          <text x="646" y="344" text-anchor="start" font-size="10.5" font-weight="800" fill="#007ca8">🦀 水刺酱蟹2号店</text>
+        </g>
+      </svg>
+    `,
+    nodes: [
+      { id: 'w2_1', num: 'STEP 01', name: '景福宫站5号口 → 韩服/入宫', dur: '09:00–12:30', badge: 'CENTER · 韩服妆造与古宫', title: '景福宫 & 周边韩服店 (경복궁역 5번 출구)', krAddr: '경복궁역 5번 출구 / 경복궁', exit: '忠武路乘 3 号线(大化方向 4 站)至景福宫站 5 号出口', walkTip: '完成全套妆造与入宫拍摄，12:30 务必先回店还韩服、换回羽绒服和防滑平底鞋！', naverUrl: 'https://map.naver.com/p/search/%EA%B2%BD%EB%B3%B5%EA%B6%81' },
+      { id: 'w2_2', num: 'STEP 02', name: '北村韩屋村 & 午餐', dur: '12:45–15:00', badge: 'EAST · 趁 17:00 限流前逛完', title: '北村韩屋村 (북촌한옥마을)', krAddr: '북촌한옥마을 (안국역 인근)', exit: '步行 15–25 分钟，或从景福宫搭 3 号线 1 站(2分)至安国站', walkTip: '先逛完北村核心开放路段并吃午饭，彻底消除下午赶 17:00 限流红线的焦虑。', naverUrl: 'https://map.naver.com/p/search/%EB%B6%81%EC%B4%8C%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84' },
+      { id: 'w2_3', num: 'STEP 03', name: '安国 → 景福宫1号口', dur: '3号线 1 站 (2分)', badge: 'EAST → WEST · 省力地铁短驳', title: '安国站 → 景福宫站 1 号出口', krAddr: '안국역 → 3호선(대화행 1정거장) → 경복궁역 1번 출구', exit: '3 号线大化方向 1 站（约 2 分钟）→ 景福宫站 1 号出口', walkTip: '比冬天绕景福宫宫墙走 25–30 分钟省力得多，气候同行卡免费刷！', naverUrl: 'https://map.naver.com/p/search/%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%97%AD%201%EB%B2%88%EC%B6%9C%EA%B5%AC' },
+      { id: 'w2_4', num: 'STEP 04', name: '西村 Second India', dur: '15:15 · 留30–40分', badge: 'WEST ① · 周三 12:00–19:00', title: 'Second India 西村店 (두번째인도)', krAddr: '두번째인도\n서울 종로구 필운대로 25 1층 (사직파출소 맞은편)', exit: '景福宫站 1 号出口步行直达（社稷派出所对面）', walkTip: '印度布艺与异域生活杂货买手店，支持刷卡/NFC；逛完步行 5–8 分钟去大悟书店。', naverUrl: 'https://map.naver.com/p/search/%EB%91%90%EB%B2%88%EC%A7%B8%EC%9D%B8%EB%8F%84' },
+      { id: 'w2_5', num: 'STEP 05', name: '西村大悟书店拍照', dur: '步行 5–8 分钟', badge: 'WEST ② · 每天 12:00–20:00', title: '大悟书店 (대오서점 · 非 대오사점)', krAddr: '대오서점\n서울 종로구 자하문로7길 55', exit: '从 Second India 步行 5–8 分钟可达', walkTip: '入内需点饮品或买明信片等纪念品，仅限手机日常留念拍摄（禁商拍及大型设备）。', naverUrl: 'https://map.naver.com/p/search/%EB%8C%80%EC%98%A4%EC%84%9C%EC%A0%90' },
+      { id: 'w2_6', num: 'STEP 06', name: '回忠武路吃水刺酱蟹', dur: '18:00 · 步行12m', badge: 'DAY 2 晚餐 · 明洞2号店', title: '水刺酱蟹 明洞2号店 (수라게장 명동 2호점)', krAddr: '수라게장 명동 2호점\n서울특별시 중구 명동2길 8 2층', exit: '西村走回景福宫站 → 3号线(梧琴方向 4 站)回忠武路站', walkTip: '出忠武路步行 12 分钟吃酱蟹（12:00–24:00），吃完步行 12 分钟回梅林酒店。', naverUrl: 'https://map.naver.com/p/search/%EC%88%98%EB%9D%BC%EA%B2%8C%EC%9E%A5%20%EB%AA%85%EB%8F%99%202%ED%98%B8%EC%A0%90' }
+    ]
+  },
+
+  d3: {
+    title: 'DAY 3 步行+换乘路线图：弘大 AK PLAZA → 木洞射击 → 圣水 MUSINSA → 乙支路3街',
+    meta: '🛍️ 2号线直达弘大(11:00开门) + 木洞射击 + 圣水美妆 + 0换乘回乙支路3街',
+    svg: `
+      <svg viewBox="0 0 740 355" role="img" aria-label="Day 3 弘大AK PLAZA、木洞射击与圣水行走换乘图">
+        <rect width="740" height="355" fill="#fbf8f2" rx="12"/>
+        <rect x="22" y="20" width="696" height="140" rx="14" fill="rgba(0,168,77,0.06)" stroke="rgba(0,168,77,0.22)"/>
+        <text x="38" y="40" font-size="10" font-weight="800" fill="#1f683d">PART 1 · 上午弘大 AK PLAZA (2号线直达) → 下午木洞实弹射击</text>
+
+        <path class="walk-path-dash" stroke="#00a84d" stroke-width="3.2" d="M 88 100 L 246 100 L 428 100"/>
+        <path class="walk-path-dash" stroke="#996cac" stroke-width="3.2" d="M 428 100 L 622 100"/>
+        <text x="167" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f683d">L2外环8站直达(4/5口)</text>
+        <text x="336" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f683d">L2(3站)永登浦区厅换L5</text>
+        <text x="526" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#956454">L5(2站)梧木桥3口走15m</text>
+
+        <path class="walk-path-dash" stroke="#996cac" stroke-width="3" d="M 622 100 Q 694 174 622 238"/>
+        <text x="698" y="176" text-anchor="end" font-size="9.2" font-weight="700" fill="#6b457d">L5 19站至往十里转L2(3站)</text>
+
+        <rect x="22" y="184" width="696" height="150" rx="14" fill="rgba(149,100,84,0.06)" stroke="rgba(149,100,84,0.22)"/>
+        <text x="38" y="204" font-size="10" font-weight="800" fill="#764c3e">PART 2 · 傍晚圣水美妆朝圣 + 2 号线 0 换乘回乙支路晚餐</text>
+
+        <path class="walk-path-dash" stroke="#00a84d" stroke-width="3.2" d="M 622 262 L 444 262 L 246 262 L 88 262"/>
+        <text x="532" y="250" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f683d">3号口延武场街走6–10m</text>
+        <text x="345" y="250" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f683d">L2外环 8站0换乘(16m)</text>
+        <text x="167" y="250" text-anchor="middle" font-size="9.5" font-weight="700" fill="#956454">10号口向南走8m</text>
+
+        <g class="walk-node" data-wn="w3_1" onclick="inspectWalkNode('d3','w3_1')">
+          <circle class="w-ring" cx="88" cy="100" r="14"/>
+          <circle class="w-dot" cx="88" cy="100" r="12" fill="#956454" stroke="#fff" stroke-width="2.5"/>
+          <text x="88" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
+          <text x="88" y="128" text-anchor="middle" font-size="10.2" font-weight="700" fill="#292722">酒店→乙支路4街</text>
+        </g>
+
+        <g class="walk-node" data-wn="w3_2" onclick="inspectWalkNode('d3','w3_2')">
+          <circle class="w-ring" cx="246" cy="100" r="15"/>
+          <circle class="w-dot" cx="246" cy="100" r="13" fill="#00a84d" stroke="#fff" stroke-width="2.5"/>
+          <text x="246" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
+          <text x="246" y="128" text-anchor="middle" font-size="10.8" font-weight="800" fill="#1f683d">🛍️ 弘大 AK PLAZA</text>
+          <text x="246" y="141" text-anchor="middle" font-size="9" fill="#536350">2F WITHMUU · 11:00开门</text>
+        </g>
+
+        <g class="walk-node" data-wn="w3_3" onclick="inspectWalkNode('d3','w3_3')">
+          <circle class="w-ring" cx="428" cy="100" r="14"/>
+          <circle class="w-dot" cx="428" cy="100" r="12" fill="#996cac" stroke="#fff" stroke-width="2.5"/>
+          <text x="428" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
+          <text x="428" y="128" text-anchor="middle" font-size="10.2" font-weight="700" fill="#292722">永登浦区厅换5号线</text>
+        </g>
+
+        <g class="walk-node" data-wn="w3_4" onclick="inspectWalkNode('d3','w3_4')">
+          <circle class="w-ring" cx="622" cy="100" r="15"/>
+          <circle class="w-dot" cx="622" cy="100" r="13" fill="#b08852" stroke="#fff" stroke-width="2.5"/>
+          <text x="622" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">4</text>
+          <text x="622" y="128" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7a5828">🔫 木洞实弹射击场</text>
+          <text x="622" y="141" text-anchor="middle" font-size="9" fill="#7b756c">梧木桥3口 · 护照原件</text>
+        </g>
+
+        <g class="walk-node" data-wn="w3_5" onclick="inspectWalkNode('d3','w3_5')">
+          <circle class="w-ring" cx="622" cy="262" r="14"/>
+          <circle class="w-dot" cx="622" cy="262" r="12" fill="#00a84d" stroke="#fff" stroke-width="2.5"/>
+          <text x="622" y="266" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">5</text>
+          <text x="622" y="290" text-anchor="middle" font-size="10.5" font-weight="700" fill="#292722">圣水站 3号口</text>
+        </g>
+
+        <g class="walk-node" data-wn="w3_6" onclick="inspectWalkNode('d3','w3_6')">
+          <circle class="w-ring" cx="444" cy="262" r="15"/>
+          <circle class="w-dot" cx="444" cy="262" r="13" fill="#1f683d" stroke="#fff" stroke-width="2.5"/>
+          <text x="444" y="266" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">6</text>
+          <text x="444" y="290" text-anchor="middle" font-size="10.8" font-weight="800" fill="#1f683d">💄 MUSINSA BEAUTY</text>
+          <text x="444" y="303" text-anchor="middle" font-size="9" fill="#536350">연무장길 87 · 2F药房</text>
+        </g>
+
+        <g class="walk-node" data-wn="w3_7" onclick="inspectWalkNode('d3','w3_7')">
+          <circle class="w-ring" cx="246" cy="262" r="14"/>
+          <circle class="w-dot" cx="246" cy="262" r="12" fill="#778474" stroke="#fff" stroke-width="2.5"/>
+          <text x="246" y="266" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">7</text>
+          <text x="246" y="290" text-anchor="middle" font-size="10.5" font-weight="800" fill="#292722">🥩 陵洞水芹菜</text>
+          <text x="246" y="303" text-anchor="middle" font-size="9" fill="#7b756c">乙支路3街 10号口旁</text>
+        </g>
+
+        <g class="walk-node" data-wn="w3_8" onclick="inspectWalkNode('d3','w3_8')">
+          <circle class="w-ring" cx="88" cy="262" r="14"/>
+          <circle class="w-dot" cx="88" cy="262" r="12" fill="#956454" stroke="#fff" stroke-width="2.5"/>
+          <text x="88" y="266" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">8</text>
+          <text x="88" y="290" text-anchor="middle" font-size="10.5" font-weight="800" fill="#764c3e">🏨 梅林酒店</text>
+        </g>
+      </svg>
+    `,
+    nodes: [
+      { id: 'w3_1', num: 'STEP 01', name: '酒店 → 乙支路4街', dur: '步行 8–10 分钟', badge: 'DAY 3 出发', title: '明洞梅林酒店 → 乙支路4街站 (2号线)', krAddr: '을지로4가역 2호선 외선 (홍대입구 방면)', exit: '2 号线外环往市厅/弘大方向（8站约16分钟）直达弘大入口站', walkTip: '带好本人护照原件（木洞射击场入场 + MUSINSA BEAUTY 退税均需出示）。', naverUrl: 'https://map.naver.com/p/search/%EC%9D%84%EC%A7%80%EB%A1%9C4%EA%B0%80%EC%97%AD' },
+      { id: 'w3_2', num: 'STEP 02', name: '弘大 AK PLAZA', dur: '11:00–13:15', badge: '2F WITHMUU · 5F Animate', title: 'AK PLAZA 弘大店 (AK플라자 홍대)', krAddr: 'AK플라자 홍대 (위드뮤 2층)\n서울특별시 마포구 양화로 188', exit: '弘大入口站 4 / 5 号出口直接连通商场', walkTip: '周四 11:00 开门，逛 2F WITHMUU 专辑周边与 5F 潮玩，并在弘大商圈吃午饭。', naverUrl: 'https://map.naver.com/p/search/AK%ED%94%8C%EB%9D%BC%EC%9E%90%20%ED%99%8D%EB%8C%80' },
+      { id: 'w3_3', num: 'STEP 03', name: '永登浦区厅换5号线', dur: 'L2(3站)+L5(2站)', badge: '无缝换乘赴木洞', title: '弘大入口 → 永登浦区厅 → 梧木桥站 3 号口', krAddr: '홍대입구역 → 영등포구청역(5호선 환승) → 오목교역 3번 출구', exit: '2号线外环3站至永登浦区厅，换5号线往芳花2站至梧木桥3号口', walkTip: '出 3 号口后向西往安养川方向直行约 15 分钟即达木洞棒球场。', naverUrl: 'https://map.naver.com/p/search/%EC%98%A4%EB%AA%A9%EA%B5%90%EC%97%AD%203%EB%B2%88%EC%B6%9C%EA%B5%AC' },
+      { id: 'w3_4', num: 'STEP 04', name: '木洞实弹射击场', dur: '14:15–15:30', badge: '14岁+ · 护照原件 · 02-2646-9993', title: '木洞综合射击场 (목동종합사격장)', krAddr: '목동종합사격장\n서울 양천구 안양천로 939 (목동야구장 1층)\nTEL: 02-2646-9993', exit: '木洞棒球场 1 楼', walkTip: '巧妙避开 12:00–13:00 午休；平日少于 5 人请提前电询。结束后走回梧木桥站。', naverUrl: 'https://map.naver.com/p/search/%EB%AA%A9%EB%8F%99%EC%82%AC%EA%B2%A9%EC%9E%A5' },
+      { id: 'w3_5', num: 'STEP 05', name: '往十里换2号线 → 圣水', dur: 'L5 19站 + L2 3站', badge: '跨区赴圣水 · 气候卡覆盖', title: '梧木桥 → 往十里 → 圣水站 3 号出口', krAddr: '성수역 3번 출구 (연무장길 방면)', exit: '5号线至往十里转 2 号线内环 3 站至圣水站 3 号口', walkTip: '出 3 号口沿延武场街步行 6–10 分钟直达 MUSINSA BEAUTY 圣水店。', naverUrl: 'https://map.naver.com/p/search/%EC%84%B1%EC%88%98%EC%97%AD%203%EB%B2%88%EC%B6%9C%EA%B5%AC' },
+      { id: 'w3_6', num: 'STEP 06', name: 'MUSINSA BEAUTY 圣水', dur: '步行 6–10 分钟', badge: '10:00–22:00 · 700品牌+2F药房', title: 'MUSINSA BEAUTY 圣水店 (무신사 뷰티 성수)', krAddr: '무신사 뷰티 성수\n서울 성동구 연무장길 87 1F–2F', exit: '圣水站 3 号出口沿延武场街直走', walkTip: '2F 内置美妆药房 (뷰티온누리약국)，满 ₩15,000 出示护照退税。', naverUrl: 'https://map.naver.com/p/search/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EB%B7%B0%ED%8B%B0%20%EC%84%B1%EC%88%98' },
+      { id: 'w3_7', num: 'STEP 07', name: '乙支路3街 陵洞水芹菜', dur: 'L2 外环 8 站直达', badge: '0 换乘直达晚餐', title: '陵洞水芹菜 乙支路店 (능동미나리 을지로점)', krAddr: '능동미나리 을지로점\n서울특별시 중구 을지로 120', exit: '圣水乘 2 号线外环(8站约16分)至乙支路3街站 10 号口旁', walkTip: '必点水芹菜生牛肉拌饭（미나리 육회비빔밥）。', naverUrl: 'https://map.naver.com/p/search/%EB%8A%A5%EB%8F%99%EB%AF%B8%EB%82%98%EB%A6%AC%20%EC%9D%84%EC%A7%80%EB%A1%9C%EC%A0%90' },
+      { id: 'w3_8', num: 'STEP 08', name: '散步回明洞梅林酒店', dur: '向南步行 8 分钟', badge: '零交通费回程', title: '陵洞水芹菜 → 明洞梅林酒店', krAddr: '서울특별시 중구 퇴계로 245 (명동 멀린 호텔)', exit: '向南直走约 550 米（约 8 分钟）', walkTip: '吃完饭慢走消化直接回酒店。', naverUrl: 'https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EB%A9%80%EB%A6%B0%20%ED%98%B8%ED%85%94' }
+    ]
+  },
+
+  d4: {
+    title: 'DAY 4 行走路线图：江南拍照 → 东庙复古环线 → 1号线4站赴回基 STAR STATION',
+    meta: '💿 东庙 16:00 逛完后 1 号线 4 站顺路赴回基 STAR STATION（营业至 23:00）',
+    svg: `
+      <svg viewBox="0 0 740 355" role="img" aria-label="Day 4 江南、东庙与回基 STAR STATION 路线图">
+        <rect width="740" height="355" fill="#fbf8f2" rx="12"/>
+        <rect x="20" y="24" width="248" height="284" rx="16" fill="rgba(239,124,28,0.06)" stroke="rgba(239,124,28,0.28)"/>
+        <text x="144" y="46" text-anchor="middle" font-size="10.2" font-weight="800" fill="#c7600c">上午 · 江南 / 狎鸥亭 / 清潭洞</text>
+
+        <rect x="284" y="24" width="218" height="284" rx="16" fill="rgba(205,124,47,0.08)" stroke="rgba(205,124,47,0.3)"/>
+        <text x="393" y="46" text-anchor="middle" font-size="10.2" font-weight="800" fill="#8f5116">14:00–16:00 · 东庙复古淘货</text>
+
+        <rect x="518" y="24" width="202" height="284" rx="16" fill="rgba(0,82,164,0.06)" stroke="rgba(0,82,164,0.26)"/>
+        <text x="619" y="46" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0052a4">16:20–17:30 · 回基追星店</text>
+
+        <path class="walk-path-dash" stroke="#ef7c1c" stroke-width="3.2" d="M 76 244 L 146 188 L 214 114"/>
+        <text x="98" y="202" font-size="9.2" font-weight="700" fill="#c7600c">L3 5站(9m)</text>
+
+        <path class="walk-path-dash" stroke="#cd7c2f" stroke-width="3.2" d="M 214 114 L 344 114"/>
+        <text x="279" y="102" text-anchor="middle" font-size="9" font-weight="800" fill="#8f5116">药水转L6</text>
+
+        <path class="walk-path-dash" stroke="#956454" stroke-width="3" d="M 344 114 L 456 114 L 456 206 L 344 206 L 344 114"/>
+        <text x="400" y="224" text-anchor="middle" font-size="9" font-weight="700" fill="#764c3e">Vintage店+摊位(备现金)</text>
+
+        <path class="walk-path-dash" stroke="#0052a4" stroke-width="3.2" d="M 456 150 L 574 150 L 664 150"/>
+        <text x="514" y="138" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0052a4">L1 4站(8m)</text>
+        <text x="620" y="138" text-anchor="middle" font-size="9" font-weight="700" fill="#0052a4">步8–10m</text>
+
+        <path class="walk-path-dash" stroke="#0052a4" stroke-width="3" d="M 664 150 Q 420 342 76 244"/>
+        <text x="380" y="338" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0052a4">⑦ 回基站乘 1 号线(5站)至东大门 → 换 4 号线往舍堂/乌耳岛(向南 2 站)回忠武路</text>
+
+        <g class="walk-node" data-wn="w4_1" onclick="inspectWalkNode('d4','w4_1')">
+          <circle class="w-ring" cx="76" cy="244" r="14"/><circle class="w-dot" cx="76" cy="244" r="12" fill="#956454" stroke="#fff" stroke-width="2.5"/>
+          <text x="76" y="248" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
+          <text x="76" y="270" text-anchor="middle" font-size="10" font-weight="700" fill="#292722">酒店→忠武路</text>
+        </g>
+
+        <g class="walk-node" data-wn="w4_2" onclick="inspectWalkNode('d4','w4_2')">
+          <circle class="w-ring" cx="146" cy="188" r="14"/><circle class="w-dot" cx="146" cy="188" r="12" fill="#ef7c1c" stroke="#fff" stroke-width="2.5"/>
+          <text x="146" y="192" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
+          <text x="146" y="214" text-anchor="middle" font-size="10.2" font-weight="700" fill="#292722">狎鸥亭站</text>
+        </g>
+
+        <g class="walk-node" data-wn="w4_3" onclick="inspectWalkNode('d4','w4_3')">
+          <circle class="w-ring" cx="214" cy="114" r="15"/><circle class="w-dot" cx="214" cy="114" r="13" fill="#b08852" stroke="#fff" stroke-width="2.5"/>
+          <text x="214" y="118" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
+          <text x="180" y="84" text-anchor="middle" font-size="10.2" font-weight="800" fill="#7a5828">📸 证件照&amp;四格</text>
+        </g>
+
+        <g class="walk-node" data-wn="w4_4" onclick="inspectWalkNode('d4','w4_4')">
+          <circle class="w-ring" cx="344" cy="114" r="14"/><circle class="w-dot" cx="344" cy="114" r="12" fill="#cd7c2f" stroke="#fff" stroke-width="2.5"/>
+          <text x="344" y="118" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">4</text>
+          <text x="344" y="140" text-anchor="middle" font-size="10.2" font-weight="700" fill="#292722">东庙前 3号口</text>
+        </g>
+
+        <g class="walk-node" data-wn="w4_5" onclick="inspectWalkNode('d4','w4_5')">
+          <circle class="w-ring" cx="456" cy="150" r="14"/><circle class="w-dot" cx="456" cy="150" r="12" fill="#956454" stroke="#fff" stroke-width="2.5"/>
+          <text x="456" y="154" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">5</text>
+          <text x="434" y="182" text-anchor="middle" font-size="10" font-weight="800" fill="#764c3e">🧥 东庙Vintage</text>
+        </g>
+
+        <g class="walk-node" data-wn="w4_7" onclick="inspectWalkNode('d4','w4_7')">
+          <circle class="w-ring" cx="574" cy="150" r="14"/><circle class="w-dot" cx="574" cy="150" r="12" fill="#0052a4" stroke="#fff" stroke-width="2.5"/>
+          <text x="574" y="154" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">6</text>
+          <text x="574" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="#0052a4">回基站</text>
+        </g>
+
+        <g class="walk-node" data-wn="w4_8" onclick="inspectWalkNode('d4','w4_8')">
+          <circle class="w-ring" cx="664" cy="150" r="15"/><circle class="w-dot" cx="664" cy="150" r="13" fill="#0052a4" stroke="#fff" stroke-width="2.5"/>
+          <text x="664" y="154" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">7</text>
+          <text x="650" y="182" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0052a4">💿 STAR STATION</text>
+          <text x="650" y="195" text-anchor="middle" font-size="9" fill="#536350">营业至 23:00</text>
+        </g>
+      </svg>
+    `,
+    nodes: [
+      { id: 'w4_1', num: 'STEP 01', name: '酒店 → 忠武路出发', dur: '步行 6–8 分钟', badge: 'DAY 4 出发', title: '忠武路站 → 狎鸥亭站 (3号线 5 站)', krAddr: '충무로역 3호선 (오금 방면)', exit: '3 号线往梧琴方向坐 5 站（约 9 分钟）', walkTip: '提醒随身带小额韩元现金（₩1,000 / ₩5,000）留给下午东庙淘货。', naverUrl: 'https://map.naver.com/p/search/%EC%B6%A9%EB%AC%B4%EB%A1%9C%EC%97%AD' },
+      { id: 'w4_2', num: 'STEP 02', name: '狎鸥亭站出站', dur: '约 9 分钟车程', badge: '江南门户 · 勿乘新盆唐线', title: '狎鸥亭站 (압구정역)', krAddr: '압구정역', exit: '若门店在清潭洞深处，出站刷气候同行卡免费换乘市内公交', walkTip: '气候同行卡不可刷红色新盆唐线，江南内移动优先步行或首尔市内公交。', naverUrl: 'https://map.naver.com/p/search/%EC%95%95%EA%B5%AC%EC%A0%95%EC%97%AD' },
+      { id: 'w4_3', num: 'STEP 03', name: '证件照 & 人生四格', dur: '10:00–12:30', badge: '提前预约 · 江南/清潭洞', title: 'Sihyunhada 照相馆 & 狎鸥亭罗德奥人生四格', krAddr: '시현하다 청담 / 압구정로데오', exit: '按预约门店地址步行或公交 2–3 站直达', walkTip: '对照 Day 1 色彩诊断选背景色；结束后在周边简餐，13:00 启程去东庙。', naverUrl: 'https://map.naver.com/p/search/%EC%8B%9C%ED%98%84%ED%95%98%EB%8B%A4' },
+      { id: 'w4_4', num: 'STEP 04', name: '药水换 6 号线 → 东庙前', dur: 'L3(3站)+L6(3站)', badge: '无缝换乘 · 东庙前3号口', title: '东庙前站 3 号出口 (동묘앞역 3번 출구)', krAddr: '동묘앞역 3번 출구', exit: '狎鸥亭乘 3 号线(大化方向3站)至药水换 6 号线(新内方向3站)', walkTip: '出 3 号出口即步入东庙复古主街。', naverUrl: 'https://map.naver.com/p/search/%EB%8F%99%EB%AC%98%EC%95%9E%EC%97%AD%203%EB%B2%88%EC%B6%9C%EA%B5%AC' },
+      { id: 'w4_5', num: 'STEP 05', name: '东庙复古店+摊位环线', dur: '14:00–16:00', badge: '工作日预期 · 备小额现金', title: '东庙复古与二手淘货区 (동묘벼룩시장)', krAddr: '동묘벼룩시장 (동묘앞역 3번 출구)', exit: '主街独立 Vintage 店（可刷卡）→ 巷内二手摊位（仅现金）', walkTip: '16:00 前逛完，接着直接从东庙前站乘 1 号线去回基 STAR STATION！', naverUrl: 'https://map.naver.com/p/search/%EB%8F%99%EB%AC%98%EB%B2%BC%EB%A3%A9%EC%8B%9C%EC%9E%A5' },
+      { id: 'w4_7', num: 'STEP 06', name: '东庙前 → 回基站', dur: '1号线 4 站 (8分)', badge: '同线顺路 · 往清凉里方向', title: '东庙前站 → 回基站 (회기역)', krAddr: '동묘앞역 1호선 (소요산/청량리 방면 4정거장) → 회기역', exit: '1 号线往逍遥山/清凉里方向坐 4 站（新设洞→祭基洞→清凉里→回基）', walkTip: '出回基站步行约 8–10 分钟即达 STAR STATION。', naverUrl: 'https://map.naver.com/p/search/%ED%9A%8C%EA%B8%B0%EC%97%AD' },
+      { id: 'w4_8', num: 'STEP 07', name: 'STAR STATION → 回酒店', dur: '16:20–17:30 · 至23:00', badge: '回基路 143-1 1楼', title: 'STAR STATION 回基店 (스타스테이션)', krAddr: '스타스테이션\n서울특별시 동대문구 회기로 143-1 1층', exit: '逛完回回基站搭 1 号线(5站)至东大门 → 换 4 号线(向南2站)回忠武路', walkTip: '营业至 23:00 慢逛无压力，回酒店放下战利品后晚上可逛广藏市场或清溪川。', naverUrl: 'https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98%20%ED%9A%8C%EA%B8%B0' }
+    ]
+  },
+
+  d5: {
+    title: 'DAY 5 返程步行与机场动线：明洞补货 → 12:30 取行李 → 13:00 准时出发',
+    meta: '✈️ 5号线 0 换乘直达金浦机场 · 保留完整 2 小时值机退税缓冲',
+    svg: `
+      <svg viewBox="0 0 740 330" role="img" aria-label="Day 5 明洞补货与金浦机场返程路线图">
+        <rect width="740" height="330" fill="#fbf8f2" rx="12"/>
+        <rect x="26" y="28" width="322" height="270" rx="16" fill="rgba(149,100,84,0.06)" stroke="rgba(149,100,84,0.22)"/>
+        <text x="187" y="52" text-anchor="middle" font-size="10.5" font-weight="800" fill="#764c3e">上午 · 退房寄存 &amp; 明洞最后补货 (09:00–12:30)</text>
+
+        <rect x="378" y="28" width="336" height="270" rx="16" fill="rgba(153,108,172,0.07)" stroke="rgba(153,108,172,0.26)"/>
+        <text x="546" y="52" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6b457d">午后 · 13:00 准时赴机场 (16:00 起飞)</text>
+
+        <path class="walk-path-dash" stroke="#956454" stroke-width="3.2" d="M 104 128 Q 186 80 278 128"/>
+        <text x="190" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="#764c3e">步行 10–14 分钟</text>
+
+        <path class="walk-path-dash" stroke="#778474" stroke-width="3.2" d="M 278 128 Q 186 206 104 226"/>
+        <text x="206" y="218" text-anchor="middle" font-size="9.5" font-weight="700" fill="#536350">12:30 步行回酒店取行李</text>
+
+        <path class="walk-path-dash" stroke="#996cac" stroke-width="3.4" d="M 104 226 L 444 226 L 560 144 L 656 144"/>
+        <text x="282" y="246" text-anchor="middle" font-size="9.8" font-weight="800" fill="#6b457d">13:00 准时出发 · 步行 8–10 分钟</text>
+        <text x="488" y="168" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6b457d">L5直达45m</text>
+        <text x="614" y="128" text-anchor="middle" font-size="9.2" font-weight="700" fill="#292722">国际线通道</text>
+
+        <g class="walk-node" data-wn="w5_1" onclick="inspectWalkNode('d5','w5_1')">
+          <circle class="w-ring" cx="104" cy="128" r="14"/><circle class="w-dot" cx="104" cy="128" r="12" fill="#956454" stroke="#fff" stroke-width="2.5"/>
+          <text x="104" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
+          <text x="104" y="156" text-anchor="middle" font-size="10.2" font-weight="700" fill="#292722">09:00 退房寄存</text>
+        </g>
+
+        <g class="walk-node" data-wn="w5_2" onclick="inspectWalkNode('d5','w5_2')">
+          <circle class="w-ring" cx="278" cy="128" r="15"/><circle class="w-dot" cx="278" cy="128" r="13" fill="#b08852" stroke="#fff" stroke-width="2.5"/>
+          <text x="278" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
+          <text x="278" y="156" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7a5828">🛍️ Olive Young &amp; 12F大创</text>
+        </g>
+
+        <g class="walk-node" data-wn="w5_3" onclick="inspectWalkNode('d5','w5_3')">
+          <circle class="w-ring" cx="104" cy="226" r="14"/><circle class="w-dot" cx="104" cy="226" r="12" fill="#778474" stroke="#fff" stroke-width="2.5"/>
+          <text x="104" y="230" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
+          <text x="104" y="256" text-anchor="middle" font-size="10.2" font-weight="700" fill="#292722">12:30 取行李/核退税</text>
+        </g>
+
+        <g class="walk-node" data-wn="w5_4" onclick="inspectWalkNode('d5','w5_4')">
+          <circle class="w-ring" cx="444" cy="226" r="14"/><circle class="w-dot" cx="444" cy="226" r="12" fill="#996cac" stroke="#fff" stroke-width="2.5"/>
+          <text x="444" y="230" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">4</text>
+          <text x="444" y="256" text-anchor="middle" font-size="10.5" font-weight="700" fill="#292722">乙支路4街站(5号线)</text>
+        </g>
+
+        <g class="walk-node" data-wn="w5_5" onclick="inspectWalkNode('d5','w5_5')">
+          <circle class="w-ring" cx="560" cy="144" r="14"/><circle class="w-dot" cx="560" cy="144" r="12" fill="#996cac" stroke="#fff" stroke-width="2.5"/>
+          <text x="560" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">5</text>
+          <text x="560" y="172" text-anchor="middle" font-size="10.2" font-weight="700" fill="#292722">金浦机场站</text>
+        </g>
+
+        <g class="walk-node" data-wn="w5_6" onclick="inspectWalkNode('d5','w5_6')">
+          <circle class="w-ring" cx="656" cy="144" r="15"/><circle class="w-dot" cx="656" cy="144" r="13" fill="#292722" stroke="#fff" stroke-width="2.5"/>
+          <text x="656" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">✈</text>
+          <text x="656" y="174" text-anchor="middle" font-size="10.8" font-weight="800" fill="#292722">国际航站楼</text>
+          <text x="656" y="187" text-anchor="middle" font-size="9" fill="#7b756c">14:00 抵达 · 16:00 飞</text>
+        </g>
+      </svg>
+    `,
+    nodes: [
+      { id: 'w5_1', num: 'STEP 01', name: '退房寄存行李', dur: '09:00', badge: '明洞梅林酒店前台', title: '明洞梅林酒店退房与行李寄存', krAddr: '명동 멀린 호텔 (서울특별시 중구 퇴계로 245)', exit: '前台免费寄存行李', walkTip: '把 CHICOR、MUSINSA 买的液态护肤品先装入托运行李箱，随身保留护照和退税单。', naverUrl: 'https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EB%A9%80%EB%A6%B0%20%ED%98%B8%ED%85%94' },
+      { id: 'w5_2', num: 'STEP 02', name: '明洞 Olive Young & 大创', dur: '步行 10–14 分钟', badge: '10:00–12:00 轻松补货', title: '明洞 Olive Young 旗舰店 & 12层大创', krAddr: '올리브영 명동 타운 / 다이소 명동역점', exit: '酒店步行 10–14 分钟直达，周边轻松午餐', walkTip: '留在明洞步行圈内不跑远，顺便吃最后一顿韩餐。', naverUrl: 'https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EB%AA%85%EB%8F%99' },
+      { id: 'w5_3', num: 'STEP 03', name: '回酒店取行李', dur: '12:30 前到达', badge: '清点护照与全部退税单', title: '12:30 返回明洞梅林酒店取行李', krAddr: '명동 멀린 호텔 (퇴계로 245)', exit: '最晚 13:00 准时离开酒店，切勿再压缩缓冲', walkTip: '再次核对 CHICOR、MUSINSA、Olive Young 全部退税凭证与随身护照。', naverUrl: 'https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EB%A9%80%EB%A6%B0%20%ED%98%B8%ED%85%94' },
+      { id: 'w5_4', num: 'STEP 04', name: '13:00 抵乙支路4街站', dur: '步行 8–10 分钟', badge: '5号线 0 换乘返程', title: '乙支路4街站 (을지로4가역 5号线)', krAddr: '을지로4가역 5호선 (방화 방면)', exit: '搭乘 5 号线往「芳花 (방화)」方向直达金浦机场', walkTip: '气候同行卡可直接刷进刷出，拖行李无需首尔站换乘。', naverUrl: 'https://map.naver.com/p/search/%EC%9D%84%EC%A7%80%EB%A1%9C4%EA%B0%80%EC%97%AD' },
+      { id: 'w5_5', num: 'STEP 05', name: '金浦机场站出站', dur: '车程约 45 分钟', badge: '气候同行卡可刷出', title: '金浦机场站 (김포공항역)', krAddr: '김포공항역 국제선 터미널 방면', exit: '下车跟随「International Terminal / 국제선」指示步行', walkTip: '站内通道设有自动步道，步行至国际航站楼约 6–8 分钟。', naverUrl: 'https://map.naver.com/p/search/%EA%B9%80%ED%8F%AC%EA%B3%B5%ED%95%AD%EC%97%AD' },
+      { id: 'w5_6', num: 'STEP 06', name: '金浦国际航站楼', dur: '14:00 抵达 · 16:00 飞', badge: '2 小时充足缓冲', title: '金浦国际航站楼 (김포국제공항 국제선)', krAddr: '김포국제공항 국제선 여객터미널', exit: '办理值机、托运、退税与安检出境', walkTip: '16:00 航班起飞，预计 17:55 平安抵达上海虹桥 SHA。', naverUrl: 'https://map.naver.com/p/search/%EA%B9%80%ED%8F%AC%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20%EA%B5%AD%EC%A0%9C%EC%84%A0' }
+    ]
+  }
+};
+
+const DEFAULT_PACKING = [
+  { id: 'p1', text: '护照原件（木洞射击场 14岁+、Beauty Play、CHICOR & MUSINSA BEAUTY 退税必带！）', checked: false },
+  { id: 'p2', text: '防风长款羽绒服 / 厚大衣', checked: false },
+  { id: 'p3', text: '围巾、触屏手套、保暖毛线帽（1月步行逛街防风）', checked: false },
+  { id: 'p4', text: '低领保暖内衣 + 暖宝宝贴（Day 2 穿韩服拍照隐形保暖）', checked: false },
+  { id: 'p5', text: '最舒适的防滑平底鞋/运动鞋（Day 2 景福宫+北村+西村达 1.5w–2w 步必备！）', checked: false },
+  { id: 'p6', text: '高保湿面霜、护唇膏、护手霜（冬季暖气干燥）', checked: false },
+  { id: 'p7', text: '德标两圆孔转换插头（韩国 220V）+ 充电宝', checked: false },
+  { id: 'p8', text: '抵达后在首尔地铁站指定售卡机/安全室买气候同行卡 + 充5日券 (₩18,000)', checked: false },
+  { id: 'p9', text: '小额韩元现金（含 ₩1,000 / ₩5,000，Day 4 东庙露天摊仅收现金）', checked: false },
+  { id: 'p10', text: '韩国流量卡 / eSIM + 下载好 Naver Map & KakaoMap', checked: false },
+  { id: 'p11', text: '预约确认单：景福宫韩服店(全套妆造)、江南/清潭洞证件照；木洞射击电询 02-2646-9993', checked: false },
+  { id: 'p12', text: '备用轻便折叠购物袋（装专辑、CHICOR、MUSINSA 圣水、Second India 与东庙战利品）', checked: false },
+  { id: 'p13', text: '常用感冒药、肠胃药（吃生牛肉拌饭与酱蟹更安心）', checked: false },
+  { id: 'p14', text: '保存酒店地址：명동 멀린 호텔 (서울특별시 중구 퇴계로 245)', checked: true }
+];
+
+const DEFAULT_MAIN_NOTE = `【明洞梅林酒店 · 住宿与零打车交通】
+酒店：明洞梅林酒店 Myeongdong Merlin Hotel (명동 멀린 호텔)
+地址：245 Toegye-ro, Chungmuro 5(o)-ga, Jung-gu, Seoul (서울특별시 중구 퇴계로 245)
+地铁：忠武路站(3/4号线)步行 6–8 分钟（7号口有直梯）；乙支路4街站(2/5号线)步行 8–10 分钟
+气候同行卡：实体卡 ₩3,000 + 5日短期券 ₩15,000 = ₩18,000（覆盖金浦5号线，不含AREX/机场巴士/新盆唐线）
+
+【追星专辑与周边门店】
+1. Buruui 庭院 (부루의뜨락) · Day 1 晚上明洞步行圈：서울특별시 중구 명동8나길 37-1（10:00–22:30，TEL 02-776-6353）
+2. AK PLAZA 弘大店 (AK플라자 홍대 · 2F WITHMUU / 5F Animate) · Day 3 上午：서울특별시 마포구 양화로 188（弘大入口站 4/5 号口，周四 11:00–22:00）
+3. STAR STATION 回基店 (스타스테이션) · Day 4 下午：서울특별시 동대문구 회기로 143-1 1층（回基站步行 8–10 分钟，10:00–23:00）
+
+【西村双店 (Day 2 下午 · 景福宫站 1 号出口)】
+1. Second India (두번째인도)：서울 종로구 필운대로 25 1층（社稷派出所对面，周三 12:00–19:00）
+2. 大悟书店 (대오서점 · ⚠️ 非 대오사점)：서울 종로구 자하문로7길 55（12:00–20:00，需消费饮品或明信片，仅限手机日常留念拍摄）
+
+【明洞购物与美妆精选】
+1. JUUNEEDU 明洞店 (쥬니쥬 명동점)：서울특별시 중구 명동6길 2（10:30–21:30）
+2. CHICOR 明洞店 (시코르 명동점) · Day 1 晚上：서울특별시 중구 명동길 48 1층（11:00–23:30）
+3. MUSINSA BEAUTY 圣水店 (무신사 뷰티 성수) · Day 3 傍晚：서울 성동구 연무장길 87 1F–2F（圣水3号口，10:00–22:00）`;
+
+const BUDGET_META = [
+  { key: 'flight', label: '机票', color: '#986b5b' },
+  { key: 'hotel', label: '住宿', color: '#b08852' },
+  { key: 'transit', label: '交通', color: '#768573' },
+  { key: 'food', label: '餐饮', color: '#cf8b6f' },
+  { key: 'shop', label: '专辑/美妆/购物', color: '#5b7886' },
+  { key: 'ticket', label: '体验/门票', color: '#8e7699' }
+];
+
+let state = {
+  rate: 190,
+  splitCount: 1,
+  budget: { flight: '', hotel: '', transit: '18000', food: '', shop: '', ticket: '' },
+  memos: { d1: '', d2: '', d3: '', d4: '', d5: '', opt: '' },
+  tracker: { t1: false, t2: false, t3: false, t4: false, t5: false, t6: false, t7: false, t8: false, t9: false, t10: false, t11: false, t12: false, t13: false, t14: false },
+  checkedStops: {},
+  customRest3: '',
+  packing: JSON.parse(JSON.stringify(DEFAULT_PACKING)),
+  mainNotes: DEFAULT_MAIN_NOTE
+};
+
+let currentPackFilter = 'all';
+let isFocusMode = false;
+let currentShowCardText = '';
+let currentExplorerMode = 'walk';
+let currentExplorerDay = 'd2';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const el = document.getElementById('saveStatus');
+    if (el) el.textContent = '✓ 已自动保存';
+  } catch (e) {}
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = {
+        ...state,
+        ...parsed,
+        budget: { ...state.budget, ...(parsed.budget || {}) },
+        memos: { ...state.memos, ...(parsed.memos || {}) },
+        tracker: { ...state.tracker, ...(parsed.tracker || {}) },
+        checkedStops: { ...state.checkedStops, ...(parsed.checkedStops || {}) },
+        packing: Array.isArray(parsed.packing) && parsed.packing.length ? parsed.packing : JSON.parse(JSON.stringify(DEFAULT_PACKING))
+      };
+    }
+  } catch (e) {}
+}
+
+function copyText(text, successMsg) {
+  if (!text) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => showToast(successMsg || '已复制到剪贴板')).catch(() => fallbackCopyText(text, successMsg));
+  } else {
+    fallbackCopyText(text, successMsg);
+  }
+}
+
+function fallbackCopyText(text, successMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast(successMsg || '已复制到剪贴板');
+  } catch (err) {
+    showToast('复制失败，请手动长按选择复制');
+  }
+  document.body.removeChild(ta);
+}
+
+function openShowCard(tag, krTitle, sub, note, naverUrl) {
+  const modal = document.getElementById('showCardModal');
+  if (!modal) return;
+  currentShowCardText = krTitle || '';
+  document.getElementById('scTag').textContent = tag || 'CONCIERGE SHOW-CARD';
+  document.getElementById('scTitle').textContent = krTitle || '';
+  document.getElementById('scSub').textContent = sub || '';
+  document.getElementById('scNote').textContent = note || '';
+  const copyBtn = document.getElementById('scCopyBtn');
+  if (copyBtn) copyBtn.onclick = () => copyText(currentShowCardText.replace(/\n/g, ' '), '已复制出示卡韩文内容');
+  const naverLink = document.getElementById('scNaverLink');
+  if (naverLink) {
+    if (naverUrl) {
+      naverLink.href = naverUrl;
+      naverLink.style.display = 'inline-flex';
+    } else {
+      naverLink.style.display = 'none';
+    }
+  }
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeShowCard() {
+  const modal = document.getElementById('showCardModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function updateCountdown() {
+  const badge = document.getElementById('countdownBadge');
+  if (!badge) return;
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const depart = new Date(2027, 0, 12);
+  const returnDate = new Date(2027, 0, 16);
+  const diffDays = Math.round((depart - today) / (1000 * 60 * 60 * 24));
+  if (diffDays > 0) badge.textContent = `⏳ 距离 2027.01.12 出发还有 ${diffDays} 天`;
+  else if (today <= returnDate) badge.textContent = `❄️ 正在首尔冬日旅行中 · Day ${Math.round((today - depart) / (1000 * 60 * 60 * 24)) + 1}`;
+  else badge.textContent = '✨ 2027 首尔冬日旅行手账归档';
+}
+
+function renderInspectorContent(data, showCardArgs) {
+  const box = document.getElementById('routeInspector');
+  if (!box || !data) return;
+  const legsHtml = (data.legs || []).map(leg => `
+    <div class="leg-box">
+      <div class="leg-box-top"><span>${leg.step}</span><span>${leg.lineBadge || ''}</span></div>
+      ${leg.dir ? `<div class="leg-dir">${leg.dir}</div>` : ''}
+      <div class="small" style="color:var(--ink-soft)">${leg.detail || ''}</div>
+      ${Array.isArray(leg.meta) && leg.meta.length ? `<div class="leg-meta-row">${leg.meta.map(m => `<span>${m}</span>`).join('')}</div>` : ''}
+    </div>
+  `).join('');
+
+  box.innerHTML = `
+    <div>
+      <div class="eyebrow">${data.badge || ''}</div>
+      <div class="inspector-title">${data.title || ''}</div>
+      <div class="leg-list">${legsHtml}</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px dashed var(--line-strong)">
+      ${showCardArgs ? `<button class="btn btn-showcard" type="button" id="metroScBtn">📱 大字出示韩文卡</button>` : ''}
+      ${data.naverUrl ? `<a class="btn btn-accent" href="${data.naverUrl}" target="_blank" rel="noopener">🟢 打开 Naver 地图 ↗</a>` : ''}
+    </div>
+  `;
+  const scBtn = document.getElementById('metroScBtn');
+  if (scBtn && Array.isArray(showCardArgs)) {
+    scBtn.onclick = () => openShowCard(showCardArgs[0], showCardArgs[1], showCardArgs[2], showCardArgs[3], showCardArgs[4]);
+  }
+}
+
+/* Metro map pan & zoom */
+const metroViewState = { scale: 1, x: 0, y: 0, pointers: new Map(), pinchStart: 0, pinchScale: 1, moved: false, suppressClick: false };
+function metroViewport() { return document.getElementById('metroViewport'); }
+function metroSvg() { return document.getElementById('metroMapSvg'); }
+function applyMetroView() { const svg = metroSvg(); if (svg) svg.style.transform = `translate(${metroViewState.x}px, ${metroViewState.y}px) scale(${metroViewState.scale})`; }
+function metroZoomBy(factor) { const vp = metroViewport(); if (!vp) return; const r = vp.getBoundingClientRect(); metroZoomAt(metroViewState.scale * factor, r.left + r.width / 2, r.top + r.height / 2); }
+function metroZoomAt(nextScale, clientX, clientY) {
+  const vp = metroViewport(); if (!vp) return;
+  const r = vp.getBoundingClientRect(), old = metroViewState.scale, next = Math.max(.75, Math.min(4, nextScale));
+  const cx = clientX - r.left - r.width / 2, cy = clientY - r.top - r.height / 2, ratio = next / old;
+  metroViewState.x = cx - (cx - metroViewState.x) * ratio;
+  metroViewState.y = cy - (cy - metroViewState.y) * ratio;
+  metroViewState.scale = next;
+  applyMetroView();
+}
+function metroZoomReset() { metroViewState.scale = 1; metroViewState.x = 0; metroViewState.y = 0; applyMetroView(); }
+function toggleMetroFullscreen() { const stage = document.getElementById('metroStage'); if (!stage) return; if (document.fullscreenElement === stage) document.exitFullscreen?.(); else stage.requestFullscreen?.().catch(() => {}); }
+
+function initMetroPanZoom() {
+  const vp = metroViewport(); if (!vp || vp.dataset.panzoomReady) return;
+  vp.dataset.panzoomReady = '1';
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  vp.addEventListener('wheel', e => { e.preventDefault(); metroZoomAt(metroViewState.scale * (e.deltaY < 0 ? 1.12 : 1 / 1.12), e.clientX, e.clientY); }, { passive: false });
+  vp.addEventListener('pointerdown', e => {
+    if (e.target.closest('.metro-zoom-toolbar')) return;
+    metroViewState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    metroViewState.moved = false;
+    if (metroViewState.pointers.size === 2) { const a = [...metroViewState.pointers.values()]; metroViewState.pinchStart = dist(a[0], a[1]); metroViewState.pinchScale = metroViewState.scale; }
+    vp.classList.add('is-dragging');
+  });
+  window.addEventListener('pointermove', e => {
+    if (!metroViewState.pointers.has(e.pointerId)) return;
+    const prev = metroViewState.pointers.get(e.pointerId), cur = { x: e.clientX, y: e.clientY };
+    metroViewState.pointers.set(e.pointerId, cur);
+    if (metroViewState.pointers.size >= 2) {
+      const a = [...metroViewState.pointers.values()], d = dist(a[0], a[1]);
+      metroZoomAt(metroViewState.pinchScale * (d / Math.max(1, metroViewState.pinchStart)), (a[0].x + a[1].x) / 2, (a[0].y + a[1].y) / 2);
+      metroViewState.moved = true;
+    } else {
+      const dx = cur.x - prev.x, dy = cur.y - prev.y;
+      if (Math.abs(dx) + Math.abs(dy) > 2) metroViewState.moved = true;
+      if (metroViewState.moved) { metroViewState.x += dx; metroViewState.y += dy; applyMetroView(); }
+    }
+  });
+  const end = e => {
+    if (!metroViewState.pointers.has(e.pointerId)) return;
+    metroViewState.pointers.delete(e.pointerId);
+    if (metroViewState.moved) metroViewState.suppressClick = true;
+    if (metroViewState.pointers.size < 2) metroViewState.pinchStart = 0;
+    if (!metroViewState.pointers.size) { vp.classList.remove('is-dragging'); setTimeout(() => metroViewState.suppressClick = false, 80); }
+  };
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+  vp.addEventListener('click', e => { if (metroViewState.suppressClick) { e.preventDefault(); e.stopPropagation(); metroViewState.suppressClick = false; } }, true);
+}
+
+function switchExplorerMode(mode) {
+  currentExplorerMode = mode;
+  document.getElementById('walkStage').classList.toggle('stage-hidden', mode !== 'walk');
+  document.getElementById('metroStage').classList.toggle('stage-hidden', mode !== 'metro');
+  document.getElementById('modeBtnWalk').classList.toggle('active', mode === 'walk');
+  document.getElementById('modeBtnMetro').classList.toggle('active', mode === 'metro');
+  if (mode === 'walk') renderWalkingMap(currentExplorerDay);
+  else { renderMetroRoute(currentExplorerDay); applyMetroView(); }
+}
+
+function selectExplorerDay(dayKey, btn) {
+  currentExplorerDay = dayKey;
+  document.querySelectorAll('.exp-tab').forEach(t => t.classList.toggle('active', t.dataset.expDay === dayKey));
+  if (btn) btn.classList.add('active');
+  if (currentExplorerMode === 'walk') renderWalkingMap(dayKey);
+  else renderMetroRoute(dayKey);
+}
+
+function renderMetroRoute(dayKey) {
+  const route = ROUTE_INSPECTOR_DATA[dayKey];
+  if (!route) return;
+  document.querySelectorAll('.metro-line-base,.metro-line-flow').forEach(p => p.classList.remove('active-line'));
+  route.lines.forEach(code => {
+    document.getElementById('base-' + code)?.classList.add('active-line');
+    document.getElementById('flow-' + code)?.classList.add('active-line');
+  });
+  document.querySelectorAll('.station-node').forEach(n => n.classList.remove('active-station'));
+  route.stations.forEach(st => document.querySelector(`.station-node[data-st="${st}"]`)?.classList.add('active-station'));
+  renderInspectorContent(route, route.showCard);
+}
+
+function renderWalkingMap(dayKey) {
+  const mapData = WALKING_MAPS_DATA[dayKey];
+  if (!mapData) return;
+  document.getElementById('walkMapTitle').textContent = mapData.title;
+  document.getElementById('walkMapMeta').textContent = mapData.meta;
+  document.getElementById('walkSvgContainer').innerHTML = mapData.svg;
+  document.getElementById('walkStepTimeline').innerHTML = mapData.nodes.map((n, i) => `
+    <button class="walk-step-btn ${i === 0 ? 'active' : ''}" type="button" data-wstep="${n.id}" onclick="inspectWalkNode('${dayKey}','${n.id}')">
+      <span class="walk-step-num">${n.num}</span>
+      <span class="walk-step-name">${n.name}</span>
+      <span class="walk-step-dur">${n.dur}</span>
+    </button>
+  `).join('');
+  if (mapData.nodes.length) inspectWalkNode(dayKey, mapData.nodes[0].id);
+}
+
+function inspectWalkNode(dayKey, nodeId) {
+  const mapData = WALKING_MAPS_DATA[dayKey];
+  if (!mapData) return;
+  const node = mapData.nodes.find(n => n.id === nodeId);
+  if (!node) return;
+  document.querySelectorAll('#walkSvgContainer .walk-node').forEach(el => el.classList.toggle('active-walk-node', el.dataset.wn === nodeId));
+  document.querySelectorAll('#walkStepTimeline .walk-step-btn').forEach(el => el.classList.toggle('active', el.dataset.wstep === nodeId));
+  const box = document.getElementById('routeInspector');
+  if (!box) return;
+  const cleanCopyKr = node.krAddr.replace(/\n/g, ' ');
+  box.innerHTML = `
+    <div>
+      <div class="eyebrow">${node.badge}</div>
+      <div class="inspector-title">${node.title}</div>
+      <div class="leg-list">
+        <div class="leg-box"><div class="leg-box-top"><span>📍 精准韩文地址 / 店名</span></div><div class="leg-dir" style="white-space:pre-line">${node.krAddr}</div></div>
+        <div class="leg-box"><div class="leg-box-top"><span>🚪 最近地铁出口 / 接驳</span></div><div class="small" style="color:var(--ink-soft)">${node.exit}</div></div>
+        <div class="leg-box"><div class="leg-box-top"><span>🚶 步行耗时与地标提示</span></div><div class="small" style="color:var(--ink-soft)">${node.walkTip}</div></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px dashed var(--line-strong)">
+      <button class="btn btn-showcard" type="button" id="walkScBtn">📱 大字出示韩文卡</button>
+      <button class="btn" type="button" id="walkCopyBtn">📋 复制韩文</button>
+      <a class="btn btn-accent" href="${node.naverUrl}" target="_blank" rel="noopener">🟢 打开 Naver 地图 ↗</a>
+    </div>
+  `;
+  document.getElementById('walkCopyBtn').onclick = () => copyText(cleanCopyKr, '已复制韩文地址/名称');
+  document.getElementById('walkScBtn').onclick = () => openShowCard(node.badge, node.krAddr, node.title, `• 最近地铁出口：${node.exit}\n• 步行与地标提示：${node.walkTip}`, node.naverUrl);
+}
+
+function inspectStation(stKey) {
+  const st = STATION_DETAILS[stKey];
+  if (!st) return;
+  document.querySelectorAll('.station-node').forEach(n => n.classList.remove('active-station'));
+  document.querySelector(`.station-node[data-st="${stKey}"]`)?.classList.add('active-station');
+  renderInspectorContent(st, [st.badge, st.title, st.legs[0].dir, st.legs.map(l => `${l.step}\n${l.detail}`).join('\n\n'), st.naverUrl]);
+}
+
+function filterDays(dayKey, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.day').forEach(card => card.classList.toggle('hidden', !(dayKey === 'all' || card.dataset.day === dayKey)));
+}
+
+function toggleStop(stopId) {
+  state.checkedStops[stopId] = !state.checkedStops[stopId];
+  saveState();
+  updateItineraryCheckins();
+}
+
+function updateItineraryCheckins() {
+  const allStops = document.querySelectorAll('.stop[data-stop-id]');
+  const total = allStops.length;
+  let checked = 0;
+  allStops.forEach(el => {
+    const id = el.dataset.stopId;
+    const isDone = !!state.checkedStops[id];
+    if (isDone) checked++;
+    el.classList.toggle('checked-stop', isDone);
+    const btn = el.querySelector('.checkin-btn');
+    if (btn) { btn.classList.toggle('done', isDone); btn.textContent = isDone ? '✓ 已完成' : '○ 打卡'; }
+  });
+  const pct = total ? Math.round((checked / total) * 100) : 0;
+  document.getElementById('overallProgressFill').style.width = pct + '%';
+  document.getElementById('overallProgressText').textContent = `${checked} / ${total} 站 (${pct}%)`;
+  document.getElementById('navProgressPill').textContent = `打卡 ${checked}/${total}`;
+
+  ['d1', 'd2', 'd3', 'd4', 'd5'].forEach(d => {
+    const dayCard = document.querySelector(`.day[data-day="${d}"]`);
+    const badge = document.querySelector(`[data-day-count="${d}"]`);
+    if (dayCard && badge) {
+      const stops = dayCard.querySelectorAll('.stop[data-stop-id]');
+      let dDone = 0;
+      stops.forEach(s => { if (state.checkedStops[s.dataset.stopId]) dDone++; });
+      badge.textContent = dDone === stops.length ? `✓ 完成 (${dDone}/${stops.length})` : `${dDone} / ${stops.length}`;
+    }
+  });
+}
+
+function toggleRouteNotes() {
+  document.body.classList.toggle('hide-route-notes');
+  showToast(document.body.classList.contains('hide-route-notes') ? '已收起交通详情' : '已展开全部交通详情');
+}
+
+function toggleFocusMode() {
+  isFocusMode = !isFocusMode;
+  document.getElementById('daysContainer').classList.toggle('focus-mode', isFocusMode);
+  document.getElementById('toggleFocusBtn').textContent = isFocusMode ? '⊞ 恢复双列视图' : '📖 单日专注视图';
+}
+
+function setSplitCount(n, btn) {
+  state.splitCount = n;
+  document.querySelectorAll('#aaSelector .aa-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  saveState();
+  updateBudgetUI();
+}
+
+function fillSampleBudget() {
+  state.budget = { flight: '580000', hotel: '480000', transit: '18000', food: '320000', shop: '450000', ticket: '150000' };
+  saveState();
+  hydrateInputs();
+  showToast('已填入参考预算，可按实际支出修改');
+}
+
+function clearBudget() {
+  state.budget = { flight: '', hotel: '', transit: '', food: '', shop: '', ticket: '' };
+  saveState();
+  hydrateInputs();
+  showToast('已清空预算金额');
+}
+
+function updateBudgetUI() {
+  const rate = Math.max(1, Number(state.rate) || 190);
+  const split = Math.max(1, Number(state.splitCount) || 1);
+  let totalKrw = 0;
+  BUDGET_META.forEach(m => {
+    const val = Math.max(0, Number(state.budget[m.key]) || 0);
+    totalKrw += val;
+    const sub = document.querySelector(`[data-cny="${m.key}"]`);
+    if (sub) sub.textContent = `≈ ¥${Math.round(val / rate).toLocaleString('zh-CN')}`;
+  });
+  const totalCny = Math.round(totalKrw / rate);
+  document.getElementById('totalKrw').textContent = `₩ ${totalKrw.toLocaleString('en-US')}`;
+  document.getElementById('totalCny').textContent = `¥ ${totalCny.toLocaleString('zh-CN')}`;
+  document.getElementById('perPersonLabel').textContent = `人均分摊 (${split}人)`;
+  document.getElementById('perPersonCny').textContent = `¥ ${Math.round(totalCny / split).toLocaleString('zh-CN')}`;
+  document.getElementById('perPersonKrw').textContent = `≈ ₩ ${Math.round(totalKrw / split).toLocaleString('en-US')} / 人`;
+
+  const bar = document.getElementById('budgetStackedBar');
+  const legend = document.getElementById('budgetStackedLegend');
+  if (totalKrw <= 0) {
+    bar.innerHTML = '';
+    legend.innerHTML = '<span>填写韩元金额后，自动生成分类占比堆叠条</span>';
+  } else {
+    bar.innerHTML = BUDGET_META.map(m => {
+      const pct = ((Math.max(0, Number(state.budget[m.key]) || 0)) / totalKrw) * 100;
+      return pct > 0 ? `<div class="stacked-seg" style="width:${pct.toFixed(2)}%;background:${m.color}" title="${m.label}: ${Math.round(pct)}%"></div>` : '';
+    }).join('');
+    legend.innerHTML = BUDGET_META.map(m => {
+      const pct = Math.round(((Math.max(0, Number(state.budget[m.key]) || 0)) / totalKrw) * 100);
+      return pct > 0 ? `<span><i class="legend-dot" style="background:${m.color}"></i>${m.label} ${pct}%</span>` : '';
+    }).join('');
+  }
+}
+
+function setPackFilter(filter, btn) {
+  currentPackFilter = filter;
+  document.querySelectorAll('#packFilterGroup .aa-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderPackingList();
+}
+
+function renderPackingList() {
+  const container = document.getElementById('packingListContainer');
+  container.innerHTML = '';
+  let doneCount = 0;
+  state.packing.forEach((item, idx) => {
+    if (item.checked) doneCount++;
+    if (currentPackFilter === 'todo' && item.checked) return;
+    if (currentPackFilter === 'done' && !item.checked) return;
+    const label = document.createElement('label');
+    label.className = 'check' + (item.checked ? ' done' : '');
+    const left = document.createElement('div');
+    left.className = 'check-left';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = !!item.checked;
+    cb.addEventListener('change', () => { state.packing[idx].checked = cb.checked; saveState(); renderPackingList(); });
+    const span = document.createElement('span');
+    span.textContent = item.text;
+    left.appendChild(cb);
+    left.appendChild(span);
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'del-item';
+    delBtn.textContent = '✕';
+    delBtn.addEventListener('click', e => { e.preventDefault(); state.packing.splice(idx, 1); saveState(); renderPackingList(); });
+    label.appendChild(left);
+    label.appendChild(delBtn);
+    container.appendChild(label);
+  });
+  const total = state.packing.length;
+  const pct = total ? Math.round((doneCount / total) * 100) : 0;
+  document.getElementById('packingProgress').textContent = `已打包 ${doneCount} / ${total} 项`;
+  document.getElementById('packingProgressFill').style.width = pct + '%';
+  document.getElementById('packingProgressPct').textContent = pct + '%';
+}
+
+function addPackingItem() {
+  const input = document.getElementById('newPackItem');
+  const val = (input.value || '').trim();
+  if (!val) return;
+  state.packing.push({ id: 'p_' + Date.now(), text: val, checked: false });
+  input.value = '';
+  saveState();
+  renderPackingList();
+  showToast('已加入冬季行前清单');
+}
+
+function updateTrackerUI() {
+  let done = 0;
+  const keys = Object.keys(state.tracker);
+  keys.forEach(k => {
+    const cb = document.querySelector(`[data-track="${k}"]`);
+    const card = document.querySelector(`[data-track-card="${k}"]`);
+    const isChecked = !!state.tracker[k];
+    if (isChecked) done++;
+    if (cb) cb.checked = isChecked;
+    if (card) card.classList.toggle('done', isChecked);
+  });
+  document.getElementById('trackerProgress').textContent = `已就绪 ${done} / ${keys.length} 项 · 自动保存`;
+}
+
+function toggleResetConfirm(show) {
+  document.getElementById('resetConfirmBar').classList.toggle('open', !!show);
+  document.getElementById('openResetBtn').style.display = show ? 'none' : 'inline-flex';
+}
+
+function confirmResetAll() {
+  state = {
+    rate: 190,
+    splitCount: 1,
+    budget: { flight: '', hotel: '', transit: '18000', food: '', shop: '', ticket: '' },
+    memos: { d1: '', d2: '', d3: '', d4: '', d5: '', opt: '' },
+    tracker: { t1: false, t2: false, t3: false, t4: false, t5: false, t6: false, t7: false, t8: false, t9: false, t10: false, t11: false, t12: false, t13: false, t14: false },
+    checkedStops: {},
+    customRest3: '',
+    packing: JSON.parse(JSON.stringify(DEFAULT_PACKING)),
+    mainNotes: DEFAULT_MAIN_NOTE
+  };
+  saveState();
+  hydrateInputs();
+  toggleResetConfirm(false);
+  showToast('已恢复初始手账模板');
+}
+
+function hydrateInputs() {
+  document.getElementById('rateInput').value = state.rate;
+  document.querySelectorAll('#aaSelector .aa-btn').forEach((b, i) => b.classList.toggle('active', (i + 1) === Number(state.splitCount)));
+  document.querySelectorAll('[data-budget]').forEach(inp => { inp.value = state.budget[inp.dataset.budget] || ''; });
+  updateBudgetUI();
+  updateTrackerUI();
+  updateItineraryCheckins();
+  document.querySelectorAll('[data-memo]').forEach(ta => { ta.value = state.memos[ta.dataset.memo] || ''; });
+  document.getElementById('mainNotes').value = state.mainNotes || '';
+  const rest3 = document.getElementById('customRest3');
+  if (rest3) rest3.value = state.customRest3 || '';
+  renderPackingList();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  hydrateInputs();
+  updateCountdown();
+  initMetroPanZoom();
+  selectExplorerDay('d1', document.querySelector('.exp-tab[data-exp-day="d1"]'));
+
+  document.querySelectorAll('[data-track]').forEach(cb => cb.addEventListener('change', () => {
+    state.tracker[cb.dataset.track] = cb.checked;
+    updateTrackerUI();
+    saveState();
+  }));
+  document.getElementById('rateInput').addEventListener('input', e => { state.rate = e.target.value; updateBudgetUI(); saveState(); });
+  document.querySelectorAll('[data-budget]').forEach(inp => inp.addEventListener('input', () => { state.budget[inp.dataset.budget] = inp.value; updateBudgetUI(); saveState(); }));
+  document.querySelectorAll('[data-memo]').forEach(ta => ta.addEventListener('input', () => { state.memos[ta.dataset.memo] = ta.value; saveState(); }));
+  document.getElementById('mainNotes').addEventListener('input', e => { state.mainNotes = e.target.value; saveState(); });
+  document.getElementById('customRest3')?.addEventListener('input', e => { state.customRest3 = e.target.value; saveState(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeShowCard(); });
+
+  const navLinks = Array.from(document.querySelectorAll('nav .nav-links a[href^="#"]'));
+  const sections = navLinks.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+  const backBtn = document.getElementById('backToTopBtn');
+  const bar = document.getElementById('scrollProgress');
+
+  window.addEventListener('scroll', () => {
+    const top = window.scrollY || document.documentElement.scrollTop;
+    const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if (bar) bar.style.width = (h > 0 ? (top / h) * 100 : 0) + '%';
+    const scrollPos = top + 140;
+    let currentId = '';
+    for (const sec of sections) if (sec.offsetTop <= scrollPos) currentId = '#' + sec.id;
+    navLinks.forEach(a => a.classList.toggle('nav-active', a.getAttribute('href') === currentId));
+    if (backBtn) backBtn.classList.toggle('visible', top > 520);
+  }, { passive: true });
+});
+</script>
+</body>
+</html>
