@@ -534,6 +534,140 @@ footer{
   .days{grid-template-columns:1fr !important}
   body{background:#fff}
 }
+
+/* Enhanced Mobile & Desktop Responsive Polish + Save/Sync Bar */
+.btn-sage{
+  background:var(--sage);
+  color:#fff;
+  border-color:var(--sage);
+}
+.btn-sage:hover{
+  background:var(--sage-dark);
+  border-color:var(--sage-dark);
+  color:#fff;
+}
+.sync-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  background:var(--paper-warm);
+  border:1px solid var(--line-strong);
+  border-radius:var(--r-md);
+  padding:12px 16px;
+  margin-bottom:16px;
+}
+.sync-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.gh-sync-box{
+  background:var(--card);
+  color:var(--ink);
+  width:100%;max-width:540px;
+  border-radius:22px;
+  padding:26px 26px;
+  box-shadow:var(--shadow-lg);
+  border:1px solid var(--line-strong);
+  text-align:left;
+}
+.gh-sync-box h3{margin:4px 0 6px;font-size:19px}
+.gh-field{margin-top:12px}
+.gh-field label{display:block;font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:5px}
+.gh-field input{font-size:12.5px}
+.gh-tip{
+  margin-top:12px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:var(--paper-warm);
+  border:1px dashed var(--line-strong);
+  font-size:12px;
+  color:var(--ink-soft);
+  line-height:1.68;
+}
+
+/* Mobile & Tablet Responsive Enhancements */
+@media(max-width:768px){
+  nav{
+    padding:10px 4vw;
+    gap:8px;
+  }
+  .nav-links{
+    display:flex;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    max-width:100%;
+    padding-bottom:2px;
+  }
+  .nav-links::-webkit-scrollbar{display:none}
+  nav a{
+    white-space:nowrap;
+    flex-shrink:0;
+    font-size:12px;
+    padding:6px 10px;
+  }
+  .nav-actions{
+    width:100%;
+    justify-content:space-between;
+  }
+  .explorer-tabs{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .explorer-tabs::-webkit-scrollbar{display:none}
+  .exp-tab{
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .filter-bar{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .filter-bar::-webkit-scrollbar{display:none}
+  .filter-btn{
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .metro-viewport{
+    height:58vh;
+    min-height:360px;
+  }
+  .sync-bar{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .sync-actions{
+    justify-content:flex-start;
+  }
+}
+@media(max-width:540px){
+  .panel,.day,.beauty-card,.food-card,.tracker-card,.hotel-dark-card,.explorer-shell{
+    padding:18px 16px;
+    border-radius:16px;
+  }
+  .daytop,.hotel-route-strip,.daybody{
+    padding-left:16px;
+    padding-right:16px;
+  }
+  .btn,.btn-dark{
+    min-height:38px;
+    padding:8px 13px;
+  }
+  .check{
+    padding:12px 12px;
+    font-size:13px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -544,7 +678,7 @@ footer{
   <div class="hero-inner">
     <div class="eyebrow">A QUIET LUXURY WINTER GETAWAY · SEOUL 2027</div>
     <h1>Seoul, <em>in the winter.</em></h1>
-    <div class="subtitle">五天四夜首尔冬日旅行手账。</div>
+    <div class="subtitle">五天四夜首尔冬日旅行手账。以明洞梅林酒店（退溪路 245 号）为起点，全程 0 打车、一卡畅行首尔地铁与市内公交：串联 <b>JUUNEEDU 明洞店</b>、<b>Buruui 庭院</b>、<b>CHICOR 明洞店</b> 与 <b>MUSINSA BEAUTY 圣水店</b> 购物与美妆/专辑朝圣，景福宫韩服妆造 + 北村 + 西村双店（<b>Second India &amp; 大悟书店</b>），<b>弘大 AK PLAZA</b> 与木洞实弹射击，以及江南证件照 + 东庙复古 + <b>回基 STAR STATION</b>。</div>
     <div class="hero-badges">
       <div class="pill-badge">📅 2027.01.12 — 01.16 · 5 DAYS 4 NIGHTS</div>
       <div class="pill-badge accent">🏨 明洞梅林酒店 · 退溪路 245 号</div>
@@ -568,7 +702,8 @@ footer{
   </div>
   <div class="nav-actions">
     <span class="nav-pill nav-progress-pill" id="navProgressPill">打卡 0/28</span>
-    <span class="nav-pill save-indicator" id="saveStatus">✓ 已自动保存</span>
+    <button class="btn btn-sage" type="button" id="manualSaveBtn" onclick="manualSaveAll()">💾 保存进度</button>
+    <button class="btn" type="button" onclick="openCloudSyncModal()" title="配置 GitHub Gist 云同步或导出链接">☁️ 云端同步</button>
     <button class="btn" type="button" onclick="window.print()">🖨️ 打印 / PDF</button>
   </div>
 </nav>
@@ -1820,10 +1955,23 @@ footer{
   <section id="packing">
     <div class="section-head">
       <div>
-        <div class="eyebrow">SMART FILTERABLE PACKING LIST</div>
-        <h2>冬季行前清单</h2>
+        <div class="eyebrow">SMART FILTERABLE PACKING LIST · ONLINE SYNC</div>
+        <h2>冬季行前清单（支持在线云保存与跨设备同步）</h2>
       </div>
       <span class="small" id="packingProgress">已打包 0 / 14 项</span>
+    </div>
+
+    <div class="sync-bar">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="nav-pill save-indicator" id="saveStatus">✓ 已自动保存至本地</span>
+        <span class="small" id="cloudSyncStatusText">支持本地保存、一键生成同步链接，或绑定 GitHub Gist 云端实时保存</span>
+      </div>
+      <div class="sync-actions">
+        <button class="btn btn-sage" type="button" onclick="manualSaveAll()">💾 保存清单</button>
+        <button class="btn btn-accent" type="button" onclick="syncToGitHubCloud(false)">☁️ 保存到 GitHub 云端</button>
+        <button class="btn" type="button" onclick="copyShareSyncUrl()">🔗 复制同步链接</button>
+        <button class="btn" type="button" onclick="openCloudSyncModal()">⚙️ 云端设置</button>
+      </div>
     </div>
 
     <div class="packing-progress-box">
@@ -1883,6 +2031,36 @@ footer{
       <button class="btn btn-accent" type="button" id="scCopyBtn">📋 复制韩文</button>
       <a class="btn-dark" id="scNaverLink" href="https://map.naver.com" target="_blank" rel="noopener">🟢 打开 Naver 地图 ↗</a>
       <button class="btn-dark" type="button" onclick="closeShowCard()">✕ 关闭卡片</button>
+    </div>
+  </div>
+</div>
+
+<!-- GITHUB GIST ONLINE CLOUD SYNC MODAL -->
+<div class="modal-backdrop" id="cloudSyncModal" onclick="if(event.target===this)closeCloudSyncModal()">
+  <div class="gh-sync-box" role="dialog" aria-modal="true" aria-labelledby="ghSyncTitle">
+    <div class="eyebrow">GITHUB CLOUD SYNC · 跨设备在线保存</div>
+    <h3 id="ghSyncTitle">☁️ GitHub Gist 在线云端同步设置</h3>
+    <p class="small" style="margin:0;line-height:1.68">GitHub Pages 为纯静态托管网页，绑定你的私有 GitHub Gist 后，每次点击「💾 保存清单」或「☁️ 保存到 GitHub 云端」，行前清单、打卡与随手记都会自动存入云端，手机与电脑打开自动同步。</p>
+
+    <div class="gh-field">
+      <label for="ghTokenInput">1. GitHub Personal Access Token（仅需勾选 <code>gist</code> 权限）</label>
+      <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx 或 github_pat_xxxx">
+    </div>
+
+    <div class="gh-field">
+      <label for="ghGistIdInput">2. Gist ID（首次使用留空，点击「保存配置并上传」会自动创建）</label>
+      <input type="text" id="ghGistIdInput" placeholder="例如：a1b2c3d4e5f67890abcdef1234567890">
+    </div>
+
+    <div class="gh-tip">
+      💡 <b>免配置快捷同步：</b>不想申请 Token 时，直接点「<b>🔗 复制带数据的同步链接</b>」，把链接发到微信，在手机打开 <code>https://usadango9.github.io/Seoul-trip/#sync=...</code> 即可自动恢复全部行前清单与打卡进度！
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:flex-end">
+      <button class="btn" type="button" onclick="copyShareSyncUrl()">🔗 复制带数据的同步链接</button>
+      <button class="btn" type="button" onclick="pullFromGitHubCloud()">⬇️ 从云端拉取</button>
+      <button class="btn btn-accent" type="button" onclick="saveCloudConfigAndPush()">☁️ 保存配置并上传</button>
+      <button class="btn" type="button" onclick="closeCloudSyncModal()">关闭</button>
     </div>
   </div>
 </div>
@@ -3080,9 +3258,223 @@ function hydrateInputs() {
   renderPackingList();
 }
 
+
+const GH_SYNC_CFG_KEY = 'seoul_winter_diary_gh_sync_v1';
+
+function getGhSyncConfig() {
+  try { return JSON.parse(localStorage.getItem(GH_SYNC_CFG_KEY) || '{}'); } catch (e) { return {}; }
+}
+
+function setGhSyncConfig(cfg) {
+  try { localStorage.setItem(GH_SYNC_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+}
+
+function formatNowTime() {
+  const d = new Date();
+  return [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join(':');
+}
+
+function updateSaveBadge(msg) {
+  const el = document.getElementById('saveStatus');
+  if (el) el.textContent = msg;
+}
+
+function manualSaveAll() {
+  saveState();
+  const timeStr = formatNowTime();
+  updateSaveBadge(`✓ 已保存 (${timeStr})`);
+  const cfg = getGhSyncConfig();
+  if (cfg.token) {
+    syncToGitHubCloud(true);
+  } else {
+    showToast(`✓ 已保存全部行前清单与行程进度 (${timeStr})`);
+  }
+}
+
+function encodeStateToHash() {
+  try {
+    const compact = {
+      p: state.packing,
+      t: state.tracker,
+      c: state.checkedStops,
+      b: state.budget,
+      r: state.rate,
+      s: state.splitCount,
+      m: state.memos,
+      n: state.mainNotes
+    };
+    const bytes = new TextEncoder().encode(JSON.stringify(compact));
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return '#sync=' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  } catch (e) {
+    return '';
+  }
+}
+
+function tryLoadStateFromUrlHash() {
+  try {
+    const hash = window.location.hash || '';
+    if (!hash.startsWith('#sync=')) return false;
+    let b64 = hash.slice(6).replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const compact = JSON.parse(new TextDecoder().decode(bytes));
+    if (compact && typeof compact === 'object') {
+      if (Array.isArray(compact.p)) state.packing = compact.p;
+      if (compact.t) state.tracker = { ...state.tracker, ...compact.t };
+      if (compact.c) state.checkedStops = { ...state.checkedStops, ...compact.c };
+      if (compact.b) state.budget = { ...state.budget, ...compact.b };
+      if (compact.r) state.rate = compact.r;
+      if (compact.s) state.splitCount = compact.s;
+      if (compact.m) state.memos = { ...state.memos, ...compact.m };
+      if (typeof compact.n === 'string') state.mainNotes = compact.n;
+      saveState();
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+function copyShareSyncUrl() {
+  saveState();
+  const hash = encodeStateToHash();
+  if (!hash) { showToast('生成同步链接失败'); return; }
+  const fullUrl = window.location.origin + window.location.pathname + window.location.search + hash;
+  copyText(fullUrl, '🔗 已复制同步链接！发送到手机打开即可还原最新行前清单');
+}
+
+function openCloudSyncModal() {
+  const modal = document.getElementById('cloudSyncModal');
+  if (!modal) return;
+  const cfg = getGhSyncConfig();
+  document.getElementById('ghTokenInput').value = cfg.token || '';
+  document.getElementById('ghGistIdInput').value = cfg.gistId || '';
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCloudSyncModal() {
+  const modal = document.getElementById('cloudSyncModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function saveCloudConfigAndPush() {
+  const token = (document.getElementById('ghTokenInput').value || '').trim();
+  const gistId = (document.getElementById('ghGistIdInput').value || '').trim();
+  if (!token) { showToast('请先填写 GitHub Token，或使用「复制同步链接」'); return; }
+  setGhSyncConfig({ token, gistId });
+  syncToGitHubCloud(false);
+}
+
+async function syncToGitHubCloud(silent) {
+  const cfg = getGhSyncConfig();
+  if (!cfg.token) { openCloudSyncModal(); return; }
+  saveState();
+  const statusEl = document.getElementById('cloudSyncStatusText');
+  if (statusEl) statusEl.textContent = '⏳ 正在同步到 GitHub 云端...';
+  const payload = {
+    description: 'Seoul Winter Diary 2027 - Packing List & Itinerary State',
+    public: false,
+    files: { 'seoul_diary_state.json': { content: JSON.stringify({ updatedAt: new Date().toISOString(), state }, null, 2) } }
+  };
+  try {
+    const isUpdate = !!cfg.gistId;
+    const url = isUpdate ? `https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}` : 'https://api.github.com/gists';
+    const res = await fetch(url, {
+      method: isUpdate ? 'PATCH' : 'POST',
+      headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${cfg.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (data && data.id) {
+      cfg.gistId = data.id;
+      setGhSyncConfig(cfg);
+      document.getElementById('ghGistIdInput').value = data.id;
+    }
+    const t = formatNowTime();
+    updateSaveBadge(`☁️ 云端已保存 (${t})`);
+    if (statusEl) statusEl.textContent = `☁️ 已同步至 GitHub Gist (${t}) · Gist ID: ${cfg.gistId}`;
+    if (!silent) { showToast('☁️ 已成功保存到 GitHub 云端！'); closeCloudSyncModal(); }
+  } catch (err) {
+    if (statusEl) statusEl.textContent = '⚠️ 云端同步失败，请检查 Token 权限（需勾选 gist）或网络';
+    showToast('⚠️ 云端同步失败，已保存在本地浏览器');
+  }
+}
+
+async function pullFromGitHubCloud() {
+  const token = (document.getElementById('ghTokenInput').value || '').trim();
+  const gistId = (document.getElementById('ghGistIdInput').value || '').trim();
+  if (!token || !gistId) { showToast('拉取云端数据需要同时填写 Token 和 Gist ID'); return; }
+  setGhSyncConfig({ token, gistId });
+  try {
+    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+      headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}` }
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const file = data.files && data.files['seoul_diary_state.json'];
+    if (!file || !file.content) throw new Error('Gist 中未找到数据文件');
+    const parsed = JSON.parse(file.content);
+    if (parsed && parsed.state) {
+      state = {
+        ...state,
+        ...parsed.state,
+        budget: { ...state.budget, ...(parsed.state.budget || {}) },
+        memos: { ...state.memos, ...(parsed.state.memos || {}) },
+        tracker: { ...state.tracker, ...(parsed.state.tracker || {}) },
+        checkedStops: { ...state.checkedStops, ...(parsed.state.checkedStops || {}) },
+        packing: Array.isArray(parsed.state.packing) ? parsed.state.packing : state.packing
+      };
+      saveState();
+      hydrateInputs();
+      const t = formatNowTime();
+      updateSaveBadge(`☁️ 已拉取云端 (${t})`);
+      const statusEl = document.getElementById('cloudSyncStatusText');
+      if (statusEl) statusEl.textContent = `☁️ 已从 GitHub 云端恢复最新数据 (${t})`;
+      showToast('⬇️ 已从 GitHub 云端恢复最新行前清单与进度！');
+      closeCloudSyncModal();
+    }
+  } catch (err) {
+    showToast('⚠️ 拉取失败，请核对 Token 与 Gist ID');
+  }
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   loadState();
+  const importedFromLink = tryLoadStateFromUrlHash();
   hydrateInputs();
+  if (importedFromLink) {
+    updateSaveBadge('🔗 已从同步链接恢复');
+    setTimeout(() => showToast('🔗 已自动导入同步链接中的行前清单与进度！'), 350);
+  }
+  const initCfg = getGhSyncConfig();
+  if (initCfg.token && initCfg.gistId) {
+    const statusEl = document.getElementById('cloudSyncStatusText');
+    if (statusEl) statusEl.textContent = `☁️ 已绑定 GitHub 云端同步 (Gist: ${initCfg.gistId.slice(0,8)}...)`;
+    if (!importedFromLink) {
+      fetch(`https://api.github.com/gists/${encodeURIComponent(initCfg.gistId)}`, {
+        headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${initCfg.token}` }
+      }).then(r => r.ok ? r.json() : null).then(data => {
+        const file = data && data.files && data.files['seoul_diary_state.json'];
+        if (file && file.content) {
+          const parsed = JSON.parse(file.content);
+          if (parsed && parsed.state) {
+            state = { ...state, ...parsed.state };
+            saveState();
+            hydrateInputs();
+            updateSaveBadge(`☁️ 云端已同步 (${formatNowTime()})`);
+          }
+        }
+      }).catch(() => {});
+    }
+  }
   updateCountdown();
   initMetroPanZoom();
   selectExplorerDay('d1', document.querySelector('.exp-tab[data-exp-day="d1"]'));
@@ -3097,7 +3489,7 @@ window.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-memo]').forEach(ta => ta.addEventListener('input', () => { state.memos[ta.dataset.memo] = ta.value; saveState(); }));
   document.getElementById('mainNotes').addEventListener('input', e => { state.mainNotes = e.target.value; saveState(); });
   document.getElementById('customRest3')?.addEventListener('input', e => { state.customRest3 = e.target.value; saveState(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeShowCard(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeShowCard(); closeCloudSyncModal(); } });
 
   const navLinks = Array.from(document.querySelectorAll('nav .nav-links a[href^="#"]'));
   const sections = navLinks.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
